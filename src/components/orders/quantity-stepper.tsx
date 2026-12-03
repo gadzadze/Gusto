@@ -4,6 +4,7 @@ import { Minus, Plus, ShoppingCart } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
+import { useHoldRepeat } from "@/components/ui/use-hold-repeat";
 import { milliToInput, stepDown, stepUp } from "@/lib/quantity";
 import { cn } from "@/lib/utils";
 import { setCartQuantityAction } from "@/app/buyer/cart/actions";
@@ -44,9 +45,24 @@ export function QuantityStepper({
   const [pending, startTransition] = useTransition();
 
   const root = useRef<HTMLDivElement>(null);
+  const saved = useRef(qtyMilli);
+
+  // Press and hold on + or - repeats; the total is saved when the finger lifts.
+  const useHold = (direction: 1 | -1) =>
+    useHoldRepeat(
+      () => {
+        const next = direction === 1 ? stepUp(qty, minQtyMilli, qtyStepMilli) : stepDown(qty, minQtyMilli, qtyStepMilli);
+        setQty(next);
+        return next > 0;
+      },
+      () => update(qty),
+    );
+  const { swallowClick: swallowDown, ...holdDown } = useHold(-1);
+  const { swallowClick: swallowUp, ...holdUp } = useHold(1);
 
   const update = (next: number) => {
-    const previous = qty;
+    // The last quantity the server confirmed: what to go back to if saving fails (a hold changes the shown number many times first).
+    const previous = saved.current;
     setQty(next);
     setError(null);
     // Removing a cart line: it fades while the server removes it, instead of vanishing on the refresh.
@@ -59,6 +75,7 @@ export function QuantityStepper({
     }
     startTransition(async () => {
       const result = await setCartQuantityAction({ supplierOrgId, productId, qtyMilli: next });
+      if (result.ok) saved.current = next;
       if (result.ok && next === 0 && previous > 0) {
         window.dispatchEvent(new CustomEvent(CART_REMOVED, { detail: { supplierOrgId, productId, qtyMilli: previous, name: productName } satisfies CartRemoved }));
       }
@@ -99,7 +116,11 @@ export function QuantityStepper({
             className="size-9"
             aria-label={`${t("decrease")}: ${productName}`}
             disabled={pending}
-            onClick={() => update(stepDown(qty, minQtyMilli, qtyStepMilli))}
+            {...holdDown}
+            onClick={() => {
+              if (swallowDown()) return;
+              update(stepDown(qty, minQtyMilli, qtyStepMilli));
+            }}
           >
             <Minus />
           </Button>
@@ -113,7 +134,11 @@ export function QuantityStepper({
             className="size-9"
             aria-label={`${t("increase")}: ${productName}`}
             disabled={pending}
-            onClick={() => update(stepUp(qty, minQtyMilli, qtyStepMilli))}
+            {...holdUp}
+            onClick={() => {
+              if (swallowUp()) return;
+              update(stepUp(qty, minQtyMilli, qtyStepMilli));
+            }}
           >
             <Plus />
           </Button>

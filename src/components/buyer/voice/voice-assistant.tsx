@@ -10,6 +10,7 @@ import { SnapshotCard } from "@/components/buyer/assistant/snapshot-card";
 import type { ApplyResult, ProposalAction } from "@/lib/assistant/snapshots";
 import { fillCartsFromVoiceAction, startBuyerVoiceAction } from "@/app/buyer/voice/actions";
 import { Button, ForwardArrow } from "@/components/ui/button";
+import { useHoldRepeat } from "@/components/ui/use-hold-repeat";
 import { PRODUCT_UNITS, type ProductUnit } from "@/lib/catalog/units";
 import { isOrderableQuantity, milliToInput, stepDown, stepUp } from "@/lib/quantity";
 import { cn } from "@/lib/utils";
@@ -729,6 +730,11 @@ export function VoiceReview({
                             const next = line.qty === null || !ref ? 0 : stepDown(line.qty, ref.minMilli, ref.stepMilli);
                             patch(line.productId, next === 0 ? null : { qty: next });
                           }}
+                          onRepeat={() => {
+                            const next = line.qty === null || !ref ? 0 : stepDown(line.qty, ref.minMilli, ref.stepMilli);
+                            patch(line.productId, next === 0 ? null : { qty: next });
+                            return next > 0;
+                          }}
                         >
                           <Minus aria-hidden />
                         </Stepper>
@@ -739,6 +745,11 @@ export function VoiceReview({
                         <Stepper
                           label={t("review.increase", { name: line.productName })}
                           onClick={() => ref && patch(line.productId, { qty: stepUp(line.qty ?? 0, ref.minMilli, ref.stepMilli), unitOk: true })}
+                          onRepeat={() => {
+                            if (!ref) return false;
+                            patch(line.productId, { qty: stepUp(line.qty ?? 0, ref.minMilli, ref.stepMilli), unitOk: true });
+                            return true;
+                          }}
                         >
                           <Plus aria-hidden />
                         </Stepper>
@@ -799,14 +810,19 @@ export function VoiceReview({
   );
 }
 
-function Stepper({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
-  // The tap area is 44px; the visible circle is 34px so a row stays slim.
+function Stepper({ label, onClick, onRepeat, children }: { label: string; onClick: () => void; onRepeat: () => boolean; children: React.ReactNode }) {
+  // The tap area is 44px; the visible circle is 34px so a row stays slim. Holding the button repeats the step.
+  const { swallowClick, ...hold } = useHoldRepeat(onRepeat);
   return (
     <button
       type="button"
-      onClick={onClick}
+      onClick={() => {
+        if (swallowClick()) return;
+        onClick();
+      }}
+      {...hold}
       aria-label={label}
-      className="group inline-flex size-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand [&_svg]:size-4"
+      className="group inline-flex size-11 select-none items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand [&_svg]:size-4"
     >
       <span className="grid size-[34px] place-items-center rounded-full border border-input bg-[var(--glass-strong)] transition-transform group-hover:bg-muted group-active:scale-95 motion-reduce:group-active:scale-100">
         {children}

@@ -18,13 +18,13 @@ export function TBody({ className, ...props }: React.ComponentProps<"tbody">) {
 }
 
 export function TR({ className, ...props }: React.ComponentProps<"tr">) {
-  return <tr className={className} {...props} />;
+  return <tr className={cn("transition-colors hover:bg-muted/40", className)} {...props} />;
 }
 
 export function TH({ className, ...props }: React.ComponentProps<"th">) {
-  return <th className={cn("h-10 whitespace-nowrap px-4 text-xs font-medium", className)} {...props} />;
+  return <th scope="col" className={cn("h-10 whitespace-nowrap px-4 text-xs font-medium", className)} {...props} />;
 }
 
 export function TD({ className, ...props }: React.ComponentProps<"td">) {
-  return <td className={cn("px-4 py-3.5 align-middle", className)} {...props} />;
+  return <td className={cn("px-4 py-3.5 align-middle tabular-nums", className)} {...props} />;
 }
