@@ -18,7 +18,7 @@ import { NotFoundError } from "@/server/domain/errors";
 import { listPriceLists } from "@/server/domain/pricing/price-lists";
 import { listTermsRequests } from "@/server/domain/pricing/conditions";
 import { isPaymentMethod } from "@/lib/pricing/conditions";
-import { CustomerControls } from "./customer-controls";
+import { CustomerBlock, CustomerControls } from "./customer-controls";
 import { CustomerTerms } from "./customer-terms";
 import { CustomerNote } from "./customer-note";
 import { getFormats } from "@/server/i18n/formats";
@@ -159,6 +159,12 @@ async function Customer({ params }: PageProps<"/supplier/customers/[id]">) {
       <section className="pt-4">
         <CustomerNote customerId={customer.id} initial={customer.privateNote ?? ""} disabled={ctx.orgStatus === "suspended"} />
       </section>
+
+      {ctx.orgStatus === "suspended" ? null : (
+        <div className="pt-4">
+          <CustomerBlock customerId={customer.id} status={customer.status} />
+        </div>
+      )}
     </div>
   );
 }

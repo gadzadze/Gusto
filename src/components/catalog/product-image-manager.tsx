@@ -28,12 +28,24 @@ export function ProductImageManager({
   const t = useTranslations("products");
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  // The photo being uploaded, shown at once in place of the old one so the tap answers immediately.
+  // The photo being uploaded, shown at once over the old one so the tap answers immediately. It stays until the
+  // stored photo has loaded (`waitingFor`), so there is no blank moment between the two.
   const [preview, setPreview] = useState<string | null>(null);
+  const [waitingFor, setWaitingFor] = useState<string | null>(null);
 
   useEffect(() => () => {
     if (preview) URL.revokeObjectURL(preview);
   }, [preview]);
+
+  // Never keep the preview forever if the stored photo is slow to arrive.
+  useEffect(() => {
+    if (!waitingFor) return;
+    const timer = setTimeout(() => {
+      setPreview(null);
+      setWaitingFor(null);
+    }, 8000);
+    return () => clearTimeout(timer);
+  }, [waitingFor]);
 
   const imageErrorText = (code: ImageUploadError | "invalid" | "unknown") => {
     if (code === "empty" || code === "too_large" || code === "unsupported" || code === "upload_failed") {
@@ -53,8 +65,12 @@ export function ProductImageManager({
       const formData = new FormData();
       formData.set("image", await shrinkPhotoFile(file));
       const result = await uploadProductImageAction(productId, formData);
-      if (!result.ok) setError(imageErrorText(result.error));
-      setPreview(null);
+      if (result.ok) {
+        setWaitingFor(result.imagePath);
+      } else {
+        setError(imageErrorText(result.error));
+        setPreview(null);
+      }
     });
   };
 
@@ -71,13 +87,22 @@ export function ProductImageManager({
       {error ? <FormAlert tone="error">{error}</FormAlert> : null}
       <div className="flex items-center gap-4">
         <div className="relative size-28 shrink-0">
+          <ProductImage
+            path={imagePath}
+            alt={name}
+            size={112}
+            onLoad={(loaded) => {
+              if (loaded === waitingFor) {
+                setPreview(null);
+                setWaitingFor(null);
+              }
+            }}
+          />
           {preview ? (
             // eslint-disable-next-line @next/next/no-img-element -- a local blob preview, not a stored image
-            <img src={preview} alt="" className="size-28 rounded-xl object-cover opacity-60" />
-          ) : (
-            <ProductImage path={imagePath} alt={name} size={112} />
-          )}
-          {preview ? (
+            <img src={preview} alt="" className={cn("absolute inset-0 size-28 rounded-md bg-muted object-cover", pending && "opacity-60")} />
+          ) : null}
+          {pending && preview ? (
             <span className="absolute inset-0 grid place-items-center" aria-hidden>
               <Loader2 className="size-6 animate-spin text-foreground motion-reduce:animate-none" />
             </span>

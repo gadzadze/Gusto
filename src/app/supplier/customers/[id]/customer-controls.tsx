@@ -102,24 +102,42 @@ export function CustomerControls(props: Props) {
         </section>
       ) : null}
 
-      {!props.readOnly ? (
-        <section className="space-y-2 pt-4">
-          {props.status === "blocked" ? (
-            <Button variant="outline" disabled={pending} onClick={() => run(() => setCustomerBlockedAction(props.customerId, false))}>
-              <RotateCcw />
-              {t("detail.unblock")}
-            </Button>
-          ) : (
-            <>
-              <Button variant="outline" disabled={pending} onClick={() => run(() => setCustomerBlockedAction(props.customerId, true))}>
-                <Ban />
-                {t("detail.block")}
-              </Button>
-              <p className="text-sm text-muted-foreground">{t("detail.blockHint")}</p>
-            </>
-          )}
-        </section>
-      ) : null}
     </div>
+  );
+}
+
+/**
+ * Block or unblock, kept apart from the everyday controls: the customer page puts it last, since it is rare and
+ * cuts the customer off from the catalog.
+ */
+export function CustomerBlock({ customerId, status }: { customerId: string; status: CustomerStatus }) {
+  const t = useTranslations("customers");
+  const [pending, startTransition] = useTransition();
+  const [error, setError] = useState<string | null>(null);
+  const run = (blocked: boolean) => {
+    setError(null);
+    startTransition(async () => {
+      const result = await setCustomerBlockedAction(customerId, blocked);
+      if (!result.ok) setError(t(`errors.${result.error as "unknown"}`));
+    });
+  };
+  return (
+    <section className="space-y-2">
+      {error ? <FormAlert tone="error">{error}</FormAlert> : null}
+      {status === "blocked" ? (
+        <Button variant="outline" loading={pending} onClick={() => run(false)}>
+          <RotateCcw />
+          {t("detail.unblock")}
+        </Button>
+      ) : (
+        <>
+          <Button variant="outline" loading={pending} onClick={() => run(true)}>
+            <Ban />
+            {t("detail.block")}
+          </Button>
+          <p className="text-sm text-muted-foreground">{t("detail.blockHint")}</p>
+        </>
+      )}
+    </section>
   );
 }

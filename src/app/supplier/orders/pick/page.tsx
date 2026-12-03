@@ -62,7 +62,7 @@ async function Pick({ searchParams }: Pick<PageProps<"/supplier/orders/pick">, "
           <Input id="day" name="day" type="date" defaultValue={day === "none" ? "" : day} className="w-48" />
         </div>
         <Button type="submit" variant="outline">{t("show")}</Button>
-        <Button asChild variant="ghost"><Link href={`/supplier/orders/pick?day=none${brandQ}`}>{t("noDayLink")}</Link></Button>
+        <Button asChild variant={day === "none" ? "brandTonal" : "outline"}><Link href={`/supplier/orders/pick?day=none${brandQ}`} aria-current={day === "none" ? "page" : undefined}>{t("noDayLink")}</Link></Button>
         <PrintButton label={t("print")} />
       </form>
 
