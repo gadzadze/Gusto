@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 // `before:` is an invisible 2px margin around the button: a pressed button shrinks (`active:scale`), and without it a
 // tap right at the edge could end up outside the shrunken box and not count as a click.
 const buttonVariants = cva(
-  "group relative inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-btn px-5 text-sm font-medium transition-[color,background-color,border-color,opacity,transform] duration-150 ease-out before:absolute before:-inset-0.5 before:content-[''] active:scale-[0.98] motion-reduce:transition-colors motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50 disabled:active:scale-100 data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "group relative inline-flex min-h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-btn px-5 max-sm:whitespace-normal max-sm:py-2 max-sm:text-center text-sm font-medium transition-[color,background-color,border-color,opacity,transform] duration-150 ease-out before:absolute before:-inset-0.5 before:content-[''] active:scale-[0.98] motion-reduce:transition-colors motion-reduce:active:scale-100 disabled:pointer-events-none disabled:opacity-50 disabled:active:scale-100 data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {

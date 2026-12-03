@@ -471,6 +471,15 @@ html[data-vt="assistant"]::view-transition-new(root) {
     color: var(--foreground);
     font-family: var(--font-sans);
     font-feature-settings: "cv11", "ss01";
+    /* A link, token or long code with no spaces wraps instead of pushing the page sideways on a phone
+       (the buyer's invitation text did: a 700px page at 360px, 2026-12-03). */
+    overflow-wrap: break-word;
+  }
+  /* A plain `grid` has one implicit `auto` column, which grows to its widest unbreakable child (a long select, a
+     row with a long name) and pushed several phone pages sideways (2026-12-03 audit). One shrinkable column by
+     default; any grid-cols-* utility (a later layer) still wins. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
   }
   :focus-visible {
     outline: 2px solid var(--ring);

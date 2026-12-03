@@ -252,7 +252,8 @@ export function BottomNav(props: Props) {
                   aria-label={count > 0 ? t("withCount", { label: t(item.labelKey), count }) : t(item.labelKey)}
                   className={tab(active)}
                 >
-                  <span className="relative">
+                  {/* On the open tab the name follows the icon: room for the count so it never covers the first letter. */}
+                  <span className={cn("relative", active && count > 0 && "mr-2.5")}>
                     <item.icon aria-hidden strokeWidth={active ? 2.4 : 2} className="size-5" />
                     <ChangePulse value={count} className="absolute -right-3 -top-1.5">
                       {count > 0 ? (

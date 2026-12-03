@@ -1,10 +1,11 @@
 import { PageSlide } from "@/components/motion/page-slide";
-import { FileUp, PackageSearch, Plus, Search } from "lucide-react";
+import { ChevronRight, FileUp, PackageSearch, Plus, Search } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Pagination } from "@/components/app-shell/pagination";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { BulkPageCheck, BulkRowCheck, BulkSelection } from "@/components/catalog/product-bulk";
+import { FilterToggle } from "@/components/catalog/filter-toggle";
 import { SavedFilters, type SavedView } from "@/components/catalog/saved-filters";
 import { ProductImage } from "@/components/catalog/product-image";
 import { ProductRowDelete } from "@/components/catalog/product-row-delete";
@@ -23,6 +24,7 @@ import { getSupplierSettings } from "@/server/domain/catalog/supplier-settings";
 import { listSavedFilters } from "@/server/domain/filters/saved-filters";
 import { canonicalProductQuery } from "@/lib/saved-filters";
 import { getFormats } from "@/server/i18n/formats";
+import { cn } from "@/lib/utils";
 
 export default async function ProductsPage({ searchParams }: PageProps<"/supplier/products">) {
   const t = await getTranslations("products");
@@ -88,9 +90,10 @@ async function ProductList({ searchParams }: Pick<PageProps<"/supplier/products"
     <div className="space-y-5">
       {readOnly ? <Notice icon={PackageSearch} title={t("suspendedReadOnly")} /> : null}
 
-      <form method="get" className="grid gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_14rem_12rem_14rem_auto]">
+      <form method="get" className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_14rem_12rem_14rem_auto]">
         <label className="sr-only" htmlFor="q">{tc("search")}</label>
         <Input id="q" name="q" type="search" defaultValue={q} placeholder={tc("searchPlaceholder")} className="sm:col-span-2 lg:col-span-1" />
+        <FilterToggle label={t("filters.title")} count={[categoryId, status !== "all", lowStock].filter(Boolean).length}>
         <label className="sr-only" htmlFor="category">{t("filters.category")}</label>
         <Select id="category" name="category" defaultValue={categoryId}>
           <option value="">{t("filters.category")}: {tc("all")}</option>
@@ -113,6 +116,7 @@ async function ProductList({ searchParams }: Pick<PageProps<"/supplier/products"
           <Search />
           {tc("apply")}
         </Button>
+        </FilterToggle>
       </form>
 
       {readOnly ? null : (
@@ -202,23 +206,31 @@ async function ProductList({ searchParams }: Pick<PageProps<"/supplier/products"
               </TBody>
             </Table>
           </div>
-          {/* Mobile list */}
+          {/* Phone list: the whole row opens the product; delete lives on the product page and in the selection bar. */}
           <ul className="glass md:hidden">
             {list.items.map((p) => (
-              <li key={p.id} className="flex items-center gap-1 pr-3">
+              <li key={p.id} className="flex items-center">
                 {readOnly ? null : <BulkRowCheck id={p.id} name={p.name} />}
-                <Link transitionTypes={["nav-forward"]} href={`/supplier/products/${p.id}`} className="flex min-w-0 flex-1 items-center gap-3 p-3">
+                <Link
+                  transitionTypes={["nav-forward"]}
+                  href={`/supplier/products/${p.id}`}
+                  className={cn("flex min-w-0 flex-1 items-center gap-3 py-3 pr-3", readOnly && "pl-3")}
+                >
                   <ProductImage path={p.imagePath} alt="" size={48} />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium">{p.name}</span>
-                    <span className="block text-sm tabular-nums text-muted-foreground">
-                      {fmt.money(p.basePriceMinor, settings.currency)} {t("perUnit", { unit: tu(p.unit) })}
+                    <span className="line-clamp-2 font-medium leading-snug">{p.name}</span>
+                    <span className="mt-0.5 block text-sm tabular-nums text-muted-foreground">
+                      <span className="text-foreground">{fmt.money(p.basePriceMinor, settings.currency)}</span> {t("perUnit", { unit: tu(p.unit) })}
                       {p.stockMilli === null ? "" : ` · ${t("columns.stock")}: ${fmt.qty(p.stockMilli)} ${tu(p.unit)}`}
                     </span>
+                    {p.isActive ? null : (
+                      <span className="mt-1 block">
+                        <ProductStatusBadge isActive={false} />
+                      </span>
+                    )}
                   </span>
-                  <ProductStatusBadge isActive={p.isActive} />
+                  <ChevronRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
                 </Link>
-                {readOnly ? null : <ProductRowDelete productId={p.id} name={p.name} {...usageOf(p.id)} />}
               </li>
             ))}
           </ul>

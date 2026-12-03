@@ -1078,6 +1078,7 @@
     "new": "New product",
     "import": "Import",
     "filters": {
+      "title": "Filters",
       "category": "Category",
       "status": "Status",
       "active": "Active",

@@ -1,5 +1,5 @@
 import { PageSlide } from "@/components/motion/page-slide";
-import { Plus, Users } from "lucide-react";
+import { ChevronRight, Plus, Users } from "lucide-react";
 import Link from "next/link";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/app-shell/page-header";
@@ -62,52 +62,90 @@ async function Customers() {
           </ul>
         </section>
       ) : null}
-      <ConnectionsSection ctx={ctx} inviteHref="/supplier/customers/new" />
       {ctx.orgStatus === "pending_review" ? <Notice icon={Users} tone="amber" title={t("notActive")} /> : null}
-
-      {customers.length === 0 ? (
-        <EmptyState icon={Users} title={t("emptyTitle")} body={t("emptyBody")} />
-      ) : (
-        <Table>
-          <THead>
-            <TR>
-              <TH>{t("columns.customer")}</TH>
-              <TH>{t("columns.status")}</TH>
-              <TH className="hidden sm:table-cell">{t("columns.priceList")}</TH>
-              <TH className="hidden md:table-cell">{t("columns.contact")}</TH>
-            </TR>
-          </THead>
-          <TBody>
-            {customers.map((c) => (
-              <TR key={c.id} className="hover:bg-muted/50">
-                <TD>
-                  <Link transitionTypes={["nav-forward"]} href={`/supplier/customers/${c.id}`} className="font-medium hover:underline">
-                    {c.businessName}
-                  </Link>
-                  {c.buyerOrgName && c.buyerOrgName !== c.businessName ? (
-                    <span className="block text-xs text-muted-foreground">{c.buyerOrgName}</span>
-                  ) : null}
-                  {c.buyerUnverified ? (
-                    <span className="block text-xs text-muted-foreground">{t("awaitingVerification")}</span>
-                  ) : null}
-                  {c.status === "invited" ? (
-                    <span className="block text-xs text-muted-foreground">
-                      {c.inviteExpiresAt
-                        ? t("inviteExpires", { date: format.dateTime(c.inviteExpiresAt, { dateStyle: "medium" }) })
-                        : t("inviteNone")}
+      <ConnectionsSection ctx={ctx} inviteHref="/supplier/customers/new">
+        {customers.length === 0 ? (
+          <EmptyState icon={Users} title={t("emptyTitle")} body={t("emptyBody")} />
+        ) : (
+          <>
+            {/* Phone: one row per customer, the whole row opens it. */}
+            <ul data-stagger className="glass px-4 sm:hidden">
+              {customers.map((c) => (
+                <li key={c.id}>
+                  <Link transitionTypes={["nav-forward"]} href={`/supplier/customers/${c.id}`} className="flex items-center gap-3 py-3">
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium leading-snug">{c.businessName}</span>
+                      <span className="mt-0.5 block text-sm text-muted-foreground">
+                        {[
+                          c.buyerOrgName && c.buyerOrgName !== c.businessName ? c.buyerOrgName : null,
+                          c.priceListName ?? t("basePrices"),
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </span>
+                      {c.buyerUnverified ? <span className="block text-sm text-muted-foreground">{t("awaitingVerification")}</span> : null}
+                      {c.status === "invited" ? (
+                        <span className="block text-sm text-muted-foreground">
+                          {c.inviteExpiresAt
+                            ? t("inviteExpires", { date: format.dateTime(c.inviteExpiresAt, { dateStyle: "medium" }) })
+                            : t("inviteNone")}
+                        </span>
+                      ) : null}
+                      {c.status === "active" ? null : (
+                        <span className="mt-1 block">
+                          <CustomerStatusBadge status={c.status} />
+                        </span>
+                      )}
                     </span>
-                  ) : null}
-                </TD>
-                <TD><CustomerStatusBadge status={c.status} /></TD>
-                <TD className="hidden text-muted-foreground sm:table-cell">{c.priceListName ?? t("basePrices")}</TD>
-                <TD className="hidden text-muted-foreground md:table-cell">
-                  {[c.contactName, c.contactPhone && formatPhone(c.contactPhone)].filter(Boolean).join(" · ")}
-                </TD>
-              </TR>
-            ))}
-          </TBody>
-        </Table>
-      )}
+                    <ChevronRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="hidden sm:block">
+            <Table>
+              <THead>
+                <TR>
+                  <TH>{t("columns.customer")}</TH>
+                  <TH>{t("columns.status")}</TH>
+                  <TH className="hidden sm:table-cell">{t("columns.priceList")}</TH>
+                  <TH className="hidden md:table-cell">{t("columns.contact")}</TH>
+                </TR>
+              </THead>
+              <TBody>
+                {customers.map((c) => (
+                  <TR key={c.id} className="hover:bg-muted/50">
+                    <TD>
+                      <Link transitionTypes={["nav-forward"]} href={`/supplier/customers/${c.id}`} className="font-medium hover:underline">
+                        {c.businessName}
+                      </Link>
+                      {c.buyerOrgName && c.buyerOrgName !== c.businessName ? (
+                        <span className="block text-xs text-muted-foreground">{c.buyerOrgName}</span>
+                      ) : null}
+                      {c.buyerUnverified ? (
+                        <span className="block text-xs text-muted-foreground">{t("awaitingVerification")}</span>
+                      ) : null}
+                      {c.status === "invited" ? (
+                        <span className="block text-xs text-muted-foreground">
+                          {c.inviteExpiresAt
+                            ? t("inviteExpires", { date: format.dateTime(c.inviteExpiresAt, { dateStyle: "medium" }) })
+                            : t("inviteNone")}
+                        </span>
+                      ) : null}
+                    </TD>
+                    <TD><CustomerStatusBadge status={c.status} /></TD>
+                    <TD className="hidden text-muted-foreground sm:table-cell">{c.priceListName ?? t("basePrices")}</TD>
+                    <TD className="hidden text-muted-foreground md:table-cell">
+                      {[c.contactName, c.contactPhone && formatPhone(c.contactPhone)].filter(Boolean).join(" · ")}
+                    </TD>
+                  </TR>
+                ))}
+              </TBody>
+            </Table>
+            </div>
+          </>
+        )}
+      </ConnectionsSection>
     </div>
   );
 }

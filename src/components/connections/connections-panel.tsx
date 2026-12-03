@@ -2,6 +2,7 @@
 
 import { Search } from "lucide-react";
 import Link from "next/link";
+import type * as React from "react";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import {
@@ -40,6 +41,8 @@ type Props = {
   inviteHref: string;
   /** A supplier's other approved companies (brands), offered as "also connect from". */
   otherBrands?: { id: string; name: string }[];
+  /** The page's own list (customers or suppliers): after the requests waiting for an answer, before the lookup. */
+  children?: React.ReactNode;
 };
 
 type Note = { tone: "error" | "success"; text: string } | null;
@@ -49,13 +52,14 @@ type Note = { tone: "error" | "success"; text: string } | null;
  * requests received (approve or decline), the lookup and request form, requests sent, and the switch
  * that lets this business be found. Everything is decided again on the server.
  */
-export function ConnectionsPanel({ role, findable, incoming, outgoing, priceLists, inviteHref, otherBrands = [] }: Props) {
+export function ConnectionsPanel({ role, findable, incoming, outgoing, priceLists, inviteHref, otherBrands = [], children }: Props) {
   const t = useTranslations("connections.errors");
   const errorText = (code: string) => t(`${(["invalid_code", "not_active", "not_found", "already_connected", "already_pending", "declined_recently", "blocked", "request_not_pending", "invalid_list", "rate_limited"].includes(code) ? code : "unknown") as "unknown"}`);
 
   return (
     <div className="space-y-6">
       {incoming.length > 0 ? <Incoming rows={incoming} role={role} priceLists={priceLists} errorText={errorText} /> : null}
+      {children}
       <Finder role={role} priceLists={priceLists} inviteHref={inviteHref} otherBrands={otherBrands} errorText={errorText} />
       {outgoing.length > 0 ? <Outgoing rows={outgoing} errorText={errorText} /> : null}
       <FindableSwitch initial={findable} errorText={errorText} />

@@ -35,16 +35,17 @@ async function Suppliers() {
   const suppliers = await listConnectedSuppliers(ctx);
   return (
     <div className="space-y-6">
-      <ConnectionsSection ctx={ctx} inviteHref="/buyer/suppliers/invite" />
-      {suppliers.length === 0 ? (
-        <EmptyState icon={Store} title={t("emptyTitle")} body={t("emptyBody")} />
-      ) : (
-        <div className="grid gap-3 md:grid-cols-2">
-          {suppliers.map((s) => (
-            <SupplierCard key={s.id} supplier={s} />
-          ))}
-        </div>
-      )}
+      <ConnectionsSection ctx={ctx} inviteHref="/buyer/suppliers/invite">
+        {suppliers.length === 0 ? (
+          <EmptyState icon={Store} title={t("emptyTitle")} body={t("emptyBody")} />
+        ) : (
+          <div className="grid gap-3 md:grid-cols-2">
+            {suppliers.map((s) => (
+              <SupplierCard key={s.id} supplier={s} />
+            ))}
+          </div>
+        )}
+      </ConnectionsSection>
     </div>
   );
 }
