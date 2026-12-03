@@ -121,7 +121,8 @@
       "sBody": "Send us your business details and we'll get in touch.",
       "sCta": "Send a request",
       "bTitle": "For buyers",
-      "bBody": "Ask your supplier for an invitation, or contact us yourself.",
+      "bBody": "Ask your supplier for an invitation.",
+      "bContact": "Write to us",
       "bCta": "Sign in"
     },
     "dash": {

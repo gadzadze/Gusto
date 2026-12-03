@@ -59,6 +59,26 @@ async function Checkout({ params }: PageProps<"/buyer/checkout/[supplierId]">) {
           <h2 className="font-semibold">{cart.supplier.name}</h2>
           <Link href="/buyer/cart" className="text-sm font-medium text-brand hover:underline">{t("editCart")}</Link>
         </div>
+        {/* Phone: the product name gets the whole width; quantity and price sit under it, the line total on the right. */}
+        <ul data-stagger className="glass px-4 sm:hidden">
+          {cart.lines.map((l) => (
+            <li key={l.productId} className="flex items-start justify-between gap-3 py-3">
+              <span className="min-w-0">
+                <span className="block font-medium leading-snug">{l.name}</span>
+                <span className="mt-0.5 block text-sm tabular-nums text-muted-foreground">
+                  {fmt.input(l.qtyMilli)} {tu(l.unit)} × <UnitPrice price={fmt.money(l.unitPriceMinor, currency)} listPrice={fmt.money(l.listPriceMinor, currency)} adjustBp={l.adjustBp} />
+                </span>
+                {l.problem ? (
+                  <span className="block text-sm text-destructive">
+                    {l.problem === "unavailable" ? tc("problemUnavailable") : tc("problemQuantity")}
+                  </span>
+                ) : null}
+              </span>
+              <span className="shrink-0 font-medium tabular-nums">{fmt.money(l.lineTotalMinor, currency)}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="max-sm:hidden">
         <Table>
           <THead>
             <TR>
@@ -86,6 +106,7 @@ async function Checkout({ params }: PageProps<"/buyer/checkout/[supplierId]">) {
             ))}
           </TBody>
         </Table>
+        </div>
         <p className="text-sm text-muted-foreground">
           {cart.terms.method || cart.terms.intervalDays !== null
             ? tb("terms.current", {

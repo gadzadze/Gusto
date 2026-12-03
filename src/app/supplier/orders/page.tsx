@@ -52,14 +52,15 @@ async function Inbox({ searchParams }: Pick<PageProps<"/supplier/orders">, "sear
           </Button>
         </div>
       ) : null}
-      <nav className="flex flex-wrap gap-2" aria-label={t("title")}>
+      {/* One row on a phone (scrolls sideways if needed) instead of wrapping onto a second line. */}
+      <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" aria-label={t("title")}>
         {(Object.keys(SUPPLIER_TABS) as SupplierTab[]).map((key) => (
           <Link
             key={key}
             href={key === "new" ? q("") : q(`tab=${key}`)}
             aria-current={tab === key ? "page" : undefined}
             className={cn(
-              "inline-flex min-h-11 md:min-h-9 items-center gap-2 rounded-full border px-3 text-sm",
+              "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3 text-sm md:min-h-9",
               tab === key ? "border-brand bg-brand-soft text-brand" : "border-border hover:bg-muted",
             )}
           >
