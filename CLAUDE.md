@@ -1160,6 +1160,10 @@ Building blocks: `Panel`/`PanelRow` (titled block with rows), `SparkBars`/`BarRo
   Screen" there (`app/manifest.ts`, icons from `npm run brand:icons`). The privacy text lists the push services as processors.
 - Planned next, not built: nothing queued.
 
+## Editions (2026-12-03): client and lab, one codebase
+
+First clients get the **core product without the AI assistant and without e-waybills**; we build those in a separate **lab** deployment (own Vercel and Supabase projects, fictional data). Same `main`; the difference is env switches only: `VOICE_ORDER_ENABLED` (assistant), `WAYBILL_ENABLED` (waybill sheet; `server/features.ts`), `RSGE_ENABLED` (RS.ge sending). A new lab feature needs its own default-off switch. The privacy text drops the Google (Gemini) item when the assistant is off (`forEdition`, `components/legal/legal-document.tsx`). Table and rules: [`docs/editions.md`](docs/editions.md).
+
 ## Voice order experiment (2026-11-25, test only)
 
 The owner asked to try a voice assistant for ordering. This is **only a test page**, not a product feature: `/admin/voice-test`

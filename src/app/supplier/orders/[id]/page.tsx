@@ -1,3 +1,4 @@
+import { waybillEnabled } from "@/server/features";
 import { PageSlide } from "@/components/motion/page-slide";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -47,7 +48,7 @@ async function Order({ params }: PageProps<"/supplier/orders/[id]">) {
       {detail.order.status === "confirmed" || detail.order.status === "rejected" || detail.order.status === "delivered" ? (
         <WhatsappShare detail={detail} kind={detail.order.status} />
       ) : null}
-      {detail.order.status === "confirmed" || detail.order.status === "delivered" ? (
+      {waybillEnabled() && (detail.order.status === "confirmed" || detail.order.status === "delivered") ? (
         <Button asChild variant="outline">
           <Link href={`/supplier/orders/${detail.order.id}/waybill`}>
             <FileText />

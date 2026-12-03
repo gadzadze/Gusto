@@ -1,3 +1,4 @@
+import { waybillEnabled } from "@/server/features";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,6 +15,7 @@ import { getOrderWaybill, getRsStatus } from "@/server/domain/waybills/rsge";
 import { getFormats } from "@/server/i18n/formats";
 
 export default async function WaybillPage(props: PageProps<"/supplier/orders/[id]/waybill">) {
+  if (!waybillEnabled()) notFound();
   const t = await getTranslations("waybill");
   const { id } = await props.params;
   return (
