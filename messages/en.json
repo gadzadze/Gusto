@@ -1134,9 +1134,7 @@
       "create": "Add product",
       "save": "Save changes",
       "image": "Photo",
-      "uploadChosen": "Upload: {name}",
       "cancelChosen": "Cancel",
-      "imageHint": "JPEG, PNG or WebP, max. 4 MB.",
       "chooseImage": "Choose a photo",
       "replaceImage": "Replace photo",
       "removeImage": "Remove photo",
@@ -1165,30 +1163,6 @@
       "invalid": "Check the highlighted fields",
       "unknown": "Could not save. Try again.",
       "rate_limited": "Too many attempts. Try again in a while."
-    },
-    "background": {
-      "button": "Remove background",
-      "running": "Processing...",
-      "hint": "Processed on your device, never uploaded. A helper model (about {size} MB) downloads once.",
-      "unsupported": "Background removal isn't available on this device. Try Chrome or Safari on a newer device.",
-      "stage": {
-        "download": "Downloading the model: {percent}%",
-        "verify": "Checking...",
-        "load": "Preparing...",
-        "run": "Removing the background...",
-        "finish": "Finishing..."
-      },
-      "original": "Original",
-      "cleaned": "Cleaned",
-      "use": "Use the cleaned one",
-      "keep": "Keep the original",
-      "poor": "Background removal didn't work well. Better to keep the original.",
-      "errors": {
-        "no_webgpu": "This browser doesn't support background removal",
-        "download": "The model could not be downloaded. Check your internet connection and try again.",
-        "integrity": "The downloaded model didn't match what was expected, so we didn't use it. Try again.",
-        "failed": "Background removal failed. Use the original."
-      }
     },
     "imageErrors": {
       "empty": "The file is empty",
@@ -2198,7 +2172,6 @@
             "202 administrators: contact and status information, and order lookup. Every order lookup is recorded in the log. Administrators' support tools don't show price lists or the catalog.",
             "Service providers that process data on our behalf: the database, sign-in and file storage (Supabase), hosting (Vercel), email sending (Resend), error monitoring (Sentry).",
             "If you turn on push notifications, your browser's push service (Google, Apple, Mozilla or Microsoft, depending on the browser) delivers them. The messages are encrypted so that only your browser can read them; the service sees that a message was sent to your browser.",
-            "When you remove the background from a product photo, your browser downloads a helper model file once from Hugging Face, which therefore sees your IP address. The photo itself is processed on your device and sent nowhere.",
             "Google (Gemini), when you order by voice: your voice is sent in real time to their service, which processes it and answers. We do not store the audio ourselves; we keep only the products added to your cart. The assistant can look up what you could see yourself in the app: your suppliers and their terms, products with the prices you pay, your orders and your carts, only when you ask about them, and only your own organization's data. It also sees the quantities of your latest order with each supplier (by short product code, without prices or dates) so it can understand \"same as last time\". Suppliers use the same assistant: it can look up your own company's orders, customers, products with their stock and prices, and the loading sheet, only when you ask, and it can propose changes (confirming orders, hiding products, changing a price) that happen only after you tap Confirm on a card. If you type instead of speaking, what you type goes to the same service. The latest lines of the conversation stay on your screen while you move between pages and are sent again to the service if a new session has to start; we do not store them.",
             "Public authorities, only in cases required by law."
           ],

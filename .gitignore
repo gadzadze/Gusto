@@ -46,5 +46,3 @@ next-env.d.ts
 /playwright/.cache/
 !.env.example
 
-# copied from onnxruntime-web by scripts/copy-ort.mjs (background remover)
-/public/ort/

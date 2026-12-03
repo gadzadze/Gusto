@@ -1,18 +1,20 @@
 "use client";
 
-import { ImagePlus } from "lucide-react";
+import { ImagePlus, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { describedBy, Field } from "@/components/forms/field";
-import { BackgroundRemover } from "@/components/catalog/background-remover";
-import { Button } from "@/components/ui/button";
+import { ProductImage } from "@/components/catalog/product-image";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { shrinkPhotoFile } from "@/lib/catalog/prepare-photo";
 import { PRODUCT_UNITS } from "@/lib/catalog/units";
+import { cn } from "@/lib/utils";
 import { zodFormResolver } from "@/lib/validation/form-resolver";
 import { productSchema, type ProductInput } from "@/lib/validation/product";
 import {
@@ -76,7 +78,7 @@ export function ProductForm({
       let imageNote = "";
       if (image) {
         const formData = new FormData();
-        formData.set("image", image);
+        formData.set("image", await shrinkPhotoFile(image));
         const upload = await uploadProductImageAction(newId, formData);
         if (!upload.ok) imageNote = `&image=${encodeURIComponent(upload.error)}`;
       }
@@ -170,20 +172,7 @@ export function ProductForm({
       {mode === "create" ? (
         <section className="space-y-3">
           <h2 className="text-sm font-semibold text-muted-foreground">{t("form.sectionImage")}</h2>
-          <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md border border-dashed border-border px-4 py-3 text-sm hover:bg-muted">
-            <ImagePlus aria-hidden className="size-4 text-muted-foreground" />
-            <span>{image ? image.name : t("form.chooseImage")}</span>
-            <input
-              type="file"
-              name="image"
-              accept="image/jpeg,image/png,image/webp"
-              className="sr-only"
-              disabled={disabled}
-              onChange={(e) => setImage(e.target.files?.[0] ?? null)}
-            />
-          </label>
-          <p className="text-sm text-muted-foreground">{t("form.imageHint")}</p>
-          <BackgroundRemover file={image} onUse={setImage} disabled={disabled} />
+          <ChosenPhoto file={image} onChange={setImage} disabled={disabled} />
         </section>
       ) : null}
 
@@ -196,5 +185,60 @@ export function ProductForm({
         </Button>
       </div>
     </form>
+  );
+}
+
+/** The photo picked for a new product: a preview, and one button to choose or replace it. Uploaded with the product. */
+function ChosenPhoto({ file, onChange, disabled }: { file: File | null; onChange: (file: File | null) => void; disabled?: boolean }) {
+  const t = useTranslations("products");
+  // The preview URL is made when a photo is picked (not in an effect) and released when it changes or the form goes away.
+  const [url, setUrl] = useState<string | null>(null);
+  const urlRef = useRef<string | null>(null);
+  useEffect(() => () => {
+    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+  }, []);
+  const pick = (next: File | null) => {
+    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    urlRef.current = next ? URL.createObjectURL(next) : null;
+    setUrl(urlRef.current);
+    onChange(next);
+  };
+
+  return (
+    <div className="flex items-center gap-4">
+      {url ? (
+        // eslint-disable-next-line @next/next/no-img-element -- a local blob preview, not a stored image
+        <img src={url} alt="" className="size-28 shrink-0 rounded-xl bg-muted object-cover" />
+      ) : (
+        <ProductImage path={null} alt="" size={112} />
+      )}
+      <div className="flex flex-col gap-2">
+        <label
+          aria-disabled={disabled}
+          className={cn(buttonVariants({ variant: "outline" }), "cursor-pointer aria-disabled:pointer-events-none aria-disabled:opacity-50")}
+        >
+          <ImagePlus aria-hidden />
+          {file ? t("form.replaceImage") : t("form.chooseImage")}
+          <input
+            type="file"
+            name="image"
+            accept="image/jpeg,image/png,image/webp"
+            className="sr-only"
+            disabled={disabled}
+            onChange={(e) => {
+              const next = e.target.files?.[0];
+              e.target.value = "";
+              if (next) pick(next);
+            }}
+          />
+        </label>
+        {file ? (
+          <Button type="button" variant="ghost" size="sm" disabled={disabled} onClick={() => pick(null)}>
+            <X />
+            {t("form.cancelChosen")}
+          </Button>
+        ) : null}
+      </div>
+    </div>
   );
 }
