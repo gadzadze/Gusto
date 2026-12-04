@@ -22,3 +22,14 @@ describe("touch and text defaults", () => {
     expect(stepper).toMatch(/if \(next === 0\) return false;/);
   });
 });
+
+describe("floating labels", () => {
+  it("Field floats a real label over Input, Textarea and Select with CSS only", () => {
+    const field = readFileSync("src/components/forms/field.tsx", "utf8");
+    expect(field).toContain("<Label");
+    expect(field).toContain("htmlFor={id}");
+    expect(field).toContain(":not(:placeholder-shown)");
+    expect(field).toContain("min-h-14");
+    expect(field).toContain("[data-slot=select]");
+  });
+});
