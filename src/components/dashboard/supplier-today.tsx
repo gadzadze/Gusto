@@ -6,6 +6,7 @@ import { BarRow } from "@/components/dashboard/bars";
 import { GetStarted, type SetupProgress } from "@/components/dashboard/get-started";
 import { Panel, PanelRow } from "@/components/dashboard/panel";
 import { VoiceLauncher, type VoiceChip } from "@/components/buyer/voice/voice-launcher";
+import { LATE_AFTER_MS } from "@/lib/orders/groups";
 import { ReviewSheet } from "@/components/orders/review-sheet";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Notice } from "@/components/ui/notice";
@@ -16,7 +17,6 @@ import type { PendingQueueItem, UpcomingDelivery } from "@/server/domain/orders/
 import { getFormats } from "@/server/i18n/formats";
 
 // Orders that have waited longer than this are marked, so the oldest ones are answered first.
-const LATE_AFTER_MS = 4 * 60 * 60 * 1000;
 
 export type SupplierTodayProps = {
   title: string;

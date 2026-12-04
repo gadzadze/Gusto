@@ -1,5 +1,6 @@
 import { UnitPrice } from "@/components/orders/unit-price";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { CopyReference } from "@/components/orders/copy-reference";
 import { ChangePulse } from "@/components/motion/change-pulse";
 import { OrderStatusBadge } from "@/components/orders/order-status-badge";
 import { TotalsBlock } from "@/components/orders/totals-block";
@@ -42,7 +43,7 @@ export async function OrderView({ detail, viewer }: { detail: OrderDetail; viewe
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-semibold tabular-nums">{t("number", { number: order.reference })}</h1>
+        <CopyReference reference={order.reference} />
         <ChangePulse value={order.status}>
           <OrderStatusBadge status={order.status} />
         </ChangePulse>

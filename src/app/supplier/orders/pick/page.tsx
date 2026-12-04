@@ -23,7 +23,7 @@ export default async function PickPage({ searchParams }: PageProps<"/supplier/or
   return (
     <>
       <Button asChild variant="ghost" size="sm" className="mb-2 -ml-3 text-muted-foreground print:hidden">
-        <Link href="/supplier/orders?tab=confirmed">
+        <Link href="/supplier/orders?status=confirmed">
           <ArrowLeft />
           {t("back")}
         </Link>

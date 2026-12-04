@@ -89,6 +89,13 @@ export async function getOrderValueSeries(ctx: OrgCtx, days = 30): Promise<{ day
   });
 }
 
+/** The acting company's calendar (either side): today's date and its timezone. */
+export async function getOrgClock(ctx: OrgCtx, now: Date = new Date()): Promise<{ timezone: string; today: string }> {
+  const [org] = await getDb().select({ timezone: organizations.timezone }).from(organizations).where(eq(organizations.id, ctx.orgId));
+  const timezone = org?.timezone ?? "UTC";
+  return { timezone, today: todayIn(timezone, now) };
+}
+
 /** The company's calendar: today's date and its timezone. */
 export async function getSupplierClock(ctx: OrgCtx, now: Date = new Date()): Promise<{ timezone: string; today: string }> {
   assertSupplier(ctx);

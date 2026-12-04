@@ -30,6 +30,11 @@ export default async function BuyerOrderPage(props: PageProps<"/buyer/orders/[id
   );
 }
 
+/** Kept out of the component: reading the clock is not allowed while rendering. */
+function olderThan(moment: Date, ms: number): boolean {
+  return Date.now() - moment.getTime() > ms;
+}
+
 async function Order({ params, searchParams }: PageProps<"/buyer/orders/[id]">) {
   const ctx = await requireBuyer();
   const t = await getTranslations("orders");
@@ -54,7 +59,12 @@ async function Order({ params, searchParams }: PageProps<"/buyer/orders/[id]">) 
       {/* Just placed: the next step is right under the confirmation. */}
       {query.placed && detail.order.status === "pending" ? <WhatsappShare detail={detail} kind="to_supplier" prominent /> : null}
       <OrderView detail={detail} viewer="buyer" />
-      {!query.placed && detail.order.status === "pending" ? <WhatsappShare detail={detail} kind="to_supplier" /> : null}
+      {!query.placed && detail.order.status === "pending" ? (
+        <div className="space-y-2">
+          {olderThan(detail.order.createdAt, 24 * 60 * 60 * 1000) ? <p className="text-sm font-medium">{t("detail.stale")}</p> : null}
+          <WhatsappShare detail={detail} kind="to_supplier" />
+        </div>
+      ) : null}
       <div className="flex flex-wrap items-start gap-3 pt-4">
         <ReorderButton orderId={id} />
         {detail.order.status !== "rejected" && detail.order.status !== "cancelled" ? (

@@ -1718,11 +1718,17 @@
     "emptyTitle": "No orders yet",
     "emptyBuyer": "An order will appear here once you send it to a supplier",
     "emptySupplier": "When customers send you an order, it will appear here",
-    "emptyTab": "No orders in this tab",
-    "tabs": {
-      "new": "New",
-      "confirmed": "Confirmed",
-      "done": "Completed"
+    "list": {
+      "filters": { "label": "Filter", "all": "All", "closed": "Closed" },
+      "search": "Search orders",
+      "searchPlaceholder": "Number, name or product",
+      "noMatches": "Nothing found",
+      "groups": { "waiting": "Waiting for an answer", "today": "Today", "yesterday": "Yesterday", "week": "This week", "earlier": "Earlier" },
+      "items": "{count, plural, one {# product} other {# products}}",
+      "delivery": "Delivery {date}",
+      "deliverToday": "Deliver today",
+      "adjusted": "Adjusted",
+      "review": "Review"
     },
     "columns": {
       "order": "Order",
@@ -1755,6 +1761,9 @@
       "ordered": "Ordered {qty}",
       "confirmedQty": "Confirmed {qty}",
       "unavailableLine": "Out of stock",
+      "copyNumber": "Copy number {number}",
+      "copied": "Copied",
+      "stale": "No answer yet. You can send the order again on WhatsApp",
       "history": "History",
       "byBuyer": "Customer",
       "bySupplier": "Supplier",

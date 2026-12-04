@@ -332,8 +332,11 @@ pending ──supplier confirms (may adjust qty)──▶ confirmed ──suppli
     instead of "15,00 ₾"), which also breaks hydration.
   - Client components may *parse* input with `lib/money.ts` and
     `lib/quantity.ts`, but must not format for display.
-- **IDs:** UUIDs. Human references are `GST-<number>`, and the number is
-  never used for authorization.
+- **IDs:** UUIDs. The order number people see is `orders.reference`, `YYMMDD-NNNN` (2026-12-04): the day it was placed on the
+  supplier's calendar and the order counter ("261204-1003"). A database trigger sets it on insert (migration 0040, which also
+  backfilled old orders) and another refuses any change, so every screen, email and message shows the same string. The counter
+  (`orders.number`) alone is unique and is what lookups use: `parseOrderReference` (`lib/orders/reference.ts`) accepts
+  "261204-1003", "1003" and the old "GST-1003". Never used for authorization. Older orders keep working in links.
 - **Deletes:** orgs are deactivated, not deleted. **A supplier can delete one of its own products for good**
   (decided 2026-11-18; `deleteProduct`, "Delete product" under the Disable button on the product page, an inline
   two-step confirmation that says how many order lines and open orders include it). Disabling stays the reversible
@@ -1481,3 +1484,14 @@ interface, a dark trust band and a closing call to action.
   passing.
 - **Update this file** when a decision changes or a convention is added.
   Remove anything that stops being true.
+
+## Order lists (2026-12-04)
+
+Both sides use `listOrders` / `countOrdersByFilter` (`server/domain/orders/queries.ts`) and `OrderFilters` + `OrderList`
+(`components/orders/`): a search field (number, other company, product on the order), status chips with counts
+(all, waiting, confirmed, delivered, closed; `?status=`, `?q=`), and one tile per order under quiet headings (waiting for an answer
+first when no filter, then today, yesterday, this week, earlier, on the company's calendar). A tile is three lines: who and when,
+what and how much, number and status. Status is `OrderStatusPill`: one fixed-size pill, no dot, word centred (1.5px top padding for
+Georgian). A supplier's waiting order opens the review panel from the list (amber age after 4 h); a buyer's order that has waited
+over 24 h says so and offers the WhatsApp resend. The order number on the detail page is a copy button. Not built: swipe actions,
+a reorder button on the tile.

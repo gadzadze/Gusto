@@ -1,10 +1,11 @@
 import "server-only";
-import { and, asc, count, desc, eq, inArray, sql, type SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq, ilike, inArray, or, sql, type SQL } from "drizzle-orm";
 import { getDb } from "@/server/db/client";
 import { orderItems, orders, orderStatusHistory, organizations, type Order, type OrderItem, type OrderStatus } from "@/server/db/schema";
 import type { OrgCtx } from "@/server/domain/context";
 import { NotFoundError } from "@/server/domain/errors";
 import { scopeOrgIds } from "@/server/domain/suppliers/brands";
+import { escapeLike } from "@/server/domain/search/translit";
 import { putItemsInCart } from "./cart";
 
 export const ORDERS_PAGE_SIZE = 20;
@@ -18,8 +19,8 @@ export type SupplierTab = keyof typeof SUPPLIER_TABS;
 
 export type OrderListItem = Pick<
   Order,
-  "id" | "number" | "reference" | "status" | "buyerName" | "supplierName" | "supplierOrgId" | "currency" | "totalMinor" | "createdAt" | "deliveryDate"
-> & { itemCount: number };
+  "id" | "number" | "reference" | "status" | "buyerName" | "supplierName" | "supplierOrgId" | "currency" | "totalMinor" | "createdAt" | "deliveryDate" | "requestedDeliveryDate"
+> & { itemCount: number; adjusted: boolean };
 
 const listColumns = {
   id: orders.id,
@@ -33,9 +34,12 @@ const listColumns = {
   totalMinor: orders.totalMinor,
   createdAt: orders.createdAt,
   deliveryDate: orders.deliveryDate,
+  requestedDeliveryDate: orders.requestedDeliveryDate,
+  // The supplier confirmed a different quantity than the buyer asked for on at least one line.
+  adjusted: sql<boolean>`exists (select 1 from order_items oi where oi.order_id = "orders"."id" and oi.confirmed_qty_milli is not null and oi.confirmed_qty_milli <> oi.ordered_qty_milli)`,
 };
 
-async function paged(where: SQL | undefined, page: number) {
+async function paged(where: SQL | undefined, page: number, pinWaiting = false) {
   const db = getDb();
   const [{ total }] = await db.select({ total: count() }).from(orders).where(where);
   const pageCount = Math.max(1, Math.ceil(total / ORDERS_PAGE_SIZE));
@@ -44,7 +48,7 @@ async function paged(where: SQL | undefined, page: number) {
     .select(listColumns)
     .from(orders)
     .where(where)
-    .orderBy(desc(orders.createdAt), desc(orders.number))
+    .orderBy(...(pinWaiting ? [sql`(${orders.status} <> 'pending')`] : []), desc(orders.createdAt), desc(orders.number))
     .limit(ORDERS_PAGE_SIZE)
     .offset((current - 1) * ORDERS_PAGE_SIZE);
   const counts = rows.length
@@ -68,6 +72,51 @@ export async function listSupplierOrders(ctx: OrgCtx, tab: SupplierTab, page = 1
   if (ctx.orgType !== "supplier") throw new NotFoundError();
   const ids = await scopeOrgIds(ctx, all);
   return paged(and(inArray(orders.supplierOrgId, ids), inArray(orders.status, [...SUPPLIER_TABS[tab]])), page);
+}
+
+/** The filter chips of the order lists (both sides): what each one shows. */
+export const ORDER_FILTERS = {
+  all: null,
+  waiting: ["pending"],
+  confirmed: ["confirmed"],
+  delivered: ["delivered"],
+  closed: ["rejected", "cancelled"],
+} as const satisfies Record<string, readonly OrderStatus[] | null>;
+export type OrderFilter = keyof typeof ORDER_FILTERS;
+
+/**
+ * One list for both sides: the acting company's orders (a supplier may take all of its brands with `all`), filtered by status and by
+ * a search text (the order number, the other company's name, or a product name on the order). With no filter, orders that wait for
+ * an answer come first. Scope always comes from the context.
+ */
+export async function listOrders(ctx: OrgCtx, opts: { filter?: OrderFilter; q?: string; page?: number; all?: boolean }) {
+  const { filter = "all", page = 1, all = false } = opts;
+  const scope = ctx.orgType === "buyer" ? eq(orders.buyerOrgId, ctx.orgId) : inArray(orders.supplierOrgId, await scopeOrgIds(ctx, all));
+  const statuses = ORDER_FILTERS[filter];
+  const text = (opts.q ?? "").trim().slice(0, 80);
+  const like = `%${escapeLike(text)}%`;
+  const search = text
+    ? or(
+        ilike(orders.reference, like),
+        ilike(ctx.orgType === "buyer" ? orders.supplierName : orders.buyerName, like),
+        sql`exists (select 1 from order_items oi where oi.order_id = "orders"."id" and oi.name ilike ${like})`,
+      )
+    : undefined;
+  return paged(and(scope, statuses ? inArray(orders.status, [...statuses]) : undefined, search), page, filter === "all");
+}
+
+/** How many orders each filter chip would show (the search text does not change the counts). */
+export async function countOrdersByFilter(ctx: OrgCtx, all = false): Promise<Record<OrderFilter, number>> {
+  const scope = ctx.orgType === "buyer" ? eq(orders.buyerOrgId, ctx.orgId) : inArray(orders.supplierOrgId, await scopeOrgIds(ctx, all));
+  const rows = await getDb().select({ status: orders.status, n: count() }).from(orders).where(scope).groupBy(orders.status);
+  const out: Record<OrderFilter, number> = { all: 0, waiting: 0, confirmed: 0, delivered: 0, closed: 0 };
+  for (const r of rows) {
+    out.all += r.n;
+    for (const [key, statuses] of Object.entries(ORDER_FILTERS) as [OrderFilter, readonly OrderStatus[] | null][]) {
+      if (statuses?.includes(r.status)) out[key] += r.n;
+    }
+  }
+  return out;
 }
 
 export async function countSupplierOrders(ctx: OrgCtx, all = false): Promise<Record<SupplierTab, number>> {
