@@ -64,6 +64,8 @@
 .lp .btn:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
 .lp .btn:active { transform: scale(0.98); }
 .lp .btn.sm { min-height: 44px; padding: 0 18px; font-size: 14px; }
+/* In the rounded header the join button is a pill too, concentric with the bar (8px from its edge on every side). */
+.lp .nav-pill .btn.sm { border-radius: 999px; padding: 0 22px; }
 .lp .btn.go::after { content: ""; width: 16px; height: 16px; margin-right: -4px; background: currentColor; -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14M13 6l6 6-6 6'/></svg>") center / contain no-repeat; mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12h14M13 6l6 6-6 6'/></svg>") center / contain no-repeat; transition: transform 0.2s var(--ease); }
 .lp .btn.go:hover::after { transform: translateX(2px); }
 .lp .btn.light { background: #fff; color: var(--cta); border-color: #fff; }
