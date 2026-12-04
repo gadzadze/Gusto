@@ -151,10 +151,11 @@ function Finder({ role, priceLists, inviteHref, otherBrands, errorText }: { role
       <h2 id="finder-title" className="font-semibold">{t("title")}</h2>
       <p className="text-sm text-muted-foreground">{t(`hint.${role}`)}</p>
       <form onSubmit={search} className="flex max-w-md items-end gap-2">
-        <div className="flex-1 space-y-1.5">
-          <Label htmlFor="connection-code">{t("codeLabel")}</Label>
+        <div className="flex-1">
+          {/* No visible title: the sentence above says what to type. The name stays for screen readers. */}
           <Input
             id="connection-code"
+            aria-label={t("codeLabel")}
             inputMode="numeric"
             autoComplete="off"
             value={code}

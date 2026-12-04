@@ -56,7 +56,7 @@ export function Field({
   const describedByHint = Boolean(hintText) && !error;
 
   return (
-    <div className="group/field space-y-1.5">
+    <div className="group/field">
       {floating ? (
         <div className="group/ctl relative">
           {control}
@@ -77,20 +77,20 @@ export function Field({
           </Label>
         </div>
       ) : (
-        <>
+        <div className="space-y-2">
           <Label htmlFor={id}>
             {label}
             {optional ? <span className="ml-1.5 font-normal text-muted-foreground">({t("onboarding.optional")})</span> : null}
           </Label>
           {control}
-        </>
+        </div>
       )}
       {error ? (
-        <p id={`${id}-error`} className="text-sm text-destructive">
+        <p id={`${id}-error`} className="mt-1.5 text-sm text-destructive">
           {t(`validation.${toValidationKey(error)}`)}
         </p>
       ) : describedByHint ? (
-        <p id={`${id}-hint`} className="sr-only text-sm text-muted-foreground group-focus-within/field:not-sr-only">
+        <p id={`${id}-hint`} className="sr-only text-sm text-muted-foreground group-focus-within/field:not-sr-only group-focus-within/field:mt-1.5">
           {hintText}
         </p>
       ) : null}
