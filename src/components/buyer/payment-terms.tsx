@@ -5,9 +5,9 @@ import { useState, useTransition } from "react";
 import { requestTermsAction } from "@/app/buyer/suppliers/[id]/terms-actions";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
-import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { formatBp, type PaymentMethod } from "@/lib/pricing/conditions";
+import { Field } from "@/components/forms/field";
 
 export type TermsView = {
   supplierOrgId: string;
@@ -64,22 +64,16 @@ export function PaymentTerms({ view }: { view: TermsView }) {
           {message ? <FormAlert tone={message.tone}>{message.text}</FormAlert> : null}
           <div className="grid gap-3 sm:grid-cols-2">
             {view.methods.length > 0 ? (
-              <div className="space-y-1.5">
-                <Label htmlFor="terms-method">{t("methodLabel")}</Label>
-                <Select id="terms-method" value={method} onChange={(event) => setMethod(event.target.value)}>
+              <Field id="terms-method" label={t("methodLabel")}><Select id="terms-method" value={method} onChange={(event) => setMethod(event.target.value)}>
                   <option value={NONE}>{t("standard")}</option>
                   {view.methods.map((m) => (<option key={m.method} value={m.method}>{t(`method.${m.method}`)} ({formatBp(m.adjustBp)})</option>))}
-                </Select>
-              </div>
+                </Select></Field>
             ) : null}
             {view.intervals.length > 0 ? (
-              <div className="space-y-1.5">
-                <Label htmlFor="terms-interval">{t("intervalLabel")}</Label>
-                <Select id="terms-interval" value={interval} onChange={(event) => setInterval(event.target.value)}>
+              <Field id="terms-interval" label={t("intervalLabel")}><Select id="terms-interval" value={interval} onChange={(event) => setInterval(event.target.value)}>
                   <option value={NONE}>{t("standard")}</option>
                   {view.intervals.map((i) => (<option key={i.days} value={String(i.days)}>{i.days === 0 ? t("onDelivery") : t("days", { count: i.days })} ({formatBp(i.adjustBp)})</option>))}
-                </Select>
-              </div>
+                </Select></Field>
             ) : null}
           </div>
           <Button

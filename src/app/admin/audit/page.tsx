@@ -5,11 +5,11 @@ import { Pagination } from "@/components/app-shell/pagination";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import { requireAdmin } from "@/server/auth/guards";
 import { listAuditActions, listAuditLog } from "@/server/domain/admin/audit-log";
+import { Field } from "@/components/forms/field";
 
 export default async function AdminAuditPage({ searchParams }: PageProps<"/admin/audit">) {
   const t = await getTranslations("admin.audit");
@@ -40,27 +40,15 @@ async function Audit({ searchParams }: Pick<PageProps<"/admin/audit">, "searchPa
   return (
     <div className="space-y-5">
       <form className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:items-end" role="search">
-        <div className="space-y-2">
-          <Label htmlFor="actor">{t("actor")}</Label>
-          <Input id="actor" name="actor" defaultValue={filters.actor} placeholder={t("actorPlaceholder")} />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="action">{t("action")}</Label>
-          <Select id="action" name="action" defaultValue={filters.action}>
+        <Field id="actor" label={t("actor")}><Input id="actor" name="actor" defaultValue={filters.actor} placeholder={t("actorPlaceholder")} /></Field>
+        <Field id="action" label={t("action")} select><Select id="action" name="action" defaultValue={filters.action}>
             <option value="">{t("allActions")}</option>
             {actions.map((a) => (
               <option key={a} value={a}>{a}</option>
             ))}
-          </Select>
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="from">{t("from")}</Label>
-          <Input id="from" name="from" type="date" defaultValue={filters.from} />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="to">{t("to")}</Label>
-          <Input id="to" name="to" type="date" defaultValue={filters.to} />
-        </div>
+          </Select></Field>
+        <Field id="from" label={t("from")}><Input id="from" name="from" type="date" defaultValue={filters.from} /></Field>
+        <Field id="to" label={t("to")}><Input id="to" name="to" type="date" defaultValue={filters.to} /></Field>
         <div className="flex gap-2">
           <Button type="submit">{t("apply")}</Button>
           <Button asChild variant="ghost"><a href="/admin/audit">{t("reset")}</a></Button>

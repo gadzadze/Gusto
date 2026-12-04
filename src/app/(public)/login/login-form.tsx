@@ -6,8 +6,8 @@ import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { submitLogin, type MagicLinkState } from "./actions";
+import { Field } from "@/components/forms/field";
 
 export type LoginError = "auth" | "not_allowed" | null;
 
@@ -60,9 +60,7 @@ export function LoginForm({ next, error, contactEmail }: { next: string | null; 
 
       <form action={(formData) => { setRetrying(false); formAction(formData); }} className="space-y-3">
         <input type="hidden" name="next" value={next ?? ""} />
-        <div className="space-y-2">
-          <Label htmlFor="email">{t("emailLabel")}</Label>
-          <Input
+        <Field id="email" label={t("emailLabel")}><Input
             id="email"
             name="email"
             type="email"
@@ -72,12 +70,8 @@ export function LoginForm({ next, error, contactEmail }: { next: string | null; 
             onChange={(e) => setEmail(e.target.value)}
             required
             placeholder={t("emailPlaceholder")}
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="password">{t("passwordLabel")}</Label>
-          <Input id="password" name="password" type="password" autoComplete="current-password" />
-        </div>
+          /></Field>
+        <Field id="password" label={t("passwordLabel")}><Input id="password" name="password" type="password" autoComplete="current-password" /></Field>
         <Button type="submit" name="intent" value="password" className="w-full" disabled={pending}>
           {pending ? t("signingIn") : t("signIn")}
         </Button>

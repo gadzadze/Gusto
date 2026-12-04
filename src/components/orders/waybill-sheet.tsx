@@ -15,7 +15,7 @@ import { ConfirmAction } from "@/components/ui/confirm-action";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Field } from "@/components/forms/field";
 
 // Everything arrives as strings made on the server (display forms for reading, plain forms with a dot
 // decimal for pasting into the RS.ge portal). The transport details the supplier types are remembered in
@@ -283,22 +283,10 @@ export function WaybillSheet(props: SheetProps) {
           <p className="text-sm text-muted-foreground print:hidden">{t("transportHint")}</p>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="space-y-1.5 sm:col-span-2">
-            <Label htmlFor="wb-start">{t("startAddress")}</Label>
-            <Input id="wb-start" value={start} onChange={(e) => setStart(e.target.value)} autoComplete="off" />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="wb-driver">{t("driver")}</Label>
-            <Input id="wb-driver" value={driver} onChange={(e) => setDriver(e.target.value)} autoComplete="off" />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="wb-driver-id">{t("driverId")}</Label>
-            <Input id="wb-driver-id" value={driverId} inputMode="numeric" onChange={(e) => setDriverId(e.target.value)} autoComplete="off" />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="wb-vehicle">{t("vehicle")}</Label>
-            <Input id="wb-vehicle" value={vehicle} onChange={(e) => setVehicle(e.target.value)} autoComplete="off" />
-          </div>
+          <Field id="wb-start" label={t("startAddress")} className="sm:col-span-2"><Input id="wb-start" value={start} onChange={(e) => setStart(e.target.value)} autoComplete="off" /></Field>
+          <Field id="wb-driver" label={t("driver")}><Input id="wb-driver" value={driver} onChange={(e) => setDriver(e.target.value)} autoComplete="off" /></Field>
+          <Field id="wb-driver-id" label={t("driverId")}><Input id="wb-driver-id" value={driverId} inputMode="numeric" onChange={(e) => setDriverId(e.target.value)} autoComplete="off" /></Field>
+          <Field id="wb-vehicle" label={t("vehicle")}><Input id="wb-vehicle" value={vehicle} onChange={(e) => setVehicle(e.target.value)} autoComplete="off" /></Field>
         </div>
       </section>
 

@@ -6,9 +6,9 @@ import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { deleteRegularOrderAction, loadRegularOrderAction, saveRegularOrderAction } from "@/app/buyer/regular/actions";
+import { Field } from "@/components/forms/field";
 
 const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7] as const;
 
@@ -47,18 +47,12 @@ export function SaveRegularOrder({ orderId, defaultName, defaultWeekday }: { ord
       }}
     >
       <p className="font-semibold">{t("save")}</p>
-      <div className="space-y-2">
-        <Label htmlFor="regular-name">{t("name")}</Label>
-        <Input id="regular-name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} required />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="regular-weekday">{t("weekday")}</Label>
-        <Select id="regular-weekday" value={weekday} onChange={(e) => setWeekday(Number(e.target.value))}>
+      <Field id="regular-name" label={t("name")}><Input id="regular-name" value={name} maxLength={80} onChange={(e) => setName(e.target.value)} required /></Field>
+      <Field id="regular-weekday" label={t("weekday")}><Select id="regular-weekday" value={weekday} onChange={(e) => setWeekday(Number(e.target.value))}>
           {WEEKDAYS.map((d) => (
             <option key={d} value={d}>{t(`days.${d}`)}</option>
           ))}
-        </Select>
-      </div>
+        </Select></Field>
       {message ? <FormAlert tone={message.tone}>{message.text}</FormAlert> : null}
       <div className="flex gap-2">
         <Button type="submit" disabled={pending || name.trim() === ""}>{t("saveConfirm")}</Button>

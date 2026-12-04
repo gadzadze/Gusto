@@ -16,6 +16,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { Input } from "@/components/ui/input";
+import { Field } from "@/components/forms/field";
+import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import type { LookupResult } from "@/server/domain/connections/connections";
@@ -232,18 +234,16 @@ function Result({ role, result, priceLists, inviteHref, otherBrands, errorText }
               </Select>
             </div>
           ) : null}
-          <div className="max-w-md space-y-1.5">
-            <Label htmlFor="request-message">{t("send.messageLabel")}</Label>
-            <textarea
+          <Field id="request-message" label={t("send.messageLabel")} className="max-w-md">
+            <Textarea
               id="request-message"
               value={message}
               maxLength={300}
               rows={2}
               placeholder={t("send.messagePlaceholder")}
               onChange={(event) => setMessage(event.target.value)}
-              className="w-full rounded-md border border-input bg-background px-3 py-2 text-base outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 sm:text-sm"
             />
-          </div>
+          </Field>
           {role === "supplier" && otherBrands.length > 0 ? (
             <fieldset className="max-w-md space-y-1.5">
               <legend className="text-sm font-medium">{t("send.alsoFrom")}</legend>

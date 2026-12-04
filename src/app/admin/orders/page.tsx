@@ -4,8 +4,8 @@ import { PageHeader } from "@/components/app-shell/page-header";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { requireAdmin } from "@/server/auth/guards";
+import { Field } from "@/components/forms/field";
 
 /** "GST-1001", "gst 1001" or "1001" → 1001, else null. */
 function parseOrderNumber(input: string): number | null {
@@ -39,8 +39,7 @@ async function Lookup({ searchParams }: Pick<PageProps<"/admin/orders">, "search
       {invalid ? <FormAlert tone="error">{t("invalid")}</FormAlert> : null}
       <form className="flex items-end gap-2" role="search">
         <div className="flex-1 space-y-2">
-          <Label htmlFor="number">{t("label")}</Label>
-          <Input id="number" name="number" defaultValue={raw} placeholder={t("placeholder")} autoComplete="off" />
+          <Field id="number" label={t("label")}><Input id="number" name="number" defaultValue={raw} placeholder={t("placeholder")} autoComplete="off" /></Field>
         </div>
         <Button type="submit">{t("find")}</Button>
       </form>

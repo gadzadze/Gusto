@@ -22,6 +22,8 @@ export function Field({
   hint,
   error,
   optional,
+  className,
+  select,
   children,
 }: {
   id: string;
@@ -29,34 +31,39 @@ export function Field({
   hint?: string;
   error?: string;
   optional?: boolean;
+  className?: string;
+  /** Set when the control is a Select passed from a Server Component (it arrives already rendered, so its type cannot be told). */
+  select?: boolean;
   children: React.ReactNode;
 }) {
   const t = useTranslations();
   const only = React.Children.count(children) === 1 ? React.Children.toArray(children)[0] : null;
   const type = React.isValidElement(only) ? only.type : null;
-  const isText = type === Input || type === Textarea;
-  const isSelect = type === Select;
+  // From a Server Component the Input arrives already rendered as a plain <input>.
+  const isText = type === Input || type === Textarea || type === "input" || type === "textarea";
+  const isSelect = type === Select || Boolean(select);
   const floating = isText || isSelect;
-
-  let control = children;
-  if (floating && React.isValidElement<{ placeholder?: string; className?: string }>(only)) {
-    // A real placeholder (an example) only shows once the title has floated away from it.
-    control = React.cloneElement(only, {
-      placeholder: only.props.placeholder || " ",
-      className: cn(
-        "min-h-14 pt-6 pb-1.5 placeholder:text-transparent focus:placeholder:text-muted-foreground",
-        isText && type === Textarea && "min-h-24",
-        isSelect && "pt-6",
-        only.props.className,
-      ),
-    });
-  }
 
   const hintText = [optional ? t("onboarding.optional") : null, hint].filter(Boolean).join(" · ");
   const describedByHint = Boolean(hintText) && !error;
 
+  let control = children;
+  if (floating && React.isValidElement<{ placeholder?: string; className?: string; "aria-describedby"?: string }>(only)) {
+    // A real placeholder (an example) only shows once the title has floated away from it.
+    control = React.cloneElement(only, {
+      placeholder: only.props.placeholder || " ",
+      "aria-describedby": only.props["aria-describedby"] ?? (error ? `${id}-error` : describedByHint ? `${id}-hint` : undefined),
+      className: cn(
+        only.props.className,
+        "min-h-14 pt-6 pb-1.5 placeholder:text-transparent focus:placeholder:text-muted-foreground",
+        (type === Textarea || type === "textarea") && "min-h-24",
+      ),
+    });
+  }
+
+
   return (
-    <div className="group/field">
+    <div className={cn("group/field", className)}>
       {floating ? (
         <div className="group/ctl relative">
           {control}

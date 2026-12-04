@@ -5,8 +5,8 @@ import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { applyBulkAction, previewBulkAction, type BulkPreviewView } from "@/app/supplier/pricing/actions";
+import { Field } from "@/components/forms/field";
 
 export function BulkDiscount({ priceListId, disabled }: { priceListId: string; disabled: boolean }) {
   const t = useTranslations("pricing");
@@ -21,8 +21,7 @@ export function BulkDiscount({ priceListId, disabled }: { priceListId: string; d
       {message ? <FormAlert tone={message.tone}>{message.text}</FormAlert> : null}
       <div className="flex max-w-md items-end gap-2">
         <div className="flex-1 space-y-2">
-          <Label htmlFor="bulk-percent">{t("detail.bulkPercent")}</Label>
-          <Input
+          <Field id="bulk-percent" label={t("detail.bulkPercent")}><Input
             id="bulk-percent"
             inputMode="decimal"
             value={percent}
@@ -31,7 +30,7 @@ export function BulkDiscount({ priceListId, disabled }: { priceListId: string; d
               setPercent(e.target.value);
               setPreview(null);
             }}
-          />
+          /></Field>
         </div>
         <Button
           variant="outline"

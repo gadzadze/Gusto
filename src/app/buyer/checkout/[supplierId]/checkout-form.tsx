@@ -7,10 +7,10 @@ import { useState, useTransition } from "react";
 import { Button, ForwardArrow } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { submitOrderAction } from "./actions";
+import { Field } from "@/components/forms/field";
 
 type Address = { id: string; label: string };
 
@@ -103,25 +103,15 @@ export function CheckoutForm({
         </label>
         {addressId === "new" ? (
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="new-city">{t("city")}</Label>
-              <Input id="new-city" value={newAddress.city} onChange={(e) => setNewAddress({ ...newAddress, city: e.target.value })} />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="new-line">{t("addressLine")}</Label>
-              <Input id="new-line" value={newAddress.addressLine} onChange={(e) => setNewAddress({ ...newAddress, addressLine: e.target.value })} />
-            </div>
-            <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor="new-instructions">{t("instructions")}</Label>
-              <Input id="new-instructions" value={newAddress.instructions} onChange={(e) => setNewAddress({ ...newAddress, instructions: e.target.value })} />
-            </div>
+            <Field id="new-city" label={t("city")}><Input id="new-city" value={newAddress.city} onChange={(e) => setNewAddress({ ...newAddress, city: e.target.value })} /></Field>
+            <Field id="new-line" label={t("addressLine")}><Input id="new-line" value={newAddress.addressLine} onChange={(e) => setNewAddress({ ...newAddress, addressLine: e.target.value })} /></Field>
+            <Field id="new-instructions" label={t("instructions")} className="sm:col-span-2"><Input id="new-instructions" value={newAddress.instructions} onChange={(e) => setNewAddress({ ...newAddress, instructions: e.target.value })} /></Field>
           </div>
         ) : null}
       </fieldset>
 
       <div className="space-y-2">
-        <Label htmlFor="delivery-date">{t("deliveryDate")}</Label>
-        <Input
+        <Field id="delivery-date" label={t("deliveryDate")} hint={t("deliveryDateHint")}><Input
           id="delivery-date"
           type="date"
           className="max-w-56"
@@ -129,15 +119,11 @@ export function CheckoutForm({
           max={maxDate}
           value={deliveryDate}
           onChange={(e) => setDeliveryDate(e.target.value)}
-          aria-describedby="delivery-date-hint"
-        />
-        <p id="delivery-date-hint" className="text-sm text-muted-foreground">{t("deliveryDateHint")}</p>
+        /></Field>
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="note">{t("note")}</Label>
-        <Textarea id="note" rows={3} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} aria-describedby="note-hint" />
-        <p id="note-hint" className="text-sm text-muted-foreground">{t("noteHint")}</p>
+        <Field id="note" label={t("note")} hint={t("noteHint")}><Textarea id="note" rows={3} maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} /></Field>
       </div>
 
       <div className="space-y-2">
