@@ -22,6 +22,11 @@ describe("soft glass", () => {
     expect(css).toMatch(/@supports not \(\(backdrop-filter/);
   });
 
+  it("keeps the strong pane (bottom bar, assistant dock) solid, so page text never shows through it", () => {
+    expect(css).toMatch(/:root\s*\{[\s\S]*?--glass-strong:\s*#[0-9a-f]{6};/i);
+    expect(css).toMatch(/:root\[data-theme="dark"\]\s*\{[\s\S]*?--glass-strong:\s*#[0-9a-f]{6};/i);
+  });
+
   it("is in the squircle list, inside the @supports block", () => {
     const block = css.match(/@supports \(corner-shape: squircle\)\s*\{([\s\S]*?)\n\}/)![1];
     expect(block).toContain(".glass");
