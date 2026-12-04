@@ -73,6 +73,7 @@ export const emailChannel: Channel = {
     const [order] = await db
       .select({
         number: orders.number,
+        reference: orders.reference,
         buyerOrgId: orders.buyerOrgId,
         totalMinor: orders.totalMinor,
         currency: orders.currency,
@@ -103,6 +104,7 @@ export const emailChannel: Channel = {
     const email = renderOrderEmail({
       event: notification.event,
       orderNumber: order.number,
+      reference: order.reference,
       counterpartyName: notification.counterpartyName,
       counterpartyRole: counterpartyRoleFor(recipientType),
       itemCount,

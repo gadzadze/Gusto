@@ -145,13 +145,13 @@ async function suppliers(ctx: OrgCtx): Promise<ToolResult> {
   };
 }
 
-async function snapFor(rows: { id: string; number: number; supplierName: string; status: OrderStatus; totalMinor: number; currency: string; deliveryDate: string | null; createdAt: Date }[]): Promise<OrderSnap[]> {
+async function snapFor(rows: { id: string; number: number; reference: string; supplierName: string; status: OrderStatus; totalMinor: number; currency: string; deliveryDate: string | null; createdAt: Date }[]): Promise<OrderSnap[]> {
   const fmt = await getFormats();
   const format = await getFormatter();
   const tr = await getTranslations("orderStatus");
   return rows.map((o) => ({
     id: o.id,
-    number: `GST-${o.number}`,
+    number: `${o.reference}`,
     supplier: o.supplierName,
     status: o.status,
     statusLabel: tr(o.status),
@@ -286,10 +286,10 @@ async function proposeReorder(ctx: OrgCtx, number: number): Promise<ToolResult> 
   const rows = detail.items.slice(0, MAX_LINES).map((i) => ({ label: i.name, before: null, after: `${fmt.qty(i.orderedQtyMilli)} ${tu(i.unit)}` }));
   return {
     ok: true,
-    forModel: { proposal_shown: true, order: `GST-${detail.order.number}`, supplier: detail.order.supplierName, lines: rows.length, note: "Nothing has changed yet. Tell the buyer to check the card and tap the button. Current prices apply; unavailable products are skipped." },
+    forModel: { proposal_shown: true, order: `${detail.order.reference}`, supplier: detail.order.supplierName, lines: rows.length, note: "Nothing has changed yet. Tell the buyer to check the card and tap the button. Current prices apply; unavailable products are skipped." },
     view: {
       kind: "proposal",
-      title: t("reorderTitle", { number: `GST-${detail.order.number}`, supplier: detail.order.supplierName }),
+      title: t("reorderTitle", { number: `${detail.order.reference}`, supplier: detail.order.supplierName }),
       rows,
       note: t("reorderNote"),
       danger: false,

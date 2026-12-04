@@ -2,7 +2,7 @@ import "server-only";
 import { and, asc, eq, ilike } from "drizzle-orm";
 import { orderNumberFrom } from "@/lib/palette";
 import { getDb } from "@/server/db/client";
-import { products, supplierCustomers } from "@/server/db/schema";
+import { orders, products, supplierCustomers } from "@/server/db/schema";
 import type { OrgCtx } from "@/server/domain/context";
 import { listConnectedSuppliers } from "@/server/domain/buyer/catalog";
 import { searchCondition } from "@/server/domain/catalog/products";
@@ -28,7 +28,11 @@ export async function searchPalette(ctx: OrgCtx, rawQuery: string): Promise<Pale
   const number = orderNumberFrom(q);
   if (number !== null) {
     const href = await orderLinkTarget(ctx, number);
-    if (href) out.push({ kind: "order", id: String(number), label: `GST-${number}`, hint: "", href });
+    if (href) {
+      // The link target was found inside this company's own orders, so the counter is theirs.
+      const [row] = await getDb().select({ reference: orders.reference }).from(orders).where(eq(orders.number, number));
+      out.push({ kind: "order", id: String(number), label: row?.reference ?? String(number), hint: "", href });
+    }
   }
 
   const db = getDb();

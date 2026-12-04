@@ -34,7 +34,7 @@ export async function WhatsappShare({
   const tu = await getTranslations({ locale: "ka", namespace: "units" });
   const format = await getFormatter({ locale: "ka" });
   const values = {
-    number: `GST-${order.number}`,
+    number: order.reference,
     buyer: order.buyerName,
     count: items.length,
     total: formatMoney(order.totalMinor, order.currency),

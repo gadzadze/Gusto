@@ -39,7 +39,7 @@ describe("command palette search", () => {
     expect(byName[0].href).toBe(`/supplier/products/${product}`);
 
     const byNumber = await searchPalette(supplier, `GST-${order.number}`);
-    expect(byNumber).toEqual([{ kind: "order", id: String(order.number), label: `GST-${order.number}`, hint: "", href: `/supplier/orders/${placed.orderId}` }]);
+    expect(byNumber).toEqual([{ kind: "order", id: String(order.number), label: expect.stringMatching(new RegExp(`^\\d{6}-${order.number}$`)), hint: "", href: `/supplier/orders/${placed.orderId}` }]);
     // The other supplier cannot reach this order or this product.
     expect(await searchPalette(other, `GST-${order.number}`)).toEqual([]);
     expect((await searchPalette(other, word.toLowerCase())).map((r) => r.id)).not.toContain(product);

@@ -62,7 +62,7 @@ describe("supplier assistant", () => {
     const o2 = await place(theirs, buyer, p2);
     const pending = await runSupplierTool(mine, "list_pending_orders", {});
     if (!pending.ok) throw new Error("failed");
-    expect((pending.forModel as { orders: { number: string }[] }).orders.map((o) => o.number)).toEqual([`GST-${o1.number}`]);
+    expect((pending.forModel as { orders: { number: string }[] }).orders.map((o) => o.number)).toEqual([expect.stringMatching(new RegExp(`^\\d{6}-${o1.number}$`))]);
     expect(await runSupplierTool(mine, "get_order", { number: o2.number })).toEqual({ ok: false, error: "not_found" });
   });
 

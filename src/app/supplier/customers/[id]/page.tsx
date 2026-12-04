@@ -142,7 +142,7 @@ async function Customer({ params }: PageProps<"/supplier/customers/[id]">) {
             {insights.recent.map((o) => (
               <Link key={o.id} transitionTypes={["nav-forward"]} href={`/supplier/orders/${o.id}`} className="flex items-center gap-3 py-3">
                 <span className="min-w-0 flex-1">
-                  <span className="block font-medium tabular-nums">GST-{o.number}</span>
+                  <span className="block font-medium tabular-nums">{o.reference}</span>
                   <span className="block text-sm text-muted-foreground">{format.dateTime(o.createdAt, { dateStyle: "medium" })}</span>
                 </span>
                 <span className="shrink-0 text-right">

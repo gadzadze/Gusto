@@ -7,6 +7,8 @@ describe("palette order numbers", () => {
     expect(orderNumberFrom("gst1004")).toBe(1004);
     expect(orderNumberFrom(" gst 1004 ")).toBe(1004);
     expect(orderNumberFrom("1004")).toBe(1004);
+    expect(orderNumberFrom("261204-1004")).toBe(1004);
+    expect(orderNumberFrom("261204 1004")).toBe(1004);
   });
   it("ignores everything else", () => {
     expect(orderNumberFrom("100")).toBeNull();

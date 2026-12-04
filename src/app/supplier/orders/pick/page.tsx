@@ -23,7 +23,7 @@ export default async function PickPage({ searchParams }: PageProps<"/supplier/or
   return (
     <>
       <Button asChild variant="ghost" size="sm" className="mb-2 -ml-3 text-muted-foreground print:hidden">
-        <Link href="/supplier/orders?tab=confirmed">
+        <Link href="/supplier/orders?status=confirmed">
           <ArrowLeft />
           {t("back")}
         </Link>
@@ -125,7 +125,7 @@ async function Pick({ searchParams }: Pick<PageProps<"/supplier/orders/pick">, "
                 <li key={o.id} className="break-inside-avoid space-y-1">
                   <div className="text-sm">
                     <span className="mr-2 inline-flex size-6 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand">{index + 1}</span>
-                    <Link href={all ? `/o/${o.number}` : `/supplier/orders/${o.id}`} className="font-medium tabular-nums hover:underline">GST-{o.number}</Link>{" "}
+                    <Link href={all ? `/o/${o.number}` : `/supplier/orders/${o.id}`} className="font-medium tabular-nums hover:underline">{o.reference}</Link>{" "}
                     <b>{o.buyerName}</b>
                     {!all && waybillEnabled() ? <Link href={`/supplier/orders/${o.id}/waybill`} className="ml-2 text-xs text-brand underline-offset-2 hover:underline print:hidden">{tw("open")}</Link> : null}
                     {all ? <span className="ml-2 rounded-full bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand">{o.supplierName}</span> : null}

@@ -131,14 +131,14 @@ test("launch scenario - image, catalog, order, dashboards, admin tools, isolatio
   await buyer.getByRole("button", { name: "შეკვეთის გაგზავნა" }).click();
   await expect(buyer).toHaveURL(/\/buyer\/orders\/[0-9a-f-]{36}\?placed=1$/);
   const orderId = buyer.url().match(/orders\/([0-9a-f-]{36})/)![1];
-  const number = (await buyer.getByRole("heading", { level: 1 }).textContent())!.match(/GST-(\d+)/)![1];
+  const number = (await buyer.getByRole("heading", { level: 1 }).textContent())!.match(/\d{6}-(\d+)/)![1];
 
   // Supplier dashboard: one order waiting; after confirming, its value counts, as "order value".
   const region = (name: string) => supplier.getByRole("region", { name }); // the panel title carries a count badge, so match on the words
   // The week counter is one column of the figures pane: the number (with the change next to it), then this heading.
   const weekTile = () => supplier.getByRole("heading", { name: "შეკვეთები ბოლო 7 დღეში", exact: true }).locator("xpath=..");
   await supplier.goto("/supplier");
-  await expect(region("ელოდება თქვენს პასუხს")).toContainText("GST-");
+  await expect(region("ელოდება თქვენს პასუხს")).toContainText(/\d{6}-\d+/);
   await expect(region("ელოდება თქვენს პასუხს").getByRole("button", { name: "ნახვა" })).toHaveCount(1);
   await expect(weekTile().locator("p").first()).toHaveText(/^1/);
   await supplier.goto(`/supplier/orders/${orderId}`);
@@ -156,8 +156,8 @@ test("launch scenario - image, catalog, order, dashboards, admin tools, isolatio
   // Buyer dashboard: open order, most-ordered product with quick add, order again.
   await buyer.goto("/buyer");
   await expect(buyer.getByRole("heading", { name: "შეკვეთები", exact: true })).toBeVisible();
-  await expect(buyer.getByRole("link", { name: new RegExp(`GST-${number}`) }).first()).toBeVisible();
-  await expect(buyer.getByRole("heading", { name: "ყველაზე ხშირად შეკვეთილი პროდუქტები" })).toBeVisible();
+  await expect(buyer.getByRole("link", { name: new RegExp(`\\d{6}-${number}`) }).first()).toBeVisible();
+  await expect(buyer.getByRole("heading", { name: "ხშირად შეკვეთილი" })).toBeVisible();
   await expect(buyer.getByRole("button", { name: "დამატება: ყველი სულგუნი" })).toBeVisible();
   // (Order again shows on delivered orders: the ordering spec covers it. This one is still in progress.)
 
@@ -172,7 +172,7 @@ test("launch scenario - image, catalog, order, dashboards, admin tools, isolatio
   await admin.getByLabel("შეკვეთის ნომერი").fill(`GST-${number}`);
   await admin.getByRole("button", { name: "ძიება", exact: true }).click();
   await expect(admin).toHaveURL(new RegExp(`/admin/orders/${number}$`));
-  await expect(admin.getByRole("heading", { level: 1 })).toContainText(`GST-${number}`);
+  await expect(admin.getByRole("heading", { level: 1 })).toContainText(`-${number}`);
   await expect(admin.getByText(buyerName).first()).toBeVisible();
   await expect(admin.getByRole("button", { name: "დადასტურება" })).toHaveCount(0);
   await admin.goto("/admin/orders?number=abc");

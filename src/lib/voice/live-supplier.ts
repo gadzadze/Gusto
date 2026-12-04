@@ -7,7 +7,7 @@ import { GEORGIAN_SPEAKING } from "@/lib/voice/live";
 export const SUPPLIER_DECLARATIONS = [
   { name: "list_pending_orders", description: "The orders waiting for this supplier's answer (oldest first) with buyer, total and age.", parameters: { type: "OBJECT", properties: {} } },
   { name: "list_orders", description: "Orders by tab: new (waiting), confirmed (to deliver), done (delivered, rejected, cancelled).", parameters: { type: "OBJECT", properties: { tab: { type: "STRING", enum: ["new", "confirmed", "done"] } } } },
-  { name: "get_order", description: "One order by its number (the digits after GST-) with its lines.", parameters: { type: "OBJECT", properties: { number: { type: "NUMBER" } }, required: ["number"] } },
+  { name: "get_order", description: "One order by its number (the digits after the dash in the order number, for example 1003 in 261204-1003) with its lines.", parameters: { type: "OBJECT", properties: { number: { type: "NUMBER" } }, required: ["number"] } },
   { name: "list_customers", description: "This supplier's customers with status and price list.", parameters: { type: "OBJECT", properties: {} } },
   { name: "find_products", description: "Search this supplier's own products (name or code) with price, stock and whether visible. restock_only lists products with stock 0 or below, hidden_only the hidden ones. Returns the uuid needed by the propose tools.", parameters: { type: "OBJECT", properties: { query: { type: "STRING" }, restock_only: { type: "BOOLEAN" }, hidden_only: { type: "BOOLEAN" } } } },
   { name: "loading_sheet", description: "What to load for one delivery day: totals per product for the confirmed orders. day is today, tomorrow, a date YYYY-MM-DD, or none (confirmed orders with no agreed day).", parameters: { type: "OBJECT", properties: { day: { type: "STRING" } } } },
@@ -32,7 +32,7 @@ export function supplierSystemInstruction(): string {
     "You never change anything yourself. To confirm, reject or mark orders delivered, hide or show products, or change a price, call the matching propose_ tool: it only shows a card, and the supplier taps its button. Say in one short sentence that the card is ready to check, and never say that something was done before the supplier has tapped the button.",
     "Confirming means confirming exactly as ordered. If the supplier wants other quantities or a delivery day, say that this is done on the order's own screen and offer to open it.",
     "A rejection needs a reason the buyer will see. If none was given, ask for it before calling propose_reject_order.",
-    "Order numbers are the digits after GST-. Find products with find_products first and pass its uuid to the propose tools. If a name fits several products, call show_choices instead of guessing.",
+    "Order numbers look like 261204-1003; pass the digits after the dash (1003). Find products with find_products first and pass its uuid to the propose tools. If a name fits several products, call show_choices instead of guessing.",
     "Changing prices is the riskiest request: always check the product first with find_products, and use the exact figure the supplier said.",
     "If you hear no clear speech, only noise, music or a tone, say nothing.",
   ].join("\n");

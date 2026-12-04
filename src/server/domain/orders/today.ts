@@ -12,6 +12,7 @@ import { assertSupplier, type OrgCtx } from "@/server/domain/context";
 export type PendingQueueItem = {
   id: string;
   number: number;
+  reference: string;
   buyerName: string;
   totalMinor: number;
   currency: string;
@@ -25,6 +26,7 @@ export async function listPendingQueue(ctx: OrgCtx, limit = 6): Promise<PendingQ
     .select({
       id: orders.id,
       number: orders.number,
+      reference: orders.reference,
       buyerName: orders.buyerName,
       totalMinor: orders.totalMinor,
       currency: orders.currency,
@@ -85,6 +87,13 @@ export async function getOrderValueSeries(ctx: OrgCtx, days = 30): Promise<{ day
     const day = addDays(first, i);
     return { day, valueMinor: byDay.get(day) ?? 0 };
   });
+}
+
+/** The acting company's calendar (either side): today's date and its timezone. */
+export async function getOrgClock(ctx: OrgCtx, now: Date = new Date()): Promise<{ timezone: string; today: string }> {
+  const [org] = await getDb().select({ timezone: organizations.timezone }).from(organizations).where(eq(organizations.id, ctx.orgId));
+  const timezone = org?.timezone ?? "UTC";
+  return { timezone, today: todayIn(timezone, now) };
 }
 
 /** The company's calendar: today's date and its timezone. */

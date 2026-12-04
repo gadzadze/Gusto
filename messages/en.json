@@ -423,7 +423,7 @@
     "dashboard": {
       "open": "Current orders",
       "openEmpty": "You have no current orders",
-      "topTitle": "Most often ordered products",
+      "topTitle": "Often ordered",
       "topHint": "Most ordered first",
       "orderedTimes": "Ordered {count, plural, one {# time} other {# times}}",
       "from": "Supplier: {supplier}"
@@ -761,10 +761,10 @@
     "orders": {
       "title": "Order lookup",
       "label": "Order number",
-      "placeholder": "GST-1001",
+      "placeholder": "261204-1001",
       "find": "Search",
       "notFound": "No such order was found",
-      "invalid": "The number is invalid. Example: GST-1001.",
+      "invalid": "The number is invalid. Example: 261204-1001.",
       "readOnly": "View only. This view is recorded in the audit log.",
       "back": "Order lookup"
     },
@@ -1714,15 +1714,21 @@
       "newOrder": "New order received"
     },
     "title": "Orders",
-    "number": "GST-{number}",
+    "number": "{number}",
     "emptyTitle": "No orders yet",
     "emptyBuyer": "An order will appear here once you send it to a supplier",
     "emptySupplier": "When customers send you an order, it will appear here",
-    "emptyTab": "No orders in this tab",
-    "tabs": {
-      "new": "New",
-      "confirmed": "Confirmed",
-      "done": "Completed"
+    "list": {
+      "filters": { "label": "Filter", "all": "All", "closed": "Closed" },
+      "search": "Search orders",
+      "searchPlaceholder": "Number, name or product",
+      "noMatches": "Nothing found",
+      "groups": { "waiting": "Waiting for an answer", "today": "Today", "yesterday": "Yesterday", "week": "This week", "earlier": "Earlier" },
+      "items": "{count, plural, one {# product} other {# products}}",
+      "delivery": "Delivery {date}",
+      "deliverToday": "Deliver today",
+      "adjusted": "Adjusted",
+      "review": "Review"
     },
     "columns": {
       "order": "Order",
@@ -1755,6 +1761,9 @@
       "ordered": "Ordered {qty}",
       "confirmedQty": "Confirmed {qty}",
       "unavailableLine": "Out of stock",
+      "copyNumber": "Copy number {number}",
+      "copied": "Copied",
+      "stale": "No answer yet. You can send the order again on WhatsApp",
       "history": "History",
       "byBuyer": "Customer",
       "bySupplier": "Supplier",

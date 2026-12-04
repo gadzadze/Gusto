@@ -260,7 +260,7 @@ Tables (snake_case in SQL, camelCase in TypeScript):
 - `regular_orders`, `regular_order_items`: a buyer's saved reorder with one
   supplier and a weekday (max 10 per buyer).
 - `orders`:
-  - `number` (sequence, shown as `GST-1001`), buyer org, supplier org,
+  - `number` (sequence, shown as part of the reference `261204-1001`), buyer org, supplier org,
     `status`;
   - currency, totals (subtotal, VAT, total);
   - address snapshot, note;
@@ -332,8 +332,11 @@ pending ──supplier confirms (may adjust qty)──▶ confirmed ──suppli
     instead of "15,00 ₾"), which also breaks hydration.
   - Client components may *parse* input with `lib/money.ts` and
     `lib/quantity.ts`, but must not format for display.
-- **IDs:** UUIDs. Human references are `GST-<number>`, and the number is
-  never used for authorization.
+- **IDs:** UUIDs. The order number people see is `orders.reference`, `YYMMDD-NNNN` (2026-12-04): the day it was placed on the
+  supplier's calendar and the order counter ("261204-1003"). A database trigger sets it on insert (migration 0040, which also
+  backfilled old orders) and another refuses any change, so every screen, email and message shows the same string. The counter
+  (`orders.number`) alone is unique and is what lookups use: `parseOrderReference` (`lib/orders/reference.ts`) accepts
+  "261204-1003", "1003" and the old "GST-1003". Never used for authorization. Older orders keep working in links.
 - **Deletes:** orgs are deactivated, not deleted. **A supplier can delete one of its own products for good**
   (decided 2026-11-18; `deleteProduct`, "Delete product" under the Disable button on the product page, an inline
   two-step confirmation that says how many order lines and open orders include it). Disabling stays the reversible
@@ -837,7 +840,7 @@ and the delivery row is marked `skipped`, not `sent`.
 - **Cart:** one per (buyer org, supplier org), persisted. Lines are quantities only; prices are always re-resolved when read (`domain/orders/cart.ts`).
 - **Submit** (`domain/orders/submit.ts`) is one transaction: lock the cart, re-check the connection and supplier status, re-resolve prices, then compare with `expected` (what the buyer reviewed). Any difference creates nothing and returns a `changed` diff, which checkout shows (formatted on the server) for the buyer to confirm again.
 - **Idempotency:** the checkout form generates a UUID key per page load; the key is unique per buyer org. A repeated key (or a lost race on the unique index) returns the existing order.
-- **Order numbers** come from `order_number_seq` (starts at 1001), shown as `GST-1001`. The sequence is created in migration `0006` and owned by `orders.number` in `0007`.
+- **Order numbers** come from `order_number_seq` (starts at 1001), shown as `YYMMDD-1001` (`orders.reference`, migration `0040`). The sequence is created in migration `0006` and owned by `orders.number` in `0007`.
 - **Snapshots:** orders keep buyer/supplier names, currency, VAT mode and delivery address; items keep name, sku, unit, price and VAT rate.
 - **Transitions:** the table lives in `lib/orders/transitions.ts`; `domain/orders/transitions.ts` applies each with a conditional `UPDATE ... WHERE status = expected` and a history row in one transaction. Reject and supplier cancel need a reason; buyers cancel only while `pending`.
 - **Confirm** may change line quantities (0 = unavailable); totals are recomputed from the snapshot prices by `lib/orders/totals.ts` (per-line VAT).
@@ -1481,3 +1484,14 @@ interface, a dark trust band and a closing call to action.
   passing.
 - **Update this file** when a decision changes or a convention is added.
   Remove anything that stops being true.
+
+## Order lists (2026-12-04)
+
+Both sides use `listOrders` / `countOrdersByFilter` (`server/domain/orders/queries.ts`) and `OrderFilters` + `OrderList`
+(`components/orders/`): a search field (number, other company, product on the order), status chips with counts
+(all, waiting, confirmed, delivered, closed; `?status=`, `?q=`), and one tile per order under quiet headings (waiting for an answer
+first when no filter, then today, yesterday, this week, earlier, on the company's calendar). A tile is three lines: who and when,
+what and how much, number and status. Status is `OrderStatusPill`: one fixed-size pill, no dot, word centred (1.5px top padding for
+Georgian). A supplier's waiting order opens the review panel from the list (amber age after 4 h); a buyer's order that has waited
+over 24 h says so and offers the WhatsApp resend. The order number on the detail page is a copy button. Not built: swipe actions,
+a reorder button on the tile.

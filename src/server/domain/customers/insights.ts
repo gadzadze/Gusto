@@ -17,7 +17,7 @@ export type CustomerInsights = {
   lastOrderAt: Date | null;
   /** Products by confirmed quantity (rejected and cancelled orders excluded), top 5. */
   topProducts: { name: string; unit: string; orderCount: number }[];
-  recent: { id: string; number: number; status: OrderStatus; totalMinor: number; createdAt: Date }[];
+  recent: { id: string; number: number; reference: string; status: OrderStatus; totalMinor: number; createdAt: Date }[];
   currency: string | null;
 };
 
@@ -46,7 +46,7 @@ export async function getCustomerInsights(ctx: OrgCtx, customerId: string): Prom
       .from(orders)
       .where(scope),
     db
-      .select({ id: orders.id, number: orders.number, status: orders.status, totalMinor: orders.totalMinor, createdAt: orders.createdAt })
+      .select({ id: orders.id, number: orders.number, reference: orders.reference, status: orders.status, totalMinor: orders.totalMinor, createdAt: orders.createdAt })
       .from(orders)
       .where(scope)
       .orderBy(desc(orders.createdAt), desc(orders.number))

@@ -498,10 +498,13 @@ export const orders = pgTable(
   "orders",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    // Human reference, shown as GST-<number>. Never used for authorization.
+    // Unique counter. Never used for authorization.
     number: bigint("number", { mode: "number" })
       .notNull()
       .default(sql`nextval('order_number_seq')`),
+    // The number people see and quote: YYMMDD of the order on the supplier's calendar, a dash, the counter ("261204-1003").
+    // Set by the orders_set_reference trigger on insert (migration 0040), never by the app, and never changed afterwards.
+    reference: text("reference").notNull().default(""),
     buyerOrgId: uuid("buyer_org_id")
       .notNull()
       .references(() => organizations.id, { onDelete: "restrict" }),
@@ -536,6 +539,7 @@ export const orders = pgTable(
   },
   (t) => [
     uniqueIndex("orders_number_key").on(t.number),
+    uniqueIndex("orders_reference_key").on(t.reference),
     uniqueIndex("orders_buyer_idempotency_key").on(t.buyerOrgId, t.idempotencyKey),
     index("orders_supplier_status_created_idx").on(t.supplierOrgId, t.status, t.createdAt.desc()),
     index("orders_buyer_created_idx").on(t.buyerOrgId, t.createdAt.desc()),

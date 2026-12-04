@@ -110,6 +110,8 @@ export function ReviewSheet({
   buyerName,
   label,
   children,
+  className,
+  chevron = true,
 }: {
   orderId: string;
   number: string;
@@ -117,6 +119,10 @@ export function ReviewSheet({
   label: string;
   /** With children the whole row is the trigger (no separate button); the label stays as its accessible name. */
   children?: React.ReactNode;
+  /** Replaces the row's own padding and look (the order list draws its tile itself). */
+  className?: string;
+  /** The row draws its own chevron when false. */
+  chevron?: boolean;
 }) {
   const t = useTranslations("orders");
   const router = useRouter();
@@ -145,10 +151,10 @@ export function ReviewSheet({
           type="button"
           onClick={open}
           aria-label={`${label}: ${buyerName} ${number}`}
-          className="flex w-full items-center gap-3 py-3 text-left transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
+          className={className ?? "flex w-full items-center gap-3 py-3 text-left transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"}
         >
           {children}
-          <ChevronRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+          {chevron ? <ChevronRight aria-hidden className="size-4 shrink-0 text-muted-foreground" /> : null}
         </button>
       ) : (
         <Button type="button" variant="outline" size="sm" onClick={open}>

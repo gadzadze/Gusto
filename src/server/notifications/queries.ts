@@ -2,7 +2,7 @@ import "server-only";
 import { and, count, desc, eq, isNull } from "drizzle-orm";
 import { DEFAULT_PREFERENCES, type EmailPreferences } from "@/lib/notifications/plan";
 import { getDb } from "@/server/db/client";
-import { notificationPreferences, notifications } from "@/server/db/schema";
+import { notificationPreferences, notifications, orders } from "@/server/db/schema";
 import { NotFoundError } from "@/server/domain/errors";
 
 // Everything here is scoped to one user, taken from the guard's context.
@@ -28,12 +28,14 @@ export async function listNotifications(userId: string, page = 1) {
       id: notifications.id,
       event: notifications.event,
       orderNumber: notifications.orderNumber,
+      reference: orders.reference,
       link: notifications.link,
       counterpartyName: notifications.counterpartyName,
       readAt: notifications.readAt,
       createdAt: notifications.createdAt,
     })
     .from(notifications)
+    .leftJoin(orders, eq(orders.id, notifications.orderId))
     .where(where)
     .orderBy(desc(notifications.createdAt), desc(notifications.id))
     .limit(NOTIFICATIONS_PAGE_SIZE)

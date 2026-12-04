@@ -59,7 +59,7 @@ export async function NotificationsView({
                       />
                       <span className="min-w-0 flex-1">
                         <span className={cn("block truncate", !n.readAt && "font-semibold")}>
-                          {notificationTitle(n.event, n.orderNumber)}
+                          {notificationTitle(n.event, n.orderNumber, n.reference)}
                         </span>
                         <span className="block truncate text-sm text-muted-foreground">
                           {counterpartyLine(role, n.counterpartyName)} ·{" "}

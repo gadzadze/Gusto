@@ -56,7 +56,7 @@ async function Sheet({ params }: PageProps<"/supplier/orders/[id]/waybill">) {
   const money = (minor: number) => fmt.money(minor, sheet.currency);
   return (
     <WaybillSheet
-      number={`GST-${sheet.number}`}
+      number={sheet.reference}
       seller={{ name: sheet.seller.name, legalId: sheet.seller.legalId ?? "" }}
       buyer={{ name: sheet.buyer.name, legalId: sheet.buyer.legalId ?? "" }}
       delivery={{

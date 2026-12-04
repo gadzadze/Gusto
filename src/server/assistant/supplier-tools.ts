@@ -94,7 +94,7 @@ export async function runSupplierTool(ctx: OrgCtx, name: string, args: unknown):
   }
 }
 
-type OrderRow = { id: string; number: number; buyerName: string; status: OrderStatus; totalMinor: number; currency: string; deliveryDate: string | null; createdAt: Date };
+type OrderRow = { id: string; number: number; reference: string; buyerName: string; status: OrderStatus; totalMinor: number; currency: string; deliveryDate: string | null; createdAt: Date };
 
 async function snaps(rows: OrderRow[]): Promise<OrderSnap[]> {
   const fmt = await getFormats();
@@ -102,7 +102,7 @@ async function snaps(rows: OrderRow[]): Promise<OrderSnap[]> {
   const tr = await getTranslations("orderStatus");
   return rows.map((o) => ({
     id: o.id,
-    number: `GST-${o.number}`,
+    number: `${o.reference}`,
     supplier: o.buyerName,
     status: o.status,
     statusLabel: tr(o.status),
@@ -241,7 +241,7 @@ async function currencyOf(ctx: OrgCtx): Promise<string> {
   return org?.currency ?? "GEL";
 }
 
-const cannot = (missing: number[], status: string) => ({ ok: false as const, error: `not_${status}:${missing.map((n) => `GST-${n}`).join(",")}` });
+const cannot = (missing: number[], status: string) => ({ ok: false as const, error: `not_${status}:${missing.map((n) => String(n)).join(",")}` });
 
 async function proposeConfirm(ctx: OrgCtx, nums: number[]): Promise<ToolResult> {
   const { found, missing } = await ordersByNumber(ctx, nums, "pending");
@@ -250,11 +250,11 @@ async function proposeConfirm(ctx: OrgCtx, nums: number[]): Promise<ToolResult> 
   const t = await getTranslations("supplierAssistant.proposal");
   return {
     ok: true,
-    forModel: { proposal_shown: true, orders: found.map((o) => `GST-${o.number}`), skipped_not_pending: missing.map((n) => `GST-${n}`), note: "Nothing has changed yet. Tell the supplier to check the card and tap the button." },
+    forModel: { proposal_shown: true, orders: found.map((o) => `${o.reference}`), skipped_not_pending: missing.map((n) => String(n)), note: "Nothing has changed yet. Tell the supplier to check the card and tap the button." },
     view: {
       kind: "proposal",
       title: t("confirmTitle", { count: found.length }),
-      rows: found.map((o) => ({ label: `GST-${o.number} · ${o.buyerName}`, before: t("pending"), after: `${t("confirmed")} · ${fmt.money(o.totalMinor, o.currency)}` })),
+      rows: found.map((o) => ({ label: `${o.reference} · ${o.buyerName}`, before: t("pending"), after: `${t("confirmed")} · ${fmt.money(o.totalMinor, o.currency)}` })),
       note: t("confirmNote"),
       danger: false,
       confirmLabel: t("confirmButton", { count: found.length }),
@@ -272,10 +272,10 @@ async function proposeReject(ctx: OrgCtx, number: number, reason: string): Promi
   const t = await getTranslations("supplierAssistant.proposal");
   return {
     ok: true,
-    forModel: { proposal_shown: true, order: `GST-${o.number}`, reason, note: "Nothing has changed yet. Tell the supplier to check the card and tap the button. The buyer will see the reason." },
+    forModel: { proposal_shown: true, order: `${o.reference}`, reason, note: "Nothing has changed yet. Tell the supplier to check the card and tap the button. The buyer will see the reason." },
     view: {
       kind: "proposal",
-      title: t("rejectTitle", { number: `GST-${o.number}` }),
+      title: t("rejectTitle", { number: `${o.reference}` }),
       rows: [
         { label: `${o.buyerName} · ${fmt.money(o.totalMinor, o.currency)}`, before: t("pending"), after: t("rejected") },
         { label: t("reason"), before: null, after: reason },
@@ -296,11 +296,11 @@ async function proposeDeliver(ctx: OrgCtx, nums: number[]): Promise<ToolResult> 
   const t = await getTranslations("supplierAssistant.proposal");
   return {
     ok: true,
-    forModel: { proposal_shown: true, orders: found.map((o) => `GST-${o.number}`), skipped_not_confirmed: missing.map((n) => `GST-${n}`), note: "Nothing has changed yet. Tell the supplier to check the card and tap the button." },
+    forModel: { proposal_shown: true, orders: found.map((o) => `${o.reference}`), skipped_not_confirmed: missing.map((n) => String(n)), note: "Nothing has changed yet. Tell the supplier to check the card and tap the button." },
     view: {
       kind: "proposal",
       title: t("deliverTitle", { count: found.length }),
-      rows: found.map((o) => ({ label: `GST-${o.number} · ${o.buyerName}`, before: t("confirmed"), after: `${t("delivered")} · ${fmt.money(o.totalMinor, o.currency)}` })),
+      rows: found.map((o) => ({ label: `${o.reference} · ${o.buyerName}`, before: t("confirmed"), after: `${t("delivered")} · ${fmt.money(o.totalMinor, o.currency)}` })),
       note: t("deliverNote"),
       danger: false,
       confirmLabel: t("deliverButton", { count: found.length }),

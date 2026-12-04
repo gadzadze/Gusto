@@ -1,3 +1,4 @@
+import { showReference } from "@/lib/orders/reference";
 import { createTranslator } from "next-intl";
 import messages from "../../../messages/ka.json";
 import { formatMoney } from "@/lib/money";
@@ -18,8 +19,8 @@ export function counterpartyRoleFor(recipientOrgType: "buyer" | "supplier"): Cou
   return recipientOrgType === "supplier" ? "buyer" : "supplier";
 }
 
-export function notificationTitle(event: NotificationEvent, orderNumber: number | null): string {
-  return t(`event.${event}`, { number: orderNumber === null ? "" : orderRef(orderNumber) });
+export function notificationTitle(event: NotificationEvent, orderNumber: number | null, reference?: string | null): string {
+  return t(`event.${event}`, { number: orderNumber === null ? "" : orderRef(orderNumber, reference) });
 }
 
 export function counterpartyLine(role: CounterpartyRole, name: string): string {
@@ -31,14 +32,17 @@ export function renderTestPush(): { title: string; body: string } {
   return { title: t("push.testTitle"), body: t("push.testBody") };
 }
 
-export function orderRef(number: number): string {
-  return `GST-${number}`;
+/** The order's reference ("261204-1003"); only a notification written before references existed falls back to the bare counter. */
+export function orderRef(number: number, reference?: string | null): string {
+  return showReference(reference, number);
 }
 
 /** Everything an email needs, all taken from the persisted order. */
 export type OrderEmailData = {
   event: NotificationEvent;
   orderNumber: number;
+  /** The order's stored reference. */
+  reference?: string | null;
   counterpartyName: string;
   counterpartyRole: CounterpartyRole;
   itemCount: number;
@@ -59,7 +63,7 @@ function escapeHtml(value: string): string {
 }
 
 export function renderOrderEmail(data: OrderEmailData): RenderedEmail {
-  const number = orderRef(data.orderNumber);
+  const number = orderRef(data.orderNumber, data.reference);
   const subject = t(`event.${data.event}`, { number });
   const intro = t(`email.intro.${data.event}`);
   const lines = [

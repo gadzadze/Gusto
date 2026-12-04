@@ -52,7 +52,7 @@ test("order loop: cart → checkout → supplier confirms with a change → deli
   await expect(buyer).toHaveURL(/\/buyer\/orders\/[0-9a-f-]{36}\?placed=1$/);
   await expect(buyer.getByText("შეკვეთა გაიგზავნა")).toBeVisible();
   const heading = await buyer.getByRole("heading", { level: 1 }).textContent();
-  const number = heading!.match(/GST-(\d+)/)![1];
+  const number = heading!.match(/\d{6}-(\d+)/)![1];
   const buyerOrderUrl = new URL(buyer.url()).pathname;
 
   // Right under the confirmation: one press opens WhatsApp with the whole order written out.
@@ -61,7 +61,7 @@ test("order loop: cart → checkout → supplier confirms with a change → deli
   const href = (await whatsapp.getAttribute("href")) ?? "";
   expect(href).toMatch(/^https:\/\/wa\.me\/995599000000\?text=/);
   const text = decodeURIComponent(href.slice(href.indexOf("?text=") + 6));
-  expect(text).toContain(`GST-${number}`);
+  expect(text).toContain(`-${number}`);
   expect(text).toContain("• ყველი სულგუნი - 1");
   expect(text).toContain("• მაწონი - 3");
   expect(text).toContain("• კარაქი - 1");
@@ -71,7 +71,9 @@ test("order loop: cart → checkout → supplier confirms with a change → deli
 
   // Supplier: confirm with 2 მაწონი instead of 3.
   await supplier.goto("/supplier/orders");
-  await supplier.getByRole("link", { name: new RegExp(`GST-${number}`) }).click();
+  // A waiting order's tile is a button (it opens the review panel).
+  await expect(supplier.getByRole("button", { name: new RegExp(`\\d{6}-${number}`) })).toBeVisible();
+  await supplier.goto(`/o/${number}`);
   await supplier.waitForLoadState("networkidle");
   await expect(supplier.getByText("მიწოდება 11:00-მდე")).toBeVisible();
   await supplier.getByRole("button", { name: "დადასტურება" }).click();
@@ -88,8 +90,8 @@ test("order loop: cart → checkout → supplier confirms with a change → deli
   await expect(supplier.getByText(/^2 /).first()).toBeVisible();
   // The stops view lists each order with its number.
   await supplier.goto(`/supplier/orders/pick?day=${wanted}&view=stops`);
-  await expect(supplier.getByText(`GST-${number}`).first()).toBeVisible();
-  await supplier.getByRole("link", { name: `GST-${number}` }).click();
+  await expect(supplier.getByText(new RegExp(`\\d{6}-${number}`)).first()).toBeVisible();
+  await supplier.getByRole("link", { name: new RegExp(`\\d{6}-${number}`) }).click();
   await supplier.waitForLoadState("networkidle");
 
   // Buyer sees the confirmation, the change, and the new total (33,60 − 2,40 = 31,20).
