@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
-import { Label } from "@/components/ui/label";
+import { Field } from "@/components/forms/field";
 import { Select } from "@/components/ui/select";
 import { buildCategoryLookup, normalizeCategoryKey, standardCategoryFor } from "@/lib/catalog/categories-standard";
 import { categoryNamesInSheet, MAX_CATEGORIES_FROM_FILE, MAX_IMPORT_ROWS, type RawSheet } from "@/lib/catalog/import";
@@ -86,13 +86,14 @@ export function CategoriesFromFile({ existingNames }: { existingNames: string[] 
       {sheet && !found ? (
         <div className="space-y-2">
           <p className="text-sm text-muted-foreground">{t("noColumn")}</p>
-          <Label htmlFor="cat-column">{t("pickColumn")}</Label>
-          <Select id="cat-column" value={column ?? ""} onChange={(e) => setColumn(e.target.value || undefined)}>
-            <option value="">-</option>
-            {sheet.headers.map((h) => (
-              <option key={h} value={h}>{h}</option>
-            ))}
-          </Select>
+          <Field id="cat-column" label={t("pickColumn")} className="max-w-sm">
+            <Select id="cat-column" value={column ?? ""} onChange={(e) => setColumn(e.target.value || undefined)}>
+              <option value="">-</option>
+              {sheet.headers.map((h) => (
+                <option key={h} value={h}>{h}</option>
+              ))}
+            </Select>
+          </Field>
         </div>
       ) : null}
 

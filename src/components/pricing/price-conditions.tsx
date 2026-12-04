@@ -7,7 +7,7 @@ import { saveConditionsAction } from "@/app/supplier/pricing/actions";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { Field } from "@/components/forms/field";
 import { Select } from "@/components/ui/select";
 import { INTERVAL_PRESETS, PAYMENT_METHODS, bpToInput, type PaymentMethod } from "@/lib/pricing/conditions";
 import { milliToInput } from "@/lib/quantity";
@@ -44,7 +44,7 @@ export function PriceConditions({ priceListId, rules, products, disabled }: Prop
   return (
     <div className="space-y-4">
       <div className="max-w-md space-y-2">
-        <Label htmlFor="cond-scope">{t("scope")}</Label>
+        <Field id="cond-scope" label={t("scope")}>
         <Select id="cond-scope" value={scope} onChange={(event) => setScope(event.target.value)}>
           <option value="list">{t("scopeList")}</option>
           {products.map((product) => (
@@ -54,6 +54,7 @@ export function PriceConditions({ priceListId, rules, products, disabled }: Prop
             </option>
           ))}
         </Select>
+        </Field>
         <p className="text-xs text-muted-foreground">{productId === null ? t("scopeListHint") : t("scopeProductHint")}</p>
       </div>
       <ScopeEditor key={`${scope}:${stamp}`} priceListId={priceListId} productId={productId} initial={mine} inherited={rules.filter((r) => r.productId === null)} disabled={disabled} />
@@ -163,6 +164,10 @@ function ScopeEditor({
       <section className="space-y-2 glass p-4" aria-labelledby="cond-interval">
         <h3 id="cond-interval" className="font-medium">{t("intervalTitle")}</h3>
         <p className="text-sm text-muted-foreground">{t("intervalHint")}</p>
+        <p aria-hidden className="flex justify-between gap-3 pt-1 text-xs text-muted-foreground">
+          <span>{t("intervalTitle")}</span>
+          <span className="w-28 text-right">{t("qtyPctLabel")}</span>
+        </p>
         <ul className="space-y-2">
           {intervals.map((row) => (
             <li key={row.days} className="flex items-center justify-between gap-3">
@@ -171,12 +176,11 @@ function ScopeEditor({
             </li>
           ))}
         </ul>
-        <div className="flex items-end gap-2 pt-1">
-          <div className="w-32 space-y-1">
-            <Label htmlFor="cond-new-days" className="text-xs text-muted-foreground">{t("otherInterval")}</Label>
+        <div className="flex items-start gap-2 pt-1">
+          <Field id="cond-new-days" label={t("otherInterval")} className="w-44">
             <Input id="cond-new-days" inputMode="numeric" value={newDays} placeholder="45" disabled={disabled} onChange={(event) => setNewDays(event.target.value)} />
-          </div>
-          <Button type="button" variant="outline" disabled={disabled || newDays.trim() === ""} onClick={addInterval}>
+          </Field>
+          <Button type="button" variant="outline" className="h-[3.25rem]" disabled={disabled || newDays.trim() === ""} onClick={addInterval}>
             <Plus />
             {t("add")}
           </Button>
