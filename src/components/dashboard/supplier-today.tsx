@@ -79,7 +79,7 @@ export async function SupplierToday({ title, orgStatus, counts, metrics, queue, 
               ) : (
                 queue.map((o) => {
                   const late = now.getTime() - o.createdAt.getTime() > LATE_AFTER_MS;
-                  const number = to("number", { number: o.number });
+                  const number = to("number", { number: o.reference });
                   return (
                     <PanelRow key={o.id} freshId={o.id} className="py-0">
                       <ReviewSheet orderId={o.id} number={number} buyerName={o.buyerName} label={tt("review")}>

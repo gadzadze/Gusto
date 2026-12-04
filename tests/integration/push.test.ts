@@ -156,7 +156,7 @@ describe("push delivery", () => {
     expect(await channel.send!(claimed)).toEqual({ status: "sent" });
 
     expect(seen).toHaveLength(1);
-    expect(seen[0].title).toBe(`შეკვეთა GST-${notification.orderNumber} დადასტურდა`);
+    expect(seen[0].title).toMatch(new RegExp(`^შეკვეთა \\d{6}-${notification.orderNumber} დადასტურდა$`));
     expect(seen[0].body).toContain(notification.counterpartyName); // the supplier's name, as "from ..."
     expect(seen[0].body).toContain("10"); // the total
     expect(seen[0].url).toBe(`/o/${notification.orderNumber}`);

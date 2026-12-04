@@ -42,7 +42,7 @@ export async function OrderView({ detail, viewer }: { detail: OrderDetail; viewe
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-xl font-semibold tabular-nums">{t("number", { number: order.number })}</h1>
+        <h1 className="text-xl font-semibold tabular-nums">{t("number", { number: order.reference })}</h1>
         <ChangePulse value={order.status}>
           <OrderStatusBadge status={order.status} />
         </ChangePulse>

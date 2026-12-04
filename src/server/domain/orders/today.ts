@@ -12,6 +12,7 @@ import { assertSupplier, type OrgCtx } from "@/server/domain/context";
 export type PendingQueueItem = {
   id: string;
   number: number;
+  reference: string;
   buyerName: string;
   totalMinor: number;
   currency: string;
@@ -25,6 +26,7 @@ export async function listPendingQueue(ctx: OrgCtx, limit = 6): Promise<PendingQ
     .select({
       id: orders.id,
       number: orders.number,
+      reference: orders.reference,
       buyerName: orders.buyerName,
       totalMinor: orders.totalMinor,
       currency: orders.currency,

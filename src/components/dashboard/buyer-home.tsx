@@ -85,7 +85,7 @@ export async function BuyerHome({ suppliers, recent, open, regular, lastOrders, 
                     <span className="block font-medium leading-snug">{o.supplierName}</span>
                     <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
                       <OrderStatusText status={o.status} />
-                      <span className="tabular-nums">{to("number", { number: o.number })}</span>
+                      <span className="tabular-nums">{to("number", { number: o.reference })}</span>
                     </span>
                   </span>
                   <span className="shrink-0 text-right">
@@ -103,7 +103,7 @@ export async function BuyerHome({ suppliers, recent, open, regular, lastOrders, 
                 title={o.supplierName}
                 subtitle={
                   <>
-                    <span className="tabular-nums">{to("number", { number: o.number })}</span> · {fmt.money(o.totalMinor, o.currency)}
+                    <span className="tabular-nums">{to("number", { number: o.reference })}</span> · {fmt.money(o.totalMinor, o.currency)}
                     {o.status !== "delivered" ? <OrderStatusText status={o.status} className="ml-2" /> : null}
                   </>
                 }

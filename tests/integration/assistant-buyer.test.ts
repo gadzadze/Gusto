@@ -81,11 +81,11 @@ describe("assistant tools: what the buyer sees by hand", () => {
 
     expect((ok(await runBuyerTool(buyer, "list_suppliers", {})).forModel as { suppliers: unknown[] }).suppliers).toHaveLength(1);
     const orders = ok(await runBuyerTool(buyer, "list_orders", {}));
-    expect((orders.forModel as { orders: { number: string }[] }).orders.map((o) => o.number)).toEqual([`GST-${placed.number}`]);
+    expect((orders.forModel as { orders: { number: string }[] }).orders.map((o) => o.number)).toEqual([expect.stringMatching(new RegExp(`^\\d{6}-${placed.number}$`))]);
     expect((ok(await runBuyerTool(stranger, "list_orders", {})).forModel as { orders: unknown[] }).orders).toEqual([]);
 
     const one = ok(await runBuyerTool(buyer, "get_order", { number: placed.number }));
-    expect(orderSnap(one.view).number).toBe(`GST-${placed.number}`);
+    expect(orderSnap(one.view).number).toMatch(new RegExp(`^\\d{6}-${placed.number}$`));
     expect((one.forModel as { lines: unknown[] }).lines).toHaveLength(1);
     expect(await runBuyerTool(stranger, "get_order", { number: placed.number })).toEqual({ ok: false, error: "not_found" });
   });

@@ -53,9 +53,10 @@ export function createPushChannel(transport: PushTransport): Channel {
 
       let body = notification.counterpartyName;
       let url = notification.link ?? "/start";
+      let reference: string | null = null;
       if (delivery.payload.orderId) {
         const [order] = await db
-          .select({ number: orders.number, buyerOrgId: orders.buyerOrgId, totalMinor: orders.totalMinor, currency: orders.currency })
+          .select({ number: orders.number, reference: orders.reference, buyerOrgId: orders.buyerOrgId, totalMinor: orders.totalMinor, currency: orders.currency })
           .from(orders)
           .where(eq(orders.id, delivery.payload.orderId));
         if (!order) return { status: "skipped", note: "order no longer exists" };
@@ -66,8 +67,9 @@ export function createPushChannel(transport: PushTransport): Channel {
         const recipientType = memberships.some((m) => m.orgId === order.buyerOrgId) ? "buyer" : "supplier";
         body = `${counterpartyLine(counterpartyRoleFor(recipientType), notification.counterpartyName)} · ${formatMoney(order.totalMinor, order.currency)}`;
         url = `/o/${order.number}`;
+        reference = order.reference;
       }
-      const payload = { title: notificationTitle(notification.event, notification.orderNumber), body, url };
+      const payload = { title: notificationTitle(notification.event, notification.orderNumber, reference), body, url };
 
       let sent = 0;
       let failed = 0;

@@ -12,7 +12,7 @@ import { scopeOrgIds } from "@/server/domain/suppliers/brands";
 
 export type PickList = {
   day: string;
-  orders: { id: string; number: number; supplierName: string; buyerName: string; address: string; city: string; instructions: string | null; note: string | null }[];
+  orders: { id: string; number: number; reference: string; supplierName: string; buyerName: string; address: string; city: string; instructions: string | null; note: string | null }[];
   groups: {
     category: string;
     rows: {
@@ -47,6 +47,7 @@ export async function getPickList(ctx: OrgCtx, rawDay: string, all = false): Pro
       .select({
         id: orders.id,
         number: orders.number,
+        reference: orders.reference,
         supplierName: orders.supplierName,
         buyerName: orders.buyerName,
         address: orders.deliveryAddress,

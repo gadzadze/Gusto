@@ -43,7 +43,7 @@ test("buyer submits → supplier sees an unread notification and opens the order
   await buyer.waitForLoadState("networkidle");
   await buyer.getByRole("button", { name: "შეკვეთის გაგზავნა" }).click();
   await expect(buyer).toHaveURL(/\/buyer\/orders\/[0-9a-f-]{36}\?placed=1$/);
-  const number = (await buyer.getByRole("heading", { level: 1 }).textContent())!.match(/GST-(\d+)/)![1];
+  const number = (await buyer.getByRole("heading", { level: 1 }).textContent())!.match(/\d{6}-(\d+)/)![1];
   const buyerOrderUrl = new URL(buyer.url()).pathname;
 
   // WhatsApp is a link the buyer sends themselves, never a delivered state.
@@ -51,7 +51,7 @@ test("buyer submits → supplier sees an unread notification and opens the order
   await expect(whatsapp).toBeVisible();
   const href = (await whatsapp.getAttribute("href"))!;
   expect(href).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
-  expect(decodeURIComponent(href)).toContain(`GST-${number}`);
+  expect(decodeURIComponent(href)).toContain(`-${number}`);
   expect(decodeURIComponent(href)).toContain(`/o/${number}`);
   await expect(buyer.getByText("გაგზავნას თქვენ აჭერთ")).toBeVisible();
 
@@ -62,12 +62,12 @@ test("buyer submits → supplier sees an unread notification and opens the order
   await supplier.getByRole("link", { name: withOrder }).click();
   await expect(supplier).toHaveURL(/\/supplier\/notifications$/);
   await supplier.waitForLoadState("networkidle");
-  const row = supplier.getByRole("button", { name: new RegExp(`ახალი შეკვეთა GST-${number}`) });
+  const row = supplier.getByRole("button", { name: new RegExp(`ახალი შეკვეთა \\d{6}-${number}`) });
   await expect(row).toBeVisible();
   await expect(row).toContainText(buyerName);
   await row.click();
   await expect(supplier).toHaveURL(/\/supplier\/orders\/[0-9a-f-]{36}$/);
-  await expect(supplier.getByRole("heading", { level: 1 })).toContainText(`GST-${number}`);
+  await expect(supplier.getByRole("heading", { level: 1 })).toContainText(`-${number}`);
 
   // Read now: the count is gone.
   await supplier.goto("/supplier");
@@ -83,7 +83,7 @@ test("buyer submits → supplier sees an unread notification and opens the order
   await buyer.goto(buyerOrderUrl);
   await expect(buyer.getByRole("link", { name: "შეტყობინებები, წაუკითხავი: 1" })).toBeVisible();
   await buyer.goto("/buyer/notifications");
-  await expect(buyer.getByRole("button", { name: new RegExp(`შეკვეთა GST-${number} დადასტურდა`) })).toBeVisible();
+  await expect(buyer.getByRole("button", { name: new RegExp(`შეკვეთა \\d{6}-${number} დადასტურდა`) })).toBeVisible();
   await buyer.getByRole("button", { name: "ყველას წაკითხულად მონიშვნა" }).click();
   await expect(buyer.getByRole("link", { name: /წაუკითხავი/ })).toHaveCount(0);
 

@@ -77,7 +77,7 @@ test("an order survives a full restart of the web server", async ({ browser }) =
     await buyer.getByRole("button", { name: "შეკვეთის გაგზავნა" }).click();
     await expect(buyer).toHaveURL(/\/buyer\/orders\/[0-9a-f-]{36}\?placed=1$/);
     const orderPath = new URL(buyer.url()).pathname;
-    const number = (await buyer.getByRole("heading", { level: 1 }).textContent())!.match(/GST-(\d+)/)![1];
+    const number = (await buyer.getByRole("heading", { level: 1 }).textContent())!.match(/\d{6}-(\d+)/)![1];
 
     // Stop the server for real: nothing answers.
     await stopServer(server);
@@ -88,14 +88,14 @@ test("an order survives a full restart of the web server", async ({ browser }) =
 
     // Same sessions, brand-new process: the buyer's order is still there and still pending.
     await buyer.goto(orderPath);
-    await expect(buyer.getByRole("heading", { level: 1 })).toContainText(`GST-${number}`);
+    await expect(buyer.getByRole("heading", { level: 1 })).toContainText(`-${number}`);
     await expect(buyer.getByText("ახალი").first()).toBeVisible();
 
     // The supplier finds it in the inbox, with its notification, and can confirm it.
     await supplier.goto("/supplier/orders");
-    await expect(supplier.getByRole("link", { name: new RegExp(`GST-${number}`) })).toBeVisible();
+    await expect(supplier.getByRole("link", { name: new RegExp(`\\d{6}-${number}`) })).toBeVisible();
     await supplier.goto("/supplier/notifications");
-    await expect(supplier.getByRole("button", { name: new RegExp(`ახალი შეკვეთა GST-${number}`) })).toBeVisible();
+    await expect(supplier.getByRole("button", { name: new RegExp(`ახალი შეკვეთა \\d{6}-${number}`) })).toBeVisible();
     await supplier.goto(`/o/${number}`);
     await supplier.waitForLoadState("networkidle");
     await supplier.getByRole("button", { name: "დადასტურება" }).click();

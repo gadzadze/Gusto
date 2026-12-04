@@ -28,6 +28,7 @@ export type WaybillLine = {
 export type WaybillSheet = {
   orderId: string;
   number: number;
+  reference: string;
   status: OrderStatus;
   currency: string;
   pricesIncludeVat: boolean;
@@ -73,6 +74,7 @@ export async function getWaybillSheet(ctx: OrgCtx, orderId: string): Promise<Way
   return {
     orderId: order.id,
     number: order.number,
+    reference: order.reference,
     status: order.status,
     currency: order.currency,
     pricesIncludeVat: order.pricesIncludeVat,

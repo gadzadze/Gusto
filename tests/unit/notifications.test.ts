@@ -100,6 +100,7 @@ describe("email templates", () => {
   const data = {
     event: "order_submitted" as const,
     orderNumber: 1042,
+    reference: "261204-1042",
     counterpartyName: "[TEST] რესტორანი <ბარი> & Co",
     counterpartyRole: "buyer" as const,
     itemCount: 7,
@@ -110,8 +111,8 @@ describe("email templates", () => {
 
   it("uses the real order values, with the currency formatted", () => {
     const mail = renderOrderEmail(data);
-    expect(mail.subject).toBe("ახალი შეკვეთა GST-1042");
-    for (const part of ["GST-1042", "[TEST] რესტორანი <ბარი> & Co", "7", FORMATTED_TOTAL, "https://gusto.example/o/1042"]) {
+    expect(mail.subject).toBe("ახალი შეკვეთა 261204-1042");
+    for (const part of ["261204-1042", "[TEST] რესტორანი <ბარი> & Co", "7", FORMATTED_TOTAL, "https://gusto.example/o/1042"]) {
       expect(mail.text).toContain(part);
     }
     expect(mail.text).toContain("მყიდველი:");
@@ -131,12 +132,12 @@ describe("email templates", () => {
 
   it("names the supplier when the recipient is the buyer", () => {
     const mail = renderOrderEmail({ ...data, event: "order_confirmed", counterpartyRole: "supplier", counterpartyName: "[TEST] მომწოდებელი" });
-    expect(mail.subject).toBe("შეკვეთა GST-1042 დადასტურდა");
+    expect(mail.subject).toBe("შეკვეთა 261204-1042 დადასტურდა");
     expect(mail.text).toContain("მომწოდებელი: [TEST] მომწოდებელი");
   });
 
   it("has a title and counterparty line for the in-app list", () => {
-    expect(notificationTitle("order_delivered", 1001)).toBe("შეკვეთა GST-1001 მიწოდებულია");
+    expect(notificationTitle("order_delivered", 1001, "261201-1001")).toBe("შეკვეთა 261201-1001 მიწოდებულია");
     expect(counterpartyLine("buyer", "X")).toBe("მყიდველი: X");
   });
 });

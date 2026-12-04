@@ -21,7 +21,7 @@ export async function OrderList({ orders, viewer, allBrands = false }: { orders:
           <Link transitionTypes={["nav-forward"]} href={allBrands ? `/o/${o.number}` : `/${viewer}/orders/${o.id}`} className="flex items-center gap-3 px-4 py-3 hover:bg-muted/50">
             <span className="min-w-0 flex-1">
               <span className="flex flex-wrap items-center gap-2">
-                <span className="font-medium tabular-nums">{t("number", { number: o.number })}</span>
+                <span className="font-medium tabular-nums">{t("number", { number: o.reference })}</span>
                 <OrderStatusBadge status={o.status} />
               </span>
               {allBrands ? <span className="block truncate text-sm font-medium text-brand">{o.supplierName}</span> : null}

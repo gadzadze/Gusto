@@ -18,12 +18,13 @@ export type SupplierTab = keyof typeof SUPPLIER_TABS;
 
 export type OrderListItem = Pick<
   Order,
-  "id" | "number" | "status" | "buyerName" | "supplierName" | "supplierOrgId" | "currency" | "totalMinor" | "createdAt" | "deliveryDate"
+  "id" | "number" | "reference" | "status" | "buyerName" | "supplierName" | "supplierOrgId" | "currency" | "totalMinor" | "createdAt" | "deliveryDate"
 > & { itemCount: number };
 
 const listColumns = {
   id: orders.id,
   number: orders.number,
+  reference: orders.reference,
   status: orders.status,
   buyerName: orders.buyerName,
   supplierName: orders.supplierName,

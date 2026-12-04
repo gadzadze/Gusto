@@ -324,7 +324,7 @@ describe("delivery", () => {
     expect(url).toBe("https://api.resend.com/emails");
     const body = JSON.parse(String(init.body));
     expect(body.from).toBe("202 <orders@test.gusto.ge>");
-    expect(body.subject).toBe(`ახალი შეკვეთა GST-${number}`);
+    expect(body.subject).toMatch(new RegExp(`^ახალი შეკვეთა \\d{6}-${number}$`));
     expect(body.text).toContain(`${process.env.NEXT_PUBLIC_APP_URL}/o/${number}`);
     expect(body.text).toContain("20,00");
     expect(body.html).toContain(`/o/${number}`);

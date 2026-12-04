@@ -4,13 +4,13 @@ import { PageHeader } from "@/components/app-shell/page-header";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { Input } from "@/components/ui/input";
+import { parseOrderReference } from "@/lib/orders/reference";
 import { requireAdmin } from "@/server/auth/guards";
 import { Field } from "@/components/forms/field";
 
-/** "GST-1001", "gst 1001" or "1001" → 1001, else null. */
+/** "261204-1001", "GST-1001", "gst 1001" or "1001" → 1001, else null. */
 function parseOrderNumber(input: string): number | null {
-  const m = /^\s*(?:gst[-\s]?)?(\d{1,12})\s*$/i.exec(input);
-  return m ? Number.parseInt(m[1], 10) : null;
+  return parseOrderReference(input);
 }
 
 export default async function AdminOrderLookupPage({ searchParams }: PageProps<"/admin/orders">) {
