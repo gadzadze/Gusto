@@ -55,7 +55,7 @@ export function Field({
       "aria-describedby": only.props["aria-describedby"] ?? (error ? `${id}-error` : describedByHint ? `${id}-hint` : undefined),
       className: cn(
         only.props.className,
-        "min-h-14 pt-6 pb-1.5 placeholder:text-transparent focus:placeholder:text-muted-foreground",
+        "min-h-[3.25rem] pt-[1.3rem] pb-1 placeholder:text-transparent focus:placeholder:text-muted-foreground",
         (type === Textarea || type === "textarea") && "min-h-24",
       ),
     });
@@ -70,13 +70,13 @@ export function Field({
           <Label
             htmlFor={id}
             className={cn(
-              "pointer-events-none absolute left-3 right-9 top-[1.0625rem] origin-left truncate text-base font-normal leading-none text-muted-foreground transition-[top,font-size,color] duration-150 ease-[var(--ease-out)] motion-reduce:transition-none sm:text-sm",
+              "pointer-events-none absolute left-3 right-9 top-[0.9375rem] origin-left truncate text-base font-normal leading-none text-muted-foreground transition-[top,font-size,color] duration-150 ease-[var(--ease-out)] motion-reduce:transition-none sm:text-sm",
               // Floated: focused, filled, or always for a select and a date.
-              "group-has-[:focus-visible]/ctl:top-2 group-has-[:focus-visible]/ctl:text-xs group-has-[:focus-visible]/ctl:font-medium group-has-[:focus-visible]/ctl:text-brand",
-              "group-has-[input:not(:placeholder-shown)]/ctl:top-2 group-has-[input:not(:placeholder-shown)]/ctl:text-xs group-has-[input:not(:placeholder-shown)]/ctl:font-medium",
-              "group-has-[textarea:not(:placeholder-shown)]/ctl:top-2 group-has-[textarea:not(:placeholder-shown)]/ctl:text-xs group-has-[textarea:not(:placeholder-shown)]/ctl:font-medium",
-              "group-has-[[data-slot=select]]/ctl:top-2 group-has-[[data-slot=select]]/ctl:text-xs group-has-[[data-slot=select]]/ctl:font-medium",
-              "group-has-[input[type=date]]/ctl:top-2 group-has-[input[type=date]]/ctl:text-xs group-has-[input[type=date]]/ctl:font-medium",
+              "group-has-[:focus-visible]/ctl:top-1.5 group-has-[:focus-visible]/ctl:text-xs group-has-[:focus-visible]/ctl:font-medium group-has-[:focus-visible]/ctl:text-brand",
+              "group-has-[input:not(:placeholder-shown)]/ctl:top-1.5 group-has-[input:not(:placeholder-shown)]/ctl:text-xs group-has-[input:not(:placeholder-shown)]/ctl:font-medium",
+              "group-has-[textarea:not(:placeholder-shown)]/ctl:top-1.5 group-has-[textarea:not(:placeholder-shown)]/ctl:text-xs group-has-[textarea:not(:placeholder-shown)]/ctl:font-medium",
+              "group-has-[[data-slot=select]]/ctl:top-1.5 group-has-[[data-slot=select]]/ctl:text-xs group-has-[[data-slot=select]]/ctl:font-medium",
+              "group-has-[input[type=date]]/ctl:top-1.5 group-has-[input[type=date]]/ctl:text-xs group-has-[input[type=date]]/ctl:font-medium",
               error && "text-destructive group-has-[:focus-visible]/ctl:text-destructive",
             )}
           >

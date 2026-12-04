@@ -86,6 +86,10 @@ export function SupplierOrderActions({
         <div className="animate-rise-in space-y-4 glass p-4">
           <p className="font-semibold">{t("actions.confirmTitle")}</p>
           <p className="text-sm text-muted-foreground">{t("actions.confirmHint")}</p>
+          <p aria-hidden className="-mb-2 flex justify-end text-xs text-muted-foreground">
+            <span className="w-28 text-right">{t("detail.qty")}</span>
+            <span className="w-[3.75rem]" />
+          </p>
           <ul className="space-y-2">
             {lines.map((l) => (
               <li key={l.itemId} className="flex items-center gap-3">

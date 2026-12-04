@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState, useTransition } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
-import { Label } from "@/components/ui/label";
+import { Field } from "@/components/forms/field";
 import { Select } from "@/components/ui/select";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
 import {
@@ -183,11 +183,7 @@ export function ImportWizard({ savedMapping, categories }: { savedMapping: Impor
           <p className="text-sm text-muted-foreground">{t("mappingIntro")}</p>
           <div className="grid gap-4 sm:grid-cols-2">
             {IMPORT_FIELDS.map((field) => (
-              <div key={field} className="space-y-2">
-                <Label htmlFor={`map-${field}`}>
-                  {t(`fields.${field}`)}
-                  {REQUIRED_IMPORT_FIELDS.includes(field) ? " *" : ""}
-                </Label>
+              <Field key={field} id={`map-${field}`} label={`${t(`fields.${field}`)}${REQUIRED_IMPORT_FIELDS.includes(field) ? " *" : ""}`}>
                 <Select
                   id={`map-${field}`}
                   value={step.mapping[field] ?? ""}
@@ -202,7 +198,7 @@ export function ImportWizard({ savedMapping, categories }: { savedMapping: Impor
                     </option>
                   ))}
                 </Select>
-              </div>
+              </Field>
             ))}
           </div>
           <section className="space-y-4 glass p-4">
@@ -211,39 +207,41 @@ export function ImportWizard({ savedMapping, categories }: { savedMapping: Impor
               <p className="text-sm text-muted-foreground">{t("fallbacks.hint")}</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label htmlFor="fb-category">{t("fallbacks.category")}</Label>
-                <Select
-                  id="fb-category"
-                  value={fallbacks.categoryMode}
-                  onChange={(e) => setFallbacks({ ...fallbacks, categoryMode: e.target.value as Fallbacks["categoryMode"] })}
-                >
-                  <option value="error">{t("fallbacks.categoryError")}</option>
-                  <option value="guess">{t("fallbacks.categoryGuess")}</option>
-                  <option value="default">{t("fallbacks.categoryDefault")}</option>
-                </Select>
-                {fallbacks.categoryMode === "default" ? (
+              <div className="space-y-3">
+                <Field id="fb-category" label={t("fallbacks.category")}>
                   <Select
-                    aria-label={t("fallbacks.categoryDefault")}
-                    value={fallbacks.categoryId}
-                    onChange={(e) => setFallbacks({ ...fallbacks, categoryId: e.target.value })}
+                    id="fb-category"
+                    value={fallbacks.categoryMode}
+                    onChange={(e) => setFallbacks({ ...fallbacks, categoryMode: e.target.value as Fallbacks["categoryMode"] })}
                   >
-                    <option value="">{t("fallbacks.pickCategory")}</option>
-                    {categories.map((c) => (
-                      <option key={c.id} value={c.id}>{c.name}</option>
-                    ))}
+                    <option value="error">{t("fallbacks.categoryError")}</option>
+                    <option value="guess">{t("fallbacks.categoryGuess")}</option>
+                    <option value="default">{t("fallbacks.categoryDefault")}</option>
                   </Select>
+                </Field>
+                {fallbacks.categoryMode === "default" ? (
+                  <Field id="fb-category-default" label={t("fallbacks.categoryDefault")}>
+                    <Select
+                      id="fb-category-default"
+                      value={fallbacks.categoryId}
+                      onChange={(e) => setFallbacks({ ...fallbacks, categoryId: e.target.value })}
+                    >
+                      <option value="">{t("fallbacks.pickCategory")}</option>
+                      {categories.map((c) => (
+                        <option key={c.id} value={c.id}>{c.name}</option>
+                      ))}
+                    </Select>
+                  </Field>
                 ) : null}
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="fb-unit">{t("fallbacks.unit")}</Label>
+              <Field id="fb-unit" label={t("fallbacks.unit")}>
                 <Select id="fb-unit" value={fallbacks.unit} onChange={(e) => setFallbacks({ ...fallbacks, unit: e.target.value as ProductUnit | "" })}>
                   <option value="">{t("fallbacks.unitError")}</option>
                   {PRODUCT_UNITS.map((u) => (
                     <option key={u} value={u}>{tu(u)}</option>
                   ))}
                 </Select>
-              </div>
+              </Field>
               <div className="space-y-1 sm:col-span-2">
                 <label className="flex items-center gap-2 text-sm font-medium">
                   <input
