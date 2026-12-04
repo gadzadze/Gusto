@@ -52,8 +52,10 @@ export function QuantityStepper({
     useHoldRepeat(
       () => {
         const next = direction === 1 ? stepUp(qty, minQtyMilli, qtyStepMilli) : stepDown(qty, minQtyMilli, qtyStepMilli);
+        // Holding "-" stops at the smallest quantity: removing a line takes a deliberate tap, never a long press.
+        if (next === 0) return false;
         setQty(next);
-        return next > 0;
+        return true;
       },
       () => update(qty),
     );
@@ -108,7 +110,7 @@ export function QuantityStepper({
           {compact ? null : t("add")}
         </Button>
       ) : (
-        <div className="inline-flex items-center rounded-md border border-border" aria-busy={pending}>
+        <div className="inline-flex select-none items-center rounded-md border border-border [-webkit-touch-callout:none]" aria-busy={pending}>
           <Button
             type="button"
             variant="ghost"

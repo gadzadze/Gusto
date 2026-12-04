@@ -15,4 +15,10 @@ describe("touch and text defaults", () => {
   it("balances headings", () => {
     expect(css).toMatch(/h1,\s*h2,\s*h3\s*\{\s*text-wrap:\s*balance;/);
   });
+  it("keeps a held quantity button from opening the iPhone selection menu, and a hold never deletes a line", () => {
+    const stepper = readFileSync(join(process.cwd(), "src/components/orders/quantity-stepper.tsx"), "utf8");
+    expect(stepper).toContain("select-none");
+    expect(stepper).toContain("[-webkit-touch-callout:none]");
+    expect(stepper).toMatch(/if \(next === 0\) return false;/);
+  });
 });

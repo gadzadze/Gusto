@@ -822,7 +822,7 @@ function Stepper({ label, onClick, onRepeat, children }: { label: string; onClic
       }}
       {...hold}
       aria-label={label}
-      className="group inline-flex size-11 select-none items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand [&_svg]:size-4"
+      className="group inline-flex size-11 select-none items-center [-webkit-touch-callout:none] justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand [&_svg]:size-4"
     >
       <span className="grid size-[34px] place-items-center rounded-full border border-input bg-[var(--glass-strong)] transition-transform group-hover:bg-muted group-active:scale-95 motion-reduce:group-active:scale-100">
         {children}
