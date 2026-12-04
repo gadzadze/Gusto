@@ -97,9 +97,13 @@ export function Field({
           {t(`validation.${toValidationKey(error)}`)}
         </p>
       ) : describedByHint ? (
-        <p id={`${id}-hint`} className="sr-only text-sm text-muted-foreground group-focus-within/field:not-sr-only group-focus-within/field:mt-1.5">
-          {hintText}
-        </p>
+        // The hint opens at once on focus and closes 300 ms after focus leaves. Without the delay, pressing a button right after
+        // typing made the hint collapse between mouse-down and mouse-up, the button moved, and the click was lost.
+        <div className="grid grid-rows-[0fr] transition-[grid-template-rows] delay-300 duration-0 group-focus-within/field:grid-rows-[1fr] group-focus-within/field:delay-0">
+          <p id={`${id}-hint`} className="min-h-0 overflow-hidden text-sm text-muted-foreground">
+            <span className="block pt-1.5">{hintText}</span>
+          </p>
+        </div>
       ) : null}
     </div>
   );
