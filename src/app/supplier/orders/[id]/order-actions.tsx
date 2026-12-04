@@ -3,6 +3,7 @@
 import { Check, PackageCheck, Printer, X, XCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
+import { Field } from "@/components/forms/field";
 import { SuccessMark } from "@/components/ui/success-mark";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
@@ -105,15 +106,10 @@ export function SupplierOrderActions({
             ))}
           </ul>
           <div className="space-y-2">
-            <Label htmlFor="confirm-date">{t("actions.deliveryDate")}</Label>
-            <Input id="confirm-date" type="date" className="max-w-56" min={minDate} max={maxDate} value={deliveryDate} onChange={(e) => setDeliveryDate(e.target.value)} />
-            <p className="text-sm text-muted-foreground">
-              {requestedDate ? t("actions.deliveryDateRequested") : t("actions.deliveryDateNone")}
-            </p>
+            <Field id="confirm-date" label={t("actions.deliveryDate")} hint={requestedDate ? t("actions.deliveryDateRequested") : t("actions.deliveryDateNone")}><Input id="confirm-date" type="date" className="max-w-56" min={minDate} max={maxDate} value={deliveryDate} onChange={(e) => setDeliveryDate(e.target.value)} /></Field>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="confirm-note">{t("actions.noteOptional")}</Label>
-            <Textarea id="confirm-note" rows={2} value={text} onChange={(e) => setText(e.target.value)} />
+            <Field id="confirm-note" label={t("actions.noteOptional")}><Textarea id="confirm-note" rows={2} value={text} onChange={(e) => setText(e.target.value)} /></Field>
           </div>
           <div className="flex gap-2">
             <Button
@@ -140,8 +136,7 @@ export function SupplierOrderActions({
 
       {mode === "reject" || mode === "cancel" ? (
         <div className="animate-rise-in space-y-3 glass p-4">
-          <Label htmlFor="reason">{mode === "reject" ? t("actions.rejectReason") : t("actions.cancelReason")}</Label>
-          <Textarea id="reason" rows={2} value={text} onChange={(e) => setText(e.target.value)} />
+          <Field id="reason" label={mode === "reject" ? t("actions.rejectReason") : t("actions.cancelReason")}><Textarea id="reason" rows={2} value={text} onChange={(e) => setText(e.target.value)} /></Field>
           <div className="flex gap-2">
             <Button
               variant="outline"

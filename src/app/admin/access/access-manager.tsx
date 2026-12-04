@@ -6,10 +6,10 @@ import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { allowEmailAction, bulkAllowAction, createAccessLinkAction, restoreEmailAction, revokeEmailAction, type BulkResult } from "./actions";
+import { Field } from "@/components/forms/field";
 
 export type AccessRow = { id: string; email: string; note: string | null; role: "buyer" | "supplier" | "both" | null; businessName: string | null; legalId: string | null; revoked: boolean; addedAt: string };
 
@@ -60,31 +60,16 @@ export function AccessManager({ rows }: { rows: AccessRow[] }) {
           });
         }}
       >
-        <div className="space-y-2">
-          <Label htmlFor="access-email">{t("email")}</Label>
-          <Input id="access-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="off" />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="access-business">{t("businessName")}</Label>
-          <Input id="access-business" value={businessName} maxLength={160} onChange={(e) => setBusinessName(e.target.value)} autoComplete="off" required={legalId !== ""} />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="access-legal-id">{t("legalId")}</Label>
-          <Input id="access-legal-id" inputMode="numeric" value={legalId} onChange={(e) => setLegalId(e.target.value)} autoComplete="off" required={businessName !== ""} />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="access-note">{t("note")}</Label>
-          <Input id="access-note" value={note} maxLength={200} placeholder={t("notePlaceholder")} onChange={(e) => setNote(e.target.value)} />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="access-role">{t("role")}</Label>
-          <Select id="access-role" value={role} onChange={(e) => setRole(e.target.value as "" | "buyer" | "supplier" | "both")} aria-describedby="access-role-hint">
+        <Field id="access-email" label={t("email")}><Input id="access-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="off" /></Field>
+        <Field id="access-business" label={t("businessName")}><Input id="access-business" value={businessName} maxLength={160} onChange={(e) => setBusinessName(e.target.value)} autoComplete="off" required={legalId !== ""} /></Field>
+        <Field id="access-legal-id" label={t("legalId")}><Input id="access-legal-id" inputMode="numeric" value={legalId} onChange={(e) => setLegalId(e.target.value)} autoComplete="off" required={businessName !== ""} /></Field>
+        <Field id="access-note" label={t("note")}><Input id="access-note" value={note} maxLength={200} placeholder={t("notePlaceholder")} onChange={(e) => setNote(e.target.value)} /></Field>
+        <Field id="access-role" label={t("role")}><Select id="access-role" value={role} onChange={(e) => setRole(e.target.value as "" | "buyer" | "supplier" | "both")} aria-describedby="access-role-hint">
             <option value="">{t("roles.any")}</option>
             <option value="supplier">{t("roles.supplier")}</option>
             <option value="buyer">{t("roles.buyer")}</option>
             <option value="both">{t("roles.both")}</option>
-          </Select>
-        </div>
+          </Select></Field>
         <Button type="submit" disabled={pending}>
           <UserPlus />
           {t("add")}
@@ -109,9 +94,7 @@ export function AccessManager({ rows }: { rows: AccessRow[] }) {
             });
           }}
         >
-          <Label htmlFor="access-bulk">{t("bulk.title")}</Label>
-          <Textarea id="access-bulk" rows={6} value={bulkText} placeholder={t("bulk.placeholder")} onChange={(e) => setBulkText(e.target.value)} />
-          <p className="text-xs text-muted-foreground">{t("bulk.hint")}</p>
+          <Field id="access-bulk" label={t("bulk.title")} hint={t("bulk.hint")}><Textarea id="access-bulk" rows={6} value={bulkText} placeholder={t("bulk.placeholder")} onChange={(e) => setBulkText(e.target.value)} /></Field>
           <Button type="submit" variant="outline" disabled={pending || bulkText.trim() === ""}>
             <UserPlus />
             {t("bulk.submit")}

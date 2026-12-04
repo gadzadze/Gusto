@@ -5,9 +5,9 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { OrgStatus } from "@/server/db/schema";
+import { Field } from "@/components/forms/field";
 
 type ReviewResult = { ok: true } | { ok: false; error: string };
 
@@ -55,9 +55,7 @@ export function ReviewPanel({
       {reasonFor ? (
         <div className="space-y-3">
           <div className="space-y-2">
-            <Label htmlFor="reason">{t("reason")}</Label>
-            <Textarea id="reason" rows={3} value={reason} onChange={(e) => setReason(e.target.value)} />
-            <p className="text-sm text-muted-foreground">{t("reasonHint")}</p>
+            <Field id="reason" label={t("reason")} hint={t("reasonHint")}><Textarea id="reason" rows={3} value={reason} onChange={(e) => setReason(e.target.value)} /></Field>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button variant={reasonFor === "suspend" ? "outline" : "default"} loading={pending} loadingLabel={tc("working")} onClick={() => run(reasonFor)}>
