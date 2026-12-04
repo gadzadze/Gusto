@@ -71,7 +71,9 @@ test("order loop: cart → checkout → supplier confirms with a change → deli
 
   // Supplier: confirm with 2 მაწონი instead of 3.
   await supplier.goto("/supplier/orders");
-  await supplier.getByRole("link", { name: new RegExp(`\\d{6}-${number}`) }).click();
+  // A waiting order's tile is a button (it opens the review panel).
+  await expect(supplier.getByRole("button", { name: new RegExp(`\\d{6}-${number}`) })).toBeVisible();
+  await supplier.goto(`/o/${number}`);
   await supplier.waitForLoadState("networkidle");
   await expect(supplier.getByText("მიწოდება 11:00-მდე")).toBeVisible();
   await supplier.getByRole("button", { name: "დადასტურება" }).click();
@@ -89,7 +91,9 @@ test("order loop: cart → checkout → supplier confirms with a change → deli
   // The stops view lists each order with its number.
   await supplier.goto(`/supplier/orders/pick?day=${wanted}&view=stops`);
   await expect(supplier.getByText(new RegExp(`\\d{6}-${number}`)).first()).toBeVisible();
-  await supplier.getByRole("link", { name: new RegExp(`\\d{6}-${number}`) }).click();
+  // A waiting order's tile is a button (it opens the review panel).
+  await expect(supplier.getByRole("button", { name: new RegExp(`\\d{6}-${number}`) })).toBeVisible();
+  await supplier.goto(`/o/${number}`);
   await supplier.waitForLoadState("networkidle");
 
   // Buyer sees the confirmation, the change, and the new total (33,60 − 2,40 = 31,20).

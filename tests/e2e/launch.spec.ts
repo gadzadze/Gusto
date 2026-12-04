@@ -157,7 +157,7 @@ test("launch scenario - image, catalog, order, dashboards, admin tools, isolatio
   await buyer.goto("/buyer");
   await expect(buyer.getByRole("heading", { name: "შეკვეთები", exact: true })).toBeVisible();
   await expect(buyer.getByRole("link", { name: new RegExp(`\\d{6}-${number}`) }).first()).toBeVisible();
-  await expect(buyer.getByRole("heading", { name: "ყველაზე ხშირად შეკვეთილი პროდუქტები" })).toBeVisible();
+  await expect(buyer.getByRole("heading", { name: "ხშირად შეკვეთილი" })).toBeVisible();
   await expect(buyer.getByRole("button", { name: "დამატება: ყველი სულგუნი" })).toBeVisible();
   // (Order again shows on delivered orders: the ordering spec covers it. This one is still in progress.)
 

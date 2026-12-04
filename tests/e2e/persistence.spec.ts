@@ -93,7 +93,7 @@ test("an order survives a full restart of the web server", async ({ browser }) =
 
     // The supplier finds it in the inbox, with its notification, and can confirm it.
     await supplier.goto("/supplier/orders");
-    await expect(supplier.getByRole("link", { name: new RegExp(`\\d{6}-${number}`) })).toBeVisible();
+    await expect(supplier.getByRole("button", { name: new RegExp(`\\d{6}-${number}`) })).toBeVisible();
     await supplier.goto("/supplier/notifications");
     await expect(supplier.getByRole("button", { name: new RegExp(`ახალი შეკვეთა \\d{6}-${number}`) })).toBeVisible();
     await supplier.goto(`/o/${number}`);
