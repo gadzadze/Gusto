@@ -260,7 +260,7 @@ Tables (snake_case in SQL, camelCase in TypeScript):
 - `regular_orders`, `regular_order_items`: a buyer's saved reorder with one
   supplier and a weekday (max 10 per buyer).
 - `orders`:
-  - `number` (sequence, shown as `GST-1001`), buyer org, supplier org,
+  - `number` (sequence, shown as part of the reference `261204-1001`), buyer org, supplier org,
     `status`;
   - currency, totals (subtotal, VAT, total);
   - address snapshot, note;
@@ -840,7 +840,7 @@ and the delivery row is marked `skipped`, not `sent`.
 - **Cart:** one per (buyer org, supplier org), persisted. Lines are quantities only; prices are always re-resolved when read (`domain/orders/cart.ts`).
 - **Submit** (`domain/orders/submit.ts`) is one transaction: lock the cart, re-check the connection and supplier status, re-resolve prices, then compare with `expected` (what the buyer reviewed). Any difference creates nothing and returns a `changed` diff, which checkout shows (formatted on the server) for the buyer to confirm again.
 - **Idempotency:** the checkout form generates a UUID key per page load; the key is unique per buyer org. A repeated key (or a lost race on the unique index) returns the existing order.
-- **Order numbers** come from `order_number_seq` (starts at 1001), shown as `GST-1001`. The sequence is created in migration `0006` and owned by `orders.number` in `0007`.
+- **Order numbers** come from `order_number_seq` (starts at 1001), shown as `YYMMDD-1001` (`orders.reference`, migration `0040`). The sequence is created in migration `0006` and owned by `orders.number` in `0007`.
 - **Snapshots:** orders keep buyer/supplier names, currency, VAT mode and delivery address; items keep name, sku, unit, price and VAT rate.
 - **Transitions:** the table lives in `lib/orders/transitions.ts`; `domain/orders/transitions.ts` applies each with a conditional `UPDATE ... WHERE status = expected` and a history row in one transaction. Reject and supplier cancel need a reason; buyers cancel only while `pending`.
 - **Confirm** may change line quantities (0 = unavailable); totals are recomputed from the snapshot prices by `lib/orders/totals.ts` (per-line VAT).

@@ -423,7 +423,7 @@
     "dashboard": {
       "open": "Current orders",
       "openEmpty": "You have no current orders",
-      "topTitle": "Most often ordered products",
+      "topTitle": "Often ordered",
       "topHint": "Most ordered first",
       "orderedTimes": "Ordered {count, plural, one {# time} other {# times}}",
       "from": "Supplier: {supplier}"
