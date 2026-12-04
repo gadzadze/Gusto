@@ -94,3 +94,12 @@ describe("motion rules", () => {
     expect(sources).toContain('transitionTypes={["nav-back"]}');
   });
 });
+
+describe("navigation speed", () => {
+  it("the sidebar lights only the pressed link and the client cache keeps pages for 30 s", () => {
+    const nav = readFileSync("src/components/app-shell/nav-links.tsx", "utf8");
+    expect(nav).toMatch(/tappedHref !== null \? item\.href === tappedHref/);
+    const config = readFileSync("next.config.ts", "utf8");
+    expect(config).toMatch(/staleTimes:\s*\{\s*dynamic:\s*30\s*\}/);
+  });
+});
