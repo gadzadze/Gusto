@@ -52,6 +52,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
+    // Going back to a page seen in the last 30 s shows it at once instead of waiting for the server again. Every page
+    // renders per request (the language is a cookie), so without this each sidebar click is a full round trip. Mutating
+    // Server Actions call refresh(), which clears this cache, so a change a person just made is never hidden by it.
+    staleTimes: { dynamic: 30 },
     serverActions: {
       // Product image uploads (max 4 MB, see server/storage/images.ts) plus
       // multipart overhead. Vercel caps function request bodies at 4.5 MB.

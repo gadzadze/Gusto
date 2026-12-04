@@ -56,21 +56,22 @@ function Count({ n, label }: { n: number; label: string }) {
   );
 }
 
-function SidebarLink({ item, area }: { item: NavItem; area: Area }) {
+function SidebarLink({ item, area, tappedHref, onTap }: { item: NavItem; area: Area; tappedHref: string | null; onTap: (href: string) => void }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const badges = useNavBadges();
-  const active = isActive(pathname, item.href, area);
+  // The pressed link is the open one at once and the old one lets go, so two items are never lit together while the page loads.
+  const active = tappedHref !== null ? item.href === tappedHref : isActive(pathname, item.href, area);
   return (
     <Link
       href={item.href}
+      onClick={() => onTap(item.href)}
       aria-current={active ? "page" : undefined}
       className={cn(
         "relative isolate flex min-h-10 items-center gap-3 rounded-md px-3 text-sm font-medium transition-[color,background-color,transform] duration-150 before:absolute before:-inset-0.5 before:content-[''] active:scale-[0.98] motion-reduce:active:scale-100",
         active ? "bg-brand-soft text-brand" : "text-muted-foreground hover:bg-muted hover:text-foreground",
       )}
     >
-      <PendingHighlight className="rounded-md" />
       <item.icon aria-hidden className="size-4" />
       {t(item.labelKey)}
       <Count n={badges?.[item.href] ?? 0} label={String(badges?.[item.href] ?? 0)} />
@@ -89,6 +90,16 @@ export function SidebarNav(props: Props) {
   const onAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
   const [openChoice, setOpenChoice] = useState<boolean | null>(null);
   const open = openChoice ?? onAdmin;
+  // Same idea as the phone bar: tied to the page it was pressed on, so it lapses by itself when the route changes.
+  const [tapped, setTapped] = useState<{ href: string; from: string } | null>(null);
+  const tappedHref = tapped && tapped.from === pathname ? tapped.href : null;
+  const onTap = (href: string) => setTapped({ href, from: pathname });
+  // A navigation that never arrives (offline, an error) must not leave the highlight on a page we are not on.
+  useEffect(() => {
+    if (!tapped) return;
+    const timer = window.setTimeout(() => setTapped(null), 6000);
+    return () => window.clearTimeout(timer);
+  }, [tapped]);
 
   const ownArea: Area | null = props.area !== "admin" ? props.area : props.homeHref ? (props.homeHref === "/buyer" ? "buyer" : "supplier") : null;
   const hasAdmin = props.area === "admin" || props.showAdminLink;
@@ -98,7 +109,7 @@ export function SidebarNav(props: Props) {
     return (
       <nav aria-label={t("menu")} className="flex flex-col gap-1">
         {NAV_ITEMS.admin.map((item) => (
-          <SidebarLink key={item.href + item.labelKey} item={item} area="admin" />
+          <SidebarLink key={item.href + item.labelKey} item={item} area="admin" tappedHref={tappedHref} onTap={onTap} />
         ))}
       </nav>
     );
@@ -108,7 +119,7 @@ export function SidebarNav(props: Props) {
   return (
     <nav aria-label={t("menu")} className="flex flex-col gap-1">
       {NAV_ITEMS[ownArea].map((item) => (
-        <SidebarLink key={item.href + item.labelKey} item={item} area={ownArea} />
+        <SidebarLink key={item.href + item.labelKey} item={item} area={ownArea} tappedHref={tappedHref} onTap={onTap} />
       ))}
       {hasAdmin ? (
         <div className="mt-1">
@@ -127,7 +138,7 @@ export function SidebarNav(props: Props) {
           {open ? (
             <div id="sidebar-admin-group" className="ml-5 mt-1 flex flex-col gap-1 border-l border-border pl-2">
               {NAV_ITEMS.admin.map((item) => (
-                <SidebarLink key={item.href + item.labelKey} item={item} area="admin" />
+                <SidebarLink key={item.href + item.labelKey} item={item} area="admin" tappedHref={tappedHref} onTap={onTap} />
               ))}
             </div>
           ) : null}

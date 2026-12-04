@@ -32,3 +32,12 @@ describe("soft glass", () => {
     expect(block).toContain(".glass");
   });
 });
+
+describe("scrollbars", () => {
+  it("are thin and grey in both themes, never burgundy", () => {
+    expect(css).toMatch(/scrollbar-width:\s*thin/);
+    expect(css).toMatch(/scrollbar-color:\s*var\(--scroll-thumb\)\s*transparent/);
+    expect(css).toMatch(/:root\[data-theme="dark"\]\s*\{\s*--scroll-thumb:/);
+    expect(css).not.toMatch(/--scroll-thumb[a-z-]*:\s*(#7a1f2b|#d46a7c)/i);
+  });
+});

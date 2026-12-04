@@ -619,3 +619,39 @@ html[data-vt="assistant"]::view-transition-new(root) {
     animation-delay: 0s !important;
   }
 }
+
+/* Quiet scrollbars (2026-12-04): a thin grey thumb with no arrows and no track, instead of the wide Windows bar that
+   clashed with the glass panes. Grey in both themes (the burgundy hover from the mock-up was not chosen). The standard
+   properties cover Chrome, Edge, Firefox and current Safari; older Safari gets the WebKit pieces below. Phones already
+   draw thin overlay bars, so nothing changes there. */
+:root {
+  --scroll-thumb: rgba(87, 83, 78, 0.4);
+  --scroll-thumb-hover: rgba(87, 83, 78, 0.62);
+}
+:root[data-theme="dark"] {
+  --scroll-thumb: rgba(168, 162, 158, 0.4);
+  --scroll-thumb-hover: rgba(168, 162, 158, 0.62);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scroll-thumb-hover);
+    background-clip: content-box;
+  }
+}
