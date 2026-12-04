@@ -94,12 +94,6 @@ async function EditProduct({ params, searchParams }: PageProps<"/supplier/produc
         <ProductImageManager productId={product.id} name={product.name} imagePath={product.imagePath} disabled={readOnly} />
       </section>
 
-      <StockPanel
-        productId={product.id}
-        currentLabel={product.stockMilli === null ? null : `${fmt.qty(product.stockMilli)} ${tu(product.unit)}`}
-        disabled={readOnly}
-      />
-
       <ProductForm
         key={product.updatedAt.toISOString()}
         mode="edit"
@@ -107,6 +101,13 @@ async function EditProduct({ params, searchParams }: PageProps<"/supplier/produc
         defaultValues={defaults}
         categories={categories}
         pricesIncludeVat={settings.pricesIncludeVat}
+        disabled={readOnly}
+      />
+
+      {/* The details people change most (name, price) come first; the optional stock count follows. */}
+      <StockPanel
+        productId={product.id}
+        currentLabel={product.stockMilli === null ? null : `${fmt.qty(product.stockMilli)} ${tu(product.unit)}`}
         disabled={readOnly}
       />
 

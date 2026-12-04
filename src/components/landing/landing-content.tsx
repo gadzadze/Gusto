@@ -16,7 +16,8 @@ import "./landing.css";
 // which sends signed-in users straight to their dashboard. Every screen on this page is a drawn
 // mock-up with fictional data; the hero says so.
 
-export function LandingContent() {
+/** `contact`: the address from LEGAL_CONTACT_EMAIL (read on the server), offered to buyers who have no invitation yet. */
+export function LandingContent({ contact = null }: { contact?: string | null }) {
   const t = useTranslations("landing");
   const tabs = [t("tour.tab1"), t("tour.tab2"), t("tour.tab3"), t("tour.tab4")];
   const views = useTourViews();
@@ -202,6 +203,11 @@ export function LandingContent() {
                   <Link className="btn ghost sm" href="/start">
                     {t("close.bCta")}
                   </Link>
+                  {contact ? (
+                    <a className="btn ghost sm" href={`mailto:${contact}`}>
+                      {t("close.bContact")}
+                    </a>
+                  ) : null}
                 </div>
               </Reveal>
             </div>

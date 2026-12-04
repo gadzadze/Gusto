@@ -1,12 +1,13 @@
 "use client";
 
-import { ImagePlus, Trash2 } from "lucide-react";
+import { ImagePlus, Loader2, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState, useTransition } from "react";
-import { BackgroundRemover } from "@/components/catalog/background-remover";
+import { useEffect, useState, useTransition } from "react";
 import { ProductImage } from "@/components/catalog/product-image";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
+import { shrinkPhotoFile } from "@/lib/catalog/prepare-photo";
+import { cn } from "@/lib/utils";
 import {
   removeProductImageAction,
   uploadProductImageAction,
@@ -27,8 +28,24 @@ export function ProductImageManager({
   const t = useTranslations("products");
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  // A chosen photo waits here so the supplier can clean its background before it is uploaded.
-  const [staged, setStaged] = useState<File | null>(null);
+  // The photo being uploaded, shown at once over the old one so the tap answers immediately. It stays until the
+  // stored photo has loaded (`waitingFor`), so there is no blank moment between the two.
+  const [preview, setPreview] = useState<string | null>(null);
+  const [waitingFor, setWaitingFor] = useState<string | null>(null);
+
+  useEffect(() => () => {
+    if (preview) URL.revokeObjectURL(preview);
+  }, [preview]);
+
+  // Never keep the preview forever if the stored photo is slow to arrive.
+  useEffect(() => {
+    if (!waitingFor) return;
+    const timer = setTimeout(() => {
+      setPreview(null);
+      setWaitingFor(null);
+    }, 8000);
+    return () => clearTimeout(timer);
+  }, [waitingFor]);
 
   const imageErrorText = (code: ImageUploadError | "invalid" | "unknown") => {
     if (code === "empty" || code === "too_large" || code === "unsupported" || code === "upload_failed") {
@@ -40,14 +57,20 @@ export function ProductImageManager({
     return t("errors.unknown");
   };
 
+  // Choosing a photo uploads it straight away: one tap, no separate "upload" step.
   const upload = (file: File) => {
     setError(null);
+    setPreview(URL.createObjectURL(file));
     startTransition(async () => {
       const formData = new FormData();
-      formData.set("image", file);
+      formData.set("image", await shrinkPhotoFile(file));
       const result = await uploadProductImageAction(productId, formData);
-      if (!result.ok) setError(imageErrorText(result.error));
-      else setStaged(null);
+      if (result.ok) {
+        setWaitingFor(result.imagePath);
+      } else {
+        setError(imageErrorText(result.error));
+        setPreview(null);
+      }
     });
   };
 
@@ -63,13 +86,34 @@ export function ProductImageManager({
     <div className="space-y-3">
       {error ? <FormAlert tone="error">{error}</FormAlert> : null}
       <div className="flex items-center gap-4">
-        <ProductImage path={imagePath} alt={name} size={112} className="border border-border" />
+        <div className="relative size-28 shrink-0">
+          <ProductImage
+            path={imagePath}
+            alt={name}
+            size={112}
+            onLoad={(loaded) => {
+              if (loaded === waitingFor) {
+                setPreview(null);
+                setWaitingFor(null);
+              }
+            }}
+          />
+          {preview ? (
+            // eslint-disable-next-line @next/next/no-img-element -- a local blob preview, not a stored image
+            <img src={preview} alt="" className={cn("absolute inset-0 size-28 rounded-md bg-muted object-cover", pending && "opacity-60")} />
+          ) : null}
+          {pending && preview ? (
+            <span className="absolute inset-0 grid place-items-center" aria-hidden>
+              <Loader2 className="size-6 animate-spin text-foreground motion-reduce:animate-none" />
+            </span>
+          ) : null}
+        </div>
         <div className="flex flex-col gap-2">
           <label
             aria-disabled={disabled || pending}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-border px-4 text-sm font-medium hover:bg-muted aria-disabled:pointer-events-none aria-disabled:opacity-50"
+            className={cn(buttonVariants({ variant: "outline" }), "cursor-pointer aria-disabled:pointer-events-none aria-disabled:opacity-50")}
           >
-            <ImagePlus aria-hidden className="size-4" />
+            <ImagePlus aria-hidden />
             {pending ? t("form.uploading") : imagePath ? t("form.replaceImage") : t("form.chooseImage")}
             <input
               type="file"
@@ -79,11 +123,11 @@ export function ProductImageManager({
               onChange={(e) => {
                 const file = e.target.files?.[0];
                 e.target.value = "";
-                if (file) setStaged(file);
+                if (file) upload(file);
               }}
             />
           </label>
-          {imagePath ? (
+          {imagePath && !preview ? (
             <Button type="button" variant="ghost" size="sm" disabled={disabled || pending} onClick={remove}>
               <Trash2 />
               {t("form.removeImage")}
@@ -91,20 +135,6 @@ export function ProductImageManager({
           ) : null}
         </div>
       </div>
-      <p className="text-sm text-muted-foreground">{t("form.imageHint")}</p>
-      {staged ? (
-        <div className="space-y-3">
-          <BackgroundRemover file={staged} onUse={setStaged} disabled={disabled || pending} />
-          <div className="flex flex-wrap items-center gap-2">
-            <Button type="button" disabled={disabled || pending} onClick={() => upload(staged)}>
-              {pending ? t("form.uploading") : t("form.uploadChosen", { name: staged.name })}
-            </Button>
-            <Button type="button" variant="ghost" disabled={pending} onClick={() => setStaged(null)}>
-              {t("form.cancelChosen")}
-            </Button>
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }

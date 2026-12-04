@@ -1,11 +1,12 @@
 import { PageSlide } from "@/components/motion/page-slide";
-import { ArrowLeft, Ban, PackageSearch } from "lucide-react";
+import { ArrowLeft, Ban, ChevronRight, PackageSearch } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/app-shell/page-header";
 import { CustomerStatusBadge } from "@/components/customers/customer-status-badge";
-import { OrderStatusBadge } from "@/components/orders/order-status-badge";
+import { ListSection } from "@/components/dashboard/list-section";
+import { OrderStatusText } from "@/components/orders/order-status-text";
 import { StatTile } from "@/components/ui/stat-tile";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
@@ -17,7 +18,7 @@ import { NotFoundError } from "@/server/domain/errors";
 import { listPriceLists } from "@/server/domain/pricing/price-lists";
 import { listTermsRequests } from "@/server/domain/pricing/conditions";
 import { isPaymentMethod } from "@/lib/pricing/conditions";
-import { CustomerControls } from "./customer-controls";
+import { CustomerBlock, CustomerControls } from "./customer-controls";
 import { CustomerTerms } from "./customer-terms";
 import { CustomerNote } from "./customer-note";
 import { getFormats } from "@/server/i18n/formats";
@@ -128,37 +129,42 @@ async function Customer({ params }: PageProps<"/supplier/customers/[id]">) {
             <StatTile label={t("detail.firstOrder")} value={insights.firstOrderAt ? format.dateTime(insights.firstOrderAt, { dateStyle: "medium" }) : "-"} />
           </div>
           {insights.topProducts.length > 0 ? (
-            <div className="space-y-1">
-              <h3 className="text-sm font-semibold text-muted-foreground">{t("detail.topProducts")}</h3>
-              <ul className="text-sm">
-                {insights.topProducts.map((p) => (
-                  <li key={p.name} className="flex justify-between gap-3 py-1.5">
-                    <span>{p.name}</span>
-                    <span className="text-muted-foreground">{t("detail.inOrders", { count: p.orderCount })}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-          <div className="space-y-1">
-            <h3 className="text-sm font-semibold text-muted-foreground">{t("detail.recentOrders")}</h3>
-            <ul className="text-sm">
-              {insights.recent.map((o) => (
-                <li key={o.id} className="flex items-center justify-between gap-3 py-1.5">
-                  <Link href={`/supplier/orders/${o.id}`} className="font-medium tabular-nums hover:underline">GST-{o.number}</Link>
-                  <span className="text-muted-foreground">{format.dateTime(o.createdAt, { dateStyle: "medium" })}</span>
-                  <span className="tabular-nums">{fmt.money(o.totalMinor, insights.currency ?? "GEL")}</span>
-                  <OrderStatusBadge status={o.status} />
-                </li>
+            <ListSection id="customer-top-products" title={t("detail.topProducts")}>
+              {insights.topProducts.map((p) => (
+                <div key={p.name} className="flex items-baseline justify-between gap-3 py-2.5">
+                  <span className="min-w-0">{p.name}</span>
+                  <span className="shrink-0 text-sm text-muted-foreground">{t("detail.inOrders", { count: p.orderCount })}</span>
+                </div>
               ))}
-            </ul>
-          </div>
+            </ListSection>
+          ) : null}
+          <ListSection id="customer-recent-orders" title={t("detail.recentOrders")}>
+            {insights.recent.map((o) => (
+              <Link key={o.id} transitionTypes={["nav-forward"]} href={`/supplier/orders/${o.id}`} className="flex items-center gap-3 py-3">
+                <span className="min-w-0 flex-1">
+                  <span className="block font-medium tabular-nums">GST-{o.number}</span>
+                  <span className="block text-sm text-muted-foreground">{format.dateTime(o.createdAt, { dateStyle: "medium" })}</span>
+                </span>
+                <span className="shrink-0 text-right">
+                  <span className="block tabular-nums">{fmt.money(o.totalMinor, insights.currency ?? "GEL")}</span>
+                  <OrderStatusText status={o.status} className="justify-end text-sm" />
+                </span>
+                <ChevronRight aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+              </Link>
+            ))}
+          </ListSection>
         </section>
       ) : null}
 
       <section className="pt-4">
         <CustomerNote customerId={customer.id} initial={customer.privateNote ?? ""} disabled={ctx.orgStatus === "suspended"} />
       </section>
+
+      {ctx.orgStatus === "suspended" ? null : (
+        <div className="pt-4">
+          <CustomerBlock customerId={customer.id} status={customer.status} />
+        </div>
+      )}
     </div>
   );
 }

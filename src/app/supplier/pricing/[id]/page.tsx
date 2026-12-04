@@ -75,13 +75,6 @@ async function PriceList({ params, searchParams }: PageProps<"/supplier/pricing/
       <div className="space-y-4">
         <PageHeader title={list.name} actions={list.isDefault ? <Badge tone="brand">{t("default")}</Badge> : null} />
         <p className="-mt-4 text-sm text-muted-foreground">{t("customers", { count: customerCount })}</p>
-        <PriceListSettings
-          priceListId={list.id}
-          name={list.name}
-          isDefault={list.isDefault}
-          customerCount={customerCount}
-          disabled={disabled}
-        />
       </div>
 
       <section className="space-y-3">
@@ -162,6 +155,17 @@ async function PriceList({ params, searchParams }: PageProps<"/supplier/pricing/
       <section className="space-y-3 pt-4">
         <h2 className="font-semibold">{t("detail.importTitle")}</h2>
         <PriceImport priceListId={list.id} disabled={disabled} />
+      </section>
+
+      {/* Managing the list itself (copy, rename, default, delete) is rarer than setting prices: it comes last. */}
+      <section className="pt-4">
+          <PriceListSettings
+            priceListId={list.id}
+            name={list.name}
+            isDefault={list.isDefault}
+            customerCount={customerCount}
+            disabled={disabled}
+          />
       </section>
     </div>
   );

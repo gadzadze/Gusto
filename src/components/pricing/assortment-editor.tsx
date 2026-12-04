@@ -105,8 +105,10 @@ export function AssortmentEditor({
           {t("untickAll")}
         </Button>
       </div>
-      <Table>
-        <THead>
+      {/* From sm up a table; on a phone each product is one row (tick, name with its base price, the price field),
+          so the price field is never off the screen. */}
+      <Table className="max-sm:block">
+        <THead className="max-sm:hidden">
           <TR>
             <TH className="w-12">
               <span className="sr-only">{t("columns.available")}</span>
@@ -116,30 +118,35 @@ export function AssortmentEditor({
             <TH className="w-40">{t("columns.price")}</TH>
           </TR>
         </THead>
-        <TBody>
+        <TBody className="max-sm:block">
           {rows.map((r) => (
-            <TR key={r.productId}>
-              <TD>
-                <input
-                  type="checkbox"
-                  aria-label={`${r.name}: ${t("columns.available")}`}
-                  className="size-5 accent-[var(--brand)]"
-                  checked={included[r.productId]}
-                  disabled={disabled}
-                  onChange={(e) => setIncluded((v) => ({ ...v, [r.productId]: e.target.checked }))}
-                />
+            <TR key={r.productId} className="max-sm:grid max-sm:grid-cols-[2.75rem_minmax(0,1fr)_7rem] max-sm:items-center max-sm:gap-x-2 max-sm:py-2 max-sm:pl-1 max-sm:pr-3">
+              <TD className="max-sm:p-0 sm:pr-0">
+                <label className="flex size-11 cursor-pointer items-center justify-center">
+                  <input
+                    type="checkbox"
+                    aria-label={`${r.name}: ${t("columns.available")}`}
+                    className="size-5 cursor-pointer accent-[var(--brand)]"
+                    checked={included[r.productId]}
+                    disabled={disabled}
+                    onChange={(e) => setIncluded((v) => ({ ...v, [r.productId]: e.target.checked }))}
+                  />
+                </label>
               </TD>
-              <TD>
+              <TD className="max-sm:p-0">
                 <span className="font-medium">{r.name}</span>
                 {!r.isActive ? <Badge className="ml-2">{t("inactive")}</Badge> : null}
                 <span className="block text-xs text-muted-foreground">
                   {[r.sku, r.unitLabel].filter(Boolean).join(" · ")}
                 </span>
+                <span className="block text-xs tabular-nums text-muted-foreground sm:hidden">
+                  {t("columns.base")}: {r.basePriceLabel}
+                </span>
               </TD>
-              <TD className="whitespace-nowrap text-right tabular-nums text-muted-foreground">
+              <TD className="whitespace-nowrap text-right tabular-nums text-muted-foreground max-sm:hidden">
                 {r.basePriceLabel}
               </TD>
-              <TD>
+              <TD className="max-sm:p-0">
                 <Input
                   aria-label={`${r.name}: ${t("columns.price")}`}
                   inputMode="decimal"
@@ -155,10 +162,14 @@ export function AssortmentEditor({
           ))}
         </TBody>
       </Table>
-      <Button disabled={disabled || pending || changed.length === 0} onClick={save}>
-        {t("saveChanges")}
-        {changed.length > 0 ? ` (${changed.length})` : ""}
-      </Button>
+      {/* With unsaved changes the button follows the screen (above the phone's bottom bar), so a price changed near
+          the top of a long list is saved without scrolling to the end. */}
+      <div className={cn(changed.length > 0 && "sticky bottom-20 z-20 md:bottom-4")}>
+        <Button className={cn(changed.length > 0 && "shadow-lg max-sm:w-full")} loading={pending} disabled={disabled || changed.length === 0} onClick={save}>
+          {t("saveChanges")}
+          {changed.length > 0 ? ` (${changed.length})` : ""}
+        </Button>
+      </div>
     </div>
   );
 }

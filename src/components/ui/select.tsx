@@ -52,7 +52,7 @@ export const Select = React.forwardRef<HTMLSelectElement, React.ComponentProps<"
   const supported = React.useSyncExternalStore(noopSubscribe, popoverSupported, () => true);
   if (!supported || props.multiple) {
     return (
-      <div className="relative">
+      <div className="relative min-w-0">
         <select
           ref={forwardedRef}
           id={id}
@@ -245,7 +245,8 @@ function MenuSelect({
   };
 
   return (
-    <div className="relative">
+    // min-w-0: in a row next to a button, a long option name shrinks (truncated) instead of pushing the row off a phone screen.
+    <div className="relative min-w-0">
       <select
         ref={nativeRef}
         tabIndex={-1}

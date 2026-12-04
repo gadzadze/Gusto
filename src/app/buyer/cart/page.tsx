@@ -103,7 +103,8 @@ async function Carts({ searchParams }: Pick<PageProps<"/buyer/cart">, "searchPar
                   {t("shortfall", { amount: fmt.money(cart.shortfallMinor, cart.supplier.currency) })}
                 </p>
               ) : null}
-              <div className="flex flex-wrap justify-end gap-2">
+              {/* Phone: full-width buttons, the main one last (nearest the thumb). */}
+              <div className="flex flex-wrap justify-end gap-2 max-sm:flex-col max-sm:items-stretch">
                 <Button asChild variant="outline">
                   <Link href={`/buyer/suppliers/${cart.supplier.id}`}>{t("continue")}</Link>
                 </Button>

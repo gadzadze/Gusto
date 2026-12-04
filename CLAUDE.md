@@ -1088,7 +1088,8 @@ Building blocks: `Panel`/`PanelRow` (titled block with rows), `SparkBars`/`BarRo
   itself off, and while the company is `pending_review` the invite step says it opens after approval. The chart's best-day legend
   only shows once there is something to show; the loading sheet is opened from each delivery day (there is no header button). A buyer with no suppliers gets "Find a supplier" and
   "Invite a supplier" buttons.
-- **Dashboard grids use `grid-cols-[minmax(0,1fr)]` below `lg`** (2026-11-20): a plain `grid` has one `auto` column that grows to the widest non-wrapping child (an action button), which made the admin overview 22px wider than a 320px phone; the e2e `bottom-nav` spec caught it.
+- **Dashboard grids use `grid-cols-[minmax(0,1fr)]` below `lg`** (2026-11-20): a plain `grid` has one `auto` column that grows to the widest non-wrapping child (an action button), which made the admin overview 22px wider than a 320px phone; the e2e `bottom-nav` spec caught it. **Since 2026-12-03 `globals.css` makes that the default for every `.grid`** (base layer, so any `grid-cols-*` still wins), `body` has `overflow-wrap: break-word` (a long link or code wraps), the `Select` wrapper is `min-w-0`, and `Button` wraps its label below `sm` (`max-sm:whitespace-normal`): the 2026-12-03 phone audit found six pages wider than 360px from these four causes.
+- **Phone lists are rows, not tables** (2026-12-03 audit): below `sm`/`md` a list is one glass pane of rows where the whole row is the link (chevron at the end) and a status badge shows only when it is not the normal state (a disabled product, an invited or blocked customer). Done for the supplier's products, customers and a customer's recent orders, the buyer's checkout lines and the price list editor (tick, name with base price, price field; no sideways table). The buyer's catalog and search results use `ProductCard layout="row"` in one pane. A per-row delete is not on the phone row (it is on the product page and in the selection bar). The supplier product filters fold behind one button next to the search field on a phone (`FilterToggle`). Connections pages put requests waiting for an answer first, then the list, then the lookup tools (`ConnectionsSection` children).
 - **Review in a side panel** (`components/orders/review-sheet.tsx`): "Review" on a queue row opens a native modal `<dialog>`
   (focus trap, Escape and backdrop close it) that loads the order with `loadOrderReviewAction` (supplier-only, other
   company's order = not found, formatted on the server) and reuses `SupplierOrderActions` (confirm with quantities and
@@ -1233,37 +1234,14 @@ buyer's search field (`BuyerSearchForm`, on Home and Search) and an "Order by vo
   dialog is closed, a per-session cost counter. Integration test `tests/integration/voice-catalog.test.ts` was written without a test
   database to run it against.
 
-## Photo background remover
+## Product photos
 
-`components/catalog/background-remover.tsx`, `lib/image/background-removal/*`.
-On the product form and the image manager, a chosen photo can be cleaned before
-it is uploaded: the subject is cut out and centred on a flat white 1200px square
-(a JPEG named `<name>-clean.jpg`). The supplier sees before and after and picks
-one; only the chosen file is uploaded, through the normal image action.
-
-- **It runs on the supplier's device.** A module Web Worker runs BiRefNet-lite
-  (MIT, ONNX) with `onnxruntime-web` on **WebGPU**; the photo is never sent
-  anywhere. **There is no CPU fallback on purpose**: at 1024x1024 the model needs
-  more working memory than a browser's WebAssembly can address (`std::bad_alloc`,
-  measured). No WebGPU = a short "not available" note instead of the button.
-- **The model** (114 MB fp16 when the device has `shader-f16`, else 224 MB fp32)
-  is fetched from Hugging Face by the browser once, pinned to a commit and
-  **verified against a SHA-256** (`config.ts`) before use, then cached in Cache
-  Storage. That is why the CSP `connect-src` names `huggingface.co`/`*.hf.co`
-  (the one exception, asserted in `tests/unit/security-headers.test.ts`), why
-  `script-src` has `'wasm-unsafe-eval'`, and why the privacy text mentions it.
-  To change the model, update the revision, size and hash together.
-- **onnxruntime's `.wasm`/`.mjs` (the asyncify and jspi builds) are served from `/ort/`**, copied from `node_modules` by
-  `scripts/copy-ort.mjs` (`predev`/`prebuild`; git-ignored, ESLint-ignored). Do
-  not install `@huggingface/transformers`: it drags in `onnxruntime-node`
-  (about 550 MB) for nothing.
-- A cut-out that kept almost nothing or almost everything (`maskCoverage`) is
-  flagged to the supplier. The pure maths is unit-tested (`math.ts`); the browser
-  run is `tests/e2e/background-removal.spec.ts`, which only runs with
-  `E2E_BG_MODEL_DIR` and `E2E_BG_PHOTO` set and **needs a real GPU**: software
-  WebGPU (SwiftShader) crashes on this model, so it was only driven up to the
-  button in the cloud sandbox. Run it, or try the feature by hand, on a machine
-  with a GPU.
+A supplier adds a photo on the product form (with the new product) or on the product page (replacing it). Choosing a
+photo uploads it at once, with a local preview while it travels; there is no separate "upload" step. A photo over
+1.5 MB is first shrunk in the browser to at most 1600px JPEG (`shrinkPhotoFile` in `lib/catalog/prepare-photo.ts`,
+camera rotation applied), because phone photos are often over the 4 MB server limit. The server then validates and
+re-encodes it as always. **The background remover was removed on 2026-12-03** (owner's request): no in-browser model,
+no Hugging Face download, no `'wasm-unsafe-eval'`, and the privacy text no longer mentions it.
 
 ## Launch specifics (milestone 6)
 
@@ -1390,7 +1368,7 @@ supplier request form.
 - **Claims must stay true.** The policy says: only essential cookies (session, the buyer/supplier side chosen with `gusto-org`, the language `gusto-locale`), no
   analytics or ads, IP addresses kept hashed and pruned within a day, backups
   kept about 14 days, admins never see catalogs or price lists, and lists the
-  processors (Supabase, Vercel, Resend, Sentry) and the one-off model download from Hugging Face. When you add analytics, error
+  processors (Supabase, Vercel, Resend, Sentry). When you add analytics, error
   monitoring (Sentry), a new processor, a new kind of personal data or change
   retention, update `legal` **and** `LEGAL_UPDATED` in `lib/legal.ts`.
   `tests/unit/legal.test.ts` ties the 14-day claim to the backup workflow.

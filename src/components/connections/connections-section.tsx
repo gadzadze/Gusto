@@ -1,3 +1,4 @@
+import type * as React from "react";
 import { getFormatter } from "next-intl/server";
 import { ConnectionsPanel, type RequestView } from "@/components/connections/connections-panel";
 import type { OrgCtx } from "@/server/domain/context";
@@ -6,9 +7,12 @@ import { getFindable, listConnectionRequests, type RequestRow } from "@/server/d
 import { listMyBrands } from "@/server/domain/suppliers/brands";
 import { listPriceLists } from "@/server/domain/pricing/price-lists";
 
-/** Loads what the connections panel needs for the acting organization and renders it (active businesses only). */
-export async function ConnectionsSection({ ctx, inviteHref }: { ctx: OrgCtx; inviteHref: string }) {
-  if (ctx.orgStatus !== "active") return null;
+/**
+ * Loads what the connections panel needs for the acting organization and renders it (active businesses only).
+ * `children` is the page's own list, placed after any request waiting for an answer and before the lookup.
+ */
+export async function ConnectionsSection({ ctx, inviteHref, children }: { ctx: OrgCtx; inviteHref: string; children?: React.ReactNode }) {
+  if (ctx.orgStatus !== "active") return <>{children}</>;
   const format = await getFormatter();
   // Invitations sent to this business by its code (before it was here, or while it was not findable).
   await convertOpenInvitationsQuietly(ctx.orgId);
@@ -35,6 +39,8 @@ export async function ConnectionsSection({ ctx, inviteHref }: { ctx: OrgCtx; inv
       priceLists={lists.map((l) => ({ id: l.id, name: l.name, isDefault: l.isDefault }))}
       inviteHref={inviteHref}
       otherBrands={brands.filter((b) => b.id !== ctx.orgId)}
-    />
+    >
+      {children}
+    </ConnectionsPanel>
   );
 }

@@ -67,8 +67,10 @@ export function ProductCard({ product, layout = "card", caption }: { product: Pr
             <span className="min-w-0 flex-1">
               <span className="line-clamp-2 font-medium leading-snug">{product.name}</span>
               <span className="mt-0.5 block text-sm tabular-nums text-muted-foreground">
-                {product.price} / {product.unit}
+                <span className="font-medium text-foreground">{product.price}</span> / {product.unit}
+                {product.packDescription ? ` · ${product.packDescription}` : ""}
               </span>
+              {hints.length ? <span className="block text-xs text-muted-foreground">{hints.join(" · ")}</span> : null}
               {caption ? <span className="block truncate text-sm text-muted-foreground">{caption}</span> : null}
             </span>
           </button>

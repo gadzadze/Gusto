@@ -156,9 +156,9 @@ async function Catalog({ params, searchParams }: PageProps<"/buyer/suppliers/[id
         />
       ) : (
         <>
-          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          <div data-stagger className="glass px-4 md:grid md:grid-cols-2 md:gap-x-8 xl:grid-cols-3">
             {views.map((p) => (
-              <ProductCard key={p.id} product={p} />
+              <ProductCard key={p.id} product={p} layout="row" />
             ))}
           </div>
           <Pagination

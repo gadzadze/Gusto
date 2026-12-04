@@ -98,10 +98,10 @@ test("launch scenario - image, catalog, order, dashboards, admin tools, isolatio
   await selectIn(supplier.getByRole("combobox", { name: "კატეგორია", exact: true }), { label: category });
   await selectIn(supplier.getByRole("combobox", { name: "ერთეული", exact: true }), "kg");
   await supplier.getByLabel("ფასი ერთეულზე").fill("18,50");
-  // Until React has attached its change handler the chosen file is ignored; the label shows the name once it took.
+  // Until React has attached its change handler the chosen file is ignored; once it took, the picker says "replace photo".
   await expect(async () => {
     await supplier.locator('input[type="file"]').setInputFiles(photo);
-    await expect(supplier.getByText("photo.png")).toBeVisible({ timeout: 1000 });
+    await expect(supplier.getByText("ფოტოს შეცვლა")).toBeVisible({ timeout: 1000 });
   }).toPass({ timeout: 15_000 });
   await supplier.getByRole("button", { name: "პროდუქტის დამატება" }).click();
   await expect(supplier.getByText("პროდუქტი დაემატა")).toBeVisible();

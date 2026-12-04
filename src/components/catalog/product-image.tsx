@@ -14,12 +14,15 @@ export function ProductImage({
   alt,
   size,
   className,
+  onLoad,
 }: {
   path: string | null;
   alt: string;
   /** Rendered size in CSS pixels (square). */
   size: number;
   className?: string;
+  /** Called with the path once the browser has the picture (the upload preview waits for it). */
+  onLoad?: (path: string) => void;
 }) {
   if (!path) {
     return (
@@ -42,6 +45,7 @@ export function ProductImage({
       sizes={`${size}px`}
       className={cn("shrink-0 rounded-md bg-muted object-contain", className)}
       style={{ width: size, height: size }}
+      onLoad={onLoad ? () => onLoad(path) : undefined}
     />
   );
 }
