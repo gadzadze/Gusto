@@ -32,13 +32,13 @@ test("a buyer invites a supplier and the request arrives with the buyer's name",
   await buyer.getByLabel("მომწოდებლის დასახელება").fill(supplierName);
   await buyer.getByRole("button", { name: "ბმულის შექმნა" }).click();
   // Neither phone nor email: the buyer has no way to send the link.
-  await expect(buyer.getByText("მიუთითეთ ტელეფონი ან ელფოსტა, რომ ბმული გაუგზავნოთ")).toBeVisible();
+  await expect(buyer.getByText("მიუთითეთ ტელეფონი ან ელფოსტა, რომ ბმული გაუგზავნოთ").filter({ visible: true })).toBeVisible();
   await buyer.getByLabel("ტელეფონი (WhatsApp)").fill("599 11 22 33");
   await buyer.getByRole("button", { name: "ბმულის შექმნა" }).click();
   await expect(buyer.getByRole("heading", { name: "მოწვევის ბმული მზადაა" })).toBeVisible();
   const link = await buyer.getByRole("textbox", { name: "მოწვევის ბმული მზადაა" }).inputValue();
   expect(link).toContain("/suppliers/invite/");
-  await expect(buyer.getByText(supplierName)).toBeVisible(); // listed as sent
+  await expect(buyer.getByText(supplierName).filter({ visible: true })).toBeVisible(); // listed as sent
   if (process.env.SHOTS) await buyer.screenshot({ path: `${process.env.SHOTS}/invite-buyer.png`, fullPage: true });
 
   // The supplier (signed out) opens it: the buyer's name and their own name are already there.
@@ -58,13 +58,13 @@ test("a buyer invites a supplier and the request arrives with the buyer's name",
 
   // The link is single use: opening it again shows the plain page with a notice.
   await visitor.goto(new URL(link).pathname);
-  await expect(visitor.getByText("ეს მოწვევის ბმული აღარ მოქმედებს")).toBeVisible();
+  await expect(visitor.getByText("ეს მოწვევის ბმული აღარ მოქმედებს").filter({ visible: true })).toBeVisible();
   await expect(visitor.getByLabel("კომპანიის დასახელება")).toHaveValue("");
 
   // The admin sees who invited them, and the buyer sees the request is being looked at.
   const admin = await adminWithCategory(browser, `[E2E] Invite ${suffix}`);
   await admin.goto("/admin/requests");
-  await expect(admin.getByText(`მოიწვია მყიდველმა: ${buyerName}`)).toBeVisible();
+  await expect(admin.getByText(`მოიწვია მყიდველმა: ${buyerName}`).filter({ visible: true })).toBeVisible();
   await buyer.goto("/buyer/suppliers/invite");
-  await expect(buyer.getByText("მომწოდებელმა მოთხოვნა გამოგვიგზავნა, განიხილება")).toBeVisible();
+  await expect(buyer.getByText("მომწოდებელმა მოთხოვნა გამოგვიგზავნა, განიხილება").filter({ visible: true })).toBeVisible();
 });
