@@ -70,13 +70,15 @@ export function Field({
           <Label
             htmlFor={id}
             className={cn(
-              "pointer-events-none absolute left-3 right-9 top-[0.9375rem] origin-left truncate text-base font-normal leading-none text-muted-foreground transition-[top,font-size,color] duration-150 ease-[var(--ease-out)] motion-reduce:transition-none sm:text-sm",
+              // A one-line field: the title sits on its middle. A textarea: near the top, like its first line.
+              type === Textarea || type === "textarea" ? "top-[0.7rem]" : "top-[calc(50%-0.7em)]",
+              "pointer-events-none absolute left-3 right-9 origin-left truncate text-base font-normal leading-[1.4] text-muted-foreground transition-[top,font-size,color] duration-150 ease-[var(--ease-out)] motion-reduce:transition-none sm:text-sm",
               // Floated: focused, filled, or always for a select and a date.
-              "group-has-[:focus-visible]/ctl:top-1.5 group-has-[:focus-visible]/ctl:text-xs group-has-[:focus-visible]/ctl:font-medium group-has-[:focus-visible]/ctl:text-brand",
-              "group-has-[input:not(:placeholder-shown)]/ctl:top-1.5 group-has-[input:not(:placeholder-shown)]/ctl:text-xs group-has-[input:not(:placeholder-shown)]/ctl:font-medium",
-              "group-has-[textarea:not(:placeholder-shown)]/ctl:top-1.5 group-has-[textarea:not(:placeholder-shown)]/ctl:text-xs group-has-[textarea:not(:placeholder-shown)]/ctl:font-medium",
-              "group-has-[[data-slot=select]]/ctl:top-1.5 group-has-[[data-slot=select]]/ctl:text-xs group-has-[[data-slot=select]]/ctl:font-medium",
-              "group-has-[input[type=date]]/ctl:top-1.5 group-has-[input[type=date]]/ctl:text-xs group-has-[input[type=date]]/ctl:font-medium",
+              "group-has-[:focus-visible]/ctl:top-[0.225rem] group-has-[:focus-visible]/ctl:text-xs group-has-[:focus-visible]/ctl:font-medium group-has-[:focus-visible]/ctl:text-brand",
+              "group-has-[input:not(:placeholder-shown)]/ctl:top-[0.225rem] group-has-[input:not(:placeholder-shown)]/ctl:text-xs group-has-[input:not(:placeholder-shown)]/ctl:font-medium",
+              "group-has-[textarea:not(:placeholder-shown)]/ctl:top-[0.225rem] group-has-[textarea:not(:placeholder-shown)]/ctl:text-xs group-has-[textarea:not(:placeholder-shown)]/ctl:font-medium",
+              "group-has-[[data-slot=select]]/ctl:top-[0.225rem] group-has-[[data-slot=select]]/ctl:text-xs group-has-[[data-slot=select]]/ctl:font-medium",
+              "group-has-[input[type=date]]/ctl:top-[0.225rem] group-has-[input[type=date]]/ctl:text-xs group-has-[input[type=date]]/ctl:font-medium",
               error && "text-destructive group-has-[:focus-visible]/ctl:text-destructive",
             )}
           >
