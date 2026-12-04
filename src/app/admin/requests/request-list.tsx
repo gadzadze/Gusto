@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FormAlert } from "@/components/ui/form-alert";
-import { Label } from "@/components/ui/label";
+import { Field } from "@/components/forms/field";
 import { Textarea } from "@/components/ui/textarea";
 import { reviewRequestAction } from "./actions";
 
@@ -109,10 +109,9 @@ export function RequestList({ rows }: { rows: RequestRow[] }) {
               {open ? (
                 rejecting === r.id ? (
                   <div className="space-y-3">
-                    <div className="space-y-2">
-                      <Label htmlFor={`note-${r.id}`}>{t("reasonLabel")}</Label>
+                    <Field id={`note-${r.id}`} label={t("reasonLabel")}>
                       <Textarea id={`note-${r.id}`} rows={2} value={note} onChange={(e) => setNote(e.target.value)} />
-                    </div>
+                    </Field>
                     <div className="flex flex-wrap gap-2">
                       <Button variant="outline" disabled={pending} onClick={() => run(r.id, "reject")}>
                         <X />

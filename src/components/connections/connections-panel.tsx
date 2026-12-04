@@ -18,7 +18,6 @@ import { FormAlert } from "@/components/ui/form-alert";
 import { Input } from "@/components/ui/input";
 import { Field } from "@/components/forms/field";
 import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import type { LookupResult } from "@/server/domain/connections/connections";
 
@@ -110,15 +109,14 @@ function IncomingRow({ row, role, priceLists, errorText, t }: { row: RequestView
       ) : (
         <>
           {role === "supplier" ? (
-            <div className="max-w-sm space-y-1.5">
-              <Label htmlFor={`list-${row.id}`}>{t("listLabel")}</Label>
+            <Field id={`list-${row.id}`} label={t("listLabel")} className="max-w-sm">
               <Select id={`list-${row.id}`} value={list} onChange={(event) => setList(event.target.value)}>
                 <option value="">{priceLists.some((p) => p.isDefault) ? t("listDefault") : t("listNone")}</option>
                 {priceLists.map((p) => (
                   <option key={p.id} value={p.id}>{p.name}</option>
                 ))}
               </Select>
-            </div>
+            </Field>
           ) : null}
           <div className="flex flex-wrap gap-2">
             <Button disabled={pending} onClick={() => decide(true)}>{t("approve")}</Button>
@@ -224,15 +222,14 @@ function Result({ role, result, priceLists, inviteHref, otherBrands, errorText }
         <>
           {note ? <FormAlert tone={note.tone}>{note.text}</FormAlert> : null}
           {role === "supplier" ? (
-            <div className="max-w-sm space-y-1.5">
-              <Label htmlFor="offer-list">{t("send.listLabel")}</Label>
+            <Field id="offer-list" label={t("send.listLabel")} className="max-w-sm">
               <Select id="offer-list" value={list} onChange={(event) => setList(event.target.value)}>
                 <option value="">{priceLists.some((p) => p.isDefault) ? t("send.listDefault") : t("send.listNone")}</option>
                 {priceLists.map((p) => (
                   <option key={p.id} value={p.id}>{p.name}</option>
                 ))}
               </Select>
-            </div>
+            </Field>
           ) : null}
           <Field id="request-message" label={t("send.messageLabel")} className="max-w-md">
             <Textarea

@@ -29,7 +29,7 @@ describe("floating labels", () => {
     expect(field).toContain("<Label");
     expect(field).toContain("htmlFor={id}");
     expect(field).toContain(":not(:placeholder-shown)");
-    expect(field).toContain("min-h-14");
+    expect(field).toContain("min-h-[3.25rem]");
     expect(field).toContain("[data-slot=select]");
   });
 });

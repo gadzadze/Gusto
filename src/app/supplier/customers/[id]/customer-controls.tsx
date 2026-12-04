@@ -6,7 +6,7 @@ import { useState, useTransition } from "react";
 import { InvitePanel } from "@/components/customers/invite-panel";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
-import { Label } from "@/components/ui/label";
+import { Field } from "@/components/forms/field";
 import { Select } from "@/components/ui/select";
 import type { CustomerStatus } from "@/server/db/schema";
 import {
@@ -52,16 +52,18 @@ export function CustomerControls(props: Props) {
       {message ? <FormAlert tone={message.tone}>{message.text}</FormAlert> : null}
       {links ? <InvitePanel links={links} /> : null}
 
-      <section className="max-w-md space-y-2">
-        <Label htmlFor="priceList">{t("detail.priceList")}</Label>
-        <div className="flex gap-2">
-          <Select id="priceList" value={priceListId} disabled={props.readOnly} onChange={(e) => setPriceListId(e.target.value)}>
-            <option value="">{t("basePrices")}</option>
-            {props.priceLists.map((l) => (
-              <option key={l.id} value={l.id}>{l.name}</option>
-            ))}
-          </Select>
+      <section className="max-w-md">
+        <div className="flex items-start gap-2">
+          <Field id="priceList" label={t("detail.priceList")} className="min-w-0 flex-1">
+            <Select id="priceList" value={priceListId} disabled={props.readOnly} onChange={(e) => setPriceListId(e.target.value)}>
+              <option value="">{t("basePrices")}</option>
+              {props.priceLists.map((l) => (
+                <option key={l.id} value={l.id}>{l.name}</option>
+              ))}
+            </Select>
+          </Field>
           <Button
+            className="h-[3.25rem]"
             variant="outline"
             disabled={pending || props.readOnly || priceListId === (props.priceListId ?? "")}
             onClick={() => run(() => setCustomerPriceListAction(props.customerId, priceListId), tc("saved"))}

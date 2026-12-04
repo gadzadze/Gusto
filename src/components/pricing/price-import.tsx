@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
-import { Label } from "@/components/ui/label";
+import { Field } from "@/components/forms/field";
 import { Select } from "@/components/ui/select";
 import { guessPriceMapping, MAX_IMPORT_ROWS, type PriceImportMapping, type RawSheet } from "@/lib/catalog/import";
 import type { PriceImportAnalysis } from "@/server/domain/pricing/price-import";
@@ -73,8 +73,7 @@ export function PriceImport({ priceListId, disabled }: { priceListId: string; di
         <div className="space-y-3">
           <div className="grid max-w-xl gap-3 sm:grid-cols-2">
             {(["sku", "price"] as const).map((field) => (
-              <div key={field} className="space-y-2">
-                <Label htmlFor={`price-map-${field}`}>{ti(`fields.${field}`)} *</Label>
+              <Field key={field} id={`price-map-${field}`} label={`${ti(`fields.${field}`)} *`}>
                 <Select
                   id={`price-map-${field}`}
                   value={mapping[field] ?? ""}
@@ -85,7 +84,7 @@ export function PriceImport({ priceListId, disabled }: { priceListId: string; di
                     <option key={`${h}-${i}`} value={h}>{h || `#${i + 1}`}</option>
                   ))}
                 </Select>
-              </div>
+              </Field>
             ))}
           </div>
           <div className="flex gap-2">
