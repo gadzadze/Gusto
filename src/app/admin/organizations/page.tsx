@@ -80,11 +80,11 @@ async function Organizations({ searchParams }: Pick<PageProps<"/admin/organizati
             <THead>
               <TR>
                 <TH>{tc("name")}</TH>
-                <TH className="hidden sm:table-cell">{t("type.all")}</TH>
-                <TH className="hidden sm:table-cell">{tc("legalId")}</TH>
-                <TH className="hidden sm:table-cell">{tc("city")}</TH>
+                <TH className="hidden lg:table-cell">{t("type.all")}</TH>
+                <TH className="hidden lg:table-cell">{tc("legalId")}</TH>
+                <TH className="hidden lg:table-cell">{tc("city")}</TH>
                 <TH>{tc("status")}</TH>
-                <TH className="hidden md:table-cell">{tc("registered")}</TH>
+                <TH className="hidden lg:table-cell">{tc("registered")}</TH>
               </TR>
             </THead>
             <TBody>
@@ -98,11 +98,11 @@ async function Organizations({ searchParams }: Pick<PageProps<"/admin/organizati
                       {o.name}
                     </Link>
                   </TD>
-                  <TD className="hidden text-muted-foreground sm:table-cell">{t(`typeLabel.${o.type}`)}</TD>
-                  <TD className="hidden tabular-nums text-muted-foreground sm:table-cell">{o.legalId ?? "-"}</TD>
-                  <TD className="hidden text-muted-foreground sm:table-cell">{o.city}</TD>
+                  <TD className="hidden text-muted-foreground lg:table-cell">{t(`typeLabel.${o.type}`)}</TD>
+                  <TD className="hidden tabular-nums text-muted-foreground lg:table-cell">{o.legalId ?? "-"}</TD>
+                  <TD className="hidden text-muted-foreground lg:table-cell">{o.city}</TD>
                   <TD><SupplierStatusBadge status={o.status} /></TD>
-                  <TD className="hidden text-muted-foreground md:table-cell">
+                  <TD className="hidden text-muted-foreground lg:table-cell">
                     {format.dateTime(o.createdAt, { dateStyle: "medium" })}
                   </TD>
                 </TR>

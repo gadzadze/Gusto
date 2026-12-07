@@ -136,7 +136,7 @@ export async function OrderView({ detail, viewer }: { detail: OrderDetail; viewe
               <TH className="w-8">#</TH>
               <TH>{t("detail.product")}</TH>
               <TH className="text-right">{t("detail.qty")}</TH>
-              <TH className="hidden text-right sm:table-cell">{t("detail.price")}</TH>
+              <TH className="hidden text-right lg:table-cell">{t("detail.price")}</TH>
               <TH className="text-right">{t("detail.lineTotal")}</TH>
             </TR>
           </THead>
@@ -153,7 +153,7 @@ export async function OrderView({ detail, viewer }: { detail: OrderDetail; viewe
                     </span>
                   </TD>
                   <TD className="whitespace-nowrap text-right tabular-nums">{qtyNode(item)}</TD>
-                  <TD className="hidden whitespace-nowrap text-right tabular-nums sm:table-cell">
+                  <TD className="hidden whitespace-nowrap text-right tabular-nums lg:table-cell">
                     <UnitPrice price={fmt.money(item.unitPriceMinor, order.currency)} listPrice={item.listPriceMinor === null ? null : fmt.money(item.listPriceMinor, order.currency)} adjustBp={item.adjustBp} />
                   </TD>
                   <TD className="whitespace-nowrap text-right tabular-nums">{fmt.money(item.lineTotalMinor, order.currency)}</TD>

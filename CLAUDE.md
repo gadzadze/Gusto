@@ -452,6 +452,9 @@ Black, burgundy and white.
   The page column in the app shell is `max-w-7xl` (1280px, 2026-12-07; it was 1024px and the product table needed a sideways scroll).
   It is set once in `AppShell`, so every buyer, supplier and admin page shares it; detail and form pages keep their own narrower
   `max-w-3xl` for readable lines. Do not give a list page its own width.
+  **Tables:** the sidebar takes 15rem from `md`, so a table's content area is only ~480px at 768px. Optional columns appear from `lg`
+  (1024px), not `sm` or `md`, and long free text (emails, action names, JSON) wraps (`break-all`, `line-clamp-2`) instead of `truncate`.
+  Checked with fixtures at 640, 768, 1024, 1280 and 1440px (2026-12-07): admin audit, organizations, suppliers, order lines and checkout lines.
   The phone bottom bar (`BottomNav` in `components/app-shell/nav-links.tsx`) is a **floating fully rounded bar** (a pill, like Instagram's; the open tab is a pill inside it) (2026-11-24: inset 8px from the screen edges, frosted `bg-background/85` + blur, shadow, above the safe area; page bottom padding is `pb-28`) **only the open tab shows its name**: it is a soft burgundy pill, three times as wide as the others (`flex-[3]` vs `flex-1`, the width grows over 200 ms on `--ease-out`, no transition under reduced motion), with icon and name side by side; the other tabs are icons whose name stays as their `aria-label` (so screen readers and the e2e role queries still find them, and a "More" that holds the active page counts as the open tab). The active icon has a heavier stroke, and **tapping the tab you are already on scrolls to the top** instead of reloading. It has five slots: with more
   than five items the first four show and the rest sit behind "More" (`nav.more`). A buyer and a supplier have exactly five
   (a supplier's Settings and a platform admin's Administration link carry `inAccountMenuOnPhone` and sit in the phone account
