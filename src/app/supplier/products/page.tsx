@@ -173,7 +173,7 @@ async function ProductList({ searchParams }: Pick<PageProps<"/supplier/products"
                       <Link transitionTypes={["nav-forward"]} href={`/supplier/products/${p.id}`} className="flex items-center gap-3 font-medium hover:underline">
                         <ProductImage path={p.imagePath} alt="" size={40} />
                         <span className="min-w-0">
-                          <span className="block truncate">{p.name}</span>
+                          <span className="line-clamp-2 break-words">{p.name}</span>
                           <span className="block text-xs font-normal text-muted-foreground">
                             {[p.sku, p.brand, p.packDescription].filter(Boolean).join(" · ")}
                           </span>
