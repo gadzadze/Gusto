@@ -84,7 +84,7 @@ async function Checkout({ params }: PageProps<"/buyer/checkout/[supplierId]">) {
             <TR>
               <TH>{to("product")}</TH>
               <TH className="text-right">{to("qty")}</TH>
-              <TH className="hidden text-right sm:table-cell">{to("price")}</TH>
+              <TH className="hidden text-right lg:table-cell">{to("price")}</TH>
               <TH className="text-right">{to("lineTotal")}</TH>
             </TR>
           </THead>
@@ -100,7 +100,7 @@ async function Checkout({ params }: PageProps<"/buyer/checkout/[supplierId]">) {
                   ) : null}
                 </TD>
                 <TD className="whitespace-nowrap text-right tabular-nums">{fmt.input(l.qtyMilli)} {tu(l.unit)}</TD>
-                <TD className="hidden whitespace-nowrap text-right tabular-nums sm:table-cell"><UnitPrice price={fmt.money(l.unitPriceMinor, currency)} listPrice={fmt.money(l.listPriceMinor, currency)} adjustBp={l.adjustBp} /></TD>
+                <TD className="hidden whitespace-nowrap text-right tabular-nums lg:table-cell"><UnitPrice price={fmt.money(l.unitPriceMinor, currency)} listPrice={fmt.money(l.listPriceMinor, currency)} adjustBp={l.adjustBp} /></TD>
                 <TD className="whitespace-nowrap text-right tabular-nums">{fmt.money(l.lineTotalMinor, currency)}</TD>
               </TR>
             ))}

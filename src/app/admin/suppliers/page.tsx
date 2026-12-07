@@ -62,10 +62,10 @@ async function Suppliers({ searchParams }: Pick<PageProps<"/admin/suppliers">, "
           <THead>
             <TR>
               <TH>{t("columns.name")}</TH>
-              <TH className="hidden sm:table-cell">{t("columns.city")}</TH>
+              <TH className="hidden lg:table-cell">{t("columns.city")}</TH>
               <TH>{t("columns.status")}</TH>
-              <TH className="hidden text-right sm:table-cell">{t("columns.products")}</TH>
-              <TH className="hidden md:table-cell">{t("columns.registered")}</TH>
+              <TH className="hidden text-right lg:table-cell">{t("columns.products")}</TH>
+              <TH className="hidden lg:table-cell">{t("columns.registered")}</TH>
             </TR>
           </THead>
           <TBody>
@@ -76,10 +76,10 @@ async function Suppliers({ searchParams }: Pick<PageProps<"/admin/suppliers">, "
                     {s.name}
                   </Link>
                 </TD>
-                <TD className="hidden text-muted-foreground sm:table-cell">{s.city}</TD>
+                <TD className="hidden text-muted-foreground lg:table-cell">{s.city}</TD>
                 <TD><SupplierStatusBadge status={s.status} /></TD>
-                <TD className="hidden text-right tabular-nums sm:table-cell">{s.productCount}</TD>
-                <TD className="hidden text-muted-foreground md:table-cell">
+                <TD className="hidden text-right tabular-nums lg:table-cell">{s.productCount}</TD>
+                <TD className="hidden text-muted-foreground lg:table-cell">
                   {format.dateTime(s.createdAt, { dateStyle: "medium" })}
                 </TD>
               </TR>

@@ -65,8 +65,8 @@ async function Audit({ searchParams }: Pick<PageProps<"/admin/audit">, "searchPa
                 <TH>{t("when")}</TH>
                 <TH>{t("actor")}</TH>
                 <TH>{t("action")}</TH>
-                <TH className="hidden md:table-cell">{t("target")}</TH>
-                <TH className="hidden lg:table-cell">{t("details")}</TH>
+                <TH className="hidden xl:table-cell">{t("target")}</TH>
+                <TH className="hidden xl:table-cell">{t("details")}</TH>
               </TR>
             </THead>
             <TBody>
@@ -75,14 +75,14 @@ async function Audit({ searchParams }: Pick<PageProps<"/admin/audit">, "searchPa
                   <TD className="whitespace-nowrap text-muted-foreground">
                     {format.dateTime(row.createdAt, { dateStyle: "medium", timeStyle: "short" })}
                   </TD>
-                  <TD>{row.actorEmail ?? row.actorLabel ?? t("system")}</TD>
-                  <TD className="font-mono text-xs">{row.action}</TD>
-                  <TD className="hidden md:table-cell">
+                  <TD className="break-all">{row.actorEmail ?? row.actorLabel ?? t("system")}</TD>
+                  <TD className="break-all font-mono text-xs">{row.action}</TD>
+                  <TD className="hidden xl:table-cell">
                     <span className="text-muted-foreground">{row.targetType}</span>{" "}
                     <span className="font-mono text-xs">{row.targetId.slice(0, 8)}</span>
                   </TD>
-                  <TD className="hidden max-w-xs truncate font-mono text-xs text-muted-foreground lg:table-cell">
-                    {row.data ? JSON.stringify(row.data) : ""}
+                  <TD className="hidden max-w-xs font-mono text-xs text-muted-foreground xl:table-cell">
+                    <span className="line-clamp-2 break-all">{row.data ? JSON.stringify(row.data) : ""}</span>
                   </TD>
                 </TR>
               ))}
