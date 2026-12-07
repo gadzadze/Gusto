@@ -117,7 +117,7 @@ export async function AppShell({ area, title, email, homeHref, showAdminLink, be
             <AccountMenu area={area} email={email} showAdminLink={showAdminLink} />
           </div>
         </header>
-        <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 outline-none px-4 pb-28 pt-6 sm:px-6 md:pb-10 md:pt-8 print:p-0">
+        <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 outline-none px-4 pb-28 pt-6 sm:px-6 md:pb-10 md:pt-8 print:p-0">
           {assistant ? (
             <AssistantProvider role={assistant.role} suppliers={assistant.suppliers}>
               {children}
@@ -157,7 +157,7 @@ export function AppShellSkeleton() {
       </aside>
       <div className="px-4 pt-6 sm:px-6 md:pt-8">
         <Skeleton className="h-6 w-40" />
-        <Skeleton className="mt-6 h-40 w-full max-w-5xl" />
+        <Skeleton className="mt-6 h-40 w-full max-w-7xl" />
       </div>
     </div>
   );
