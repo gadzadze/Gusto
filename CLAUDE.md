@@ -1207,7 +1207,7 @@ clean-up; pure and unit-tested), `lib/voice/wav.ts`, `server/voice/gemini.ts`.
 
 ## Voice ordering for buyers (2026-11-26, off by default)
 
-A buyer orders by speaking Georgian. **Off unless `VOICE_ORDER_ENABLED=1` and `GEMINI_API_KEY` are set (both set in production since 2026-11-28, on the owner's instruction, before a lawyer read the legal text and before any live-model test; the assistants are therefore live for approved buyers and suppliers)** (`voiceOrderEnabled()`,
+A buyer orders by speaking Georgian. **Off unless `VOICE_ORDER_ENABLED=1` and `GEMINI_API_KEY` are set (production: `VOICE_ORDER_ENABLED=0` since 2026-12-03, the client edition, see "Editions"; it was on from 2026-11-28 before a lawyer read the legal text or any live-model test, and `GEMINI_API_KEY` is still stored there but unused; the lab deployment turns it on)** (`voiceOrderEnabled()`,
 `server/voice/config.ts`); without them nothing shows. Entry points (both open the same full-screen dialog): a mic at the end of the
 buyer's search field (`BuyerSearchForm`, on Home and Search) and an "Order by voice" card under it on Home (`VoiceLauncher`,
 `components/buyer/voice/`). Only for an `active` buyer with at least one supplier that has products on their list.
