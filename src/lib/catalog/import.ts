@@ -52,8 +52,8 @@ const HEADER_ALIASES: Record<ImportField, string[]> = {
   name: ["სახელი", "დასახელება", "პროდუქტი", "პროდუქტისდასახელება", "პროდუქციისდასახელება", "საქონელი", "საქონლისდასახელება", "name", "product", "productname", "item", "itemname", "goods", "наименование", "товар", "название"],
   sku: ["sku", "კოდი", "პროდუქტისკოდი", "არტიკული", "artikuli", "code", "productcode", "itemcode", "article", "артикул", "код"],
   category: ["კატეგორია", "ჯგუფი", "პროდუქტისჯგუფი", "category", "group", "productgroup", "категория", "группа"],
-  unit: ["ერთეული", "ზომისერთეული", "განზომილება", "unit", "uom", "unitofmeasure", "measure", "ед", "единица"],
-  price: ["ფასი", "ფასიდღგთი", "ფასიდღგსგარეშე", "ღირებულება", "price", "unitprice", "cost", "ფასი₾", "ფასილარი", "ფასიგელი", "цена"],
+  unit: ["ერთეული", "ზომისერთეული", "ზომისერთ", "ერთ", "განზომილება", "unit", "uom", "unitofmeasure", "measure", "ед", "единица", "едизм", "единицаизмерения"],
+  price: ["ფასი", "ფასიდღგთი", "ფასიდღგსგარეშე", "ფასიდღგსჩათვლით", "ფასიდღგსთან", "ერთეულისფასი", "прайс", "ღირებულება", "price", "unitprice", "cost", "ფასი₾", "ფასილარი", "ფასიგელი", "цена"],
   vatRate: ["დღგ", "დღგ%", "vat", "vat%", "vatrate"],
   minQty: ["მინრაოდენობა", "მინიმალურირაოდენობა", "minqty", "minquantity", "min"],
   qtyStep: ["ბიჯი", "step", "qtystep", "increment"],
@@ -86,7 +86,21 @@ export function guessMapping(headers: string[], previous?: ImportMapping | null)
   return mapping;
 }
 
-/** Spreadsheet cells → trimmed strings; first non-empty row is the header; empty rows dropped. */
+/** How far down a file the header row may be (title, company name, date and blank lines above it). */
+const MAX_TITLE_ROWS = 15;
+
+/** A row is a header row when at least two of its cells are names we recognise for different fields. */
+function looksLikeHeaderRow(row: readonly string[]): boolean {
+  return Object.keys(guessMapping(row.map((c) => c.trim()))).length >= 2;
+}
+
+/**
+ * Spreadsheet cells → trimmed strings; empty rows dropped. The header is the
+ * first non-empty row, unless that row is not recognisable as one and a row
+ * within the next few is (a price list often starts with the company name and
+ * a date): then the rows above it are skipped. A file with no recognisable
+ * header row keeps the first row as before, and the supplier maps by hand.
+ */
 export function sheetFromCells(cells: readonly (readonly unknown[])[]): RawSheet {
   const toText = (value: unknown): string => {
     if (value === null || value === undefined) return "";
@@ -94,7 +108,12 @@ export function sheetFromCells(cells: readonly (readonly unknown[])[]): RawSheet
     return String(value).trim();
   };
   const rows = cells.map((row) => row.map(toText)).filter((row) => row.some((c) => c !== ""));
-  const [headers = [], ...data] = rows;
+  let headerAt = 0;
+  if (rows.length > 0 && !looksLikeHeaderRow(rows[0])) {
+    const found = rows.slice(1, MAX_TITLE_ROWS + 1).findIndex(looksLikeHeaderRow);
+    if (found >= 0) headerAt = found + 1;
+  }
+  const [headers = [], ...data] = rows.slice(headerAt);
   return { headers, rows: data };
 }
 
