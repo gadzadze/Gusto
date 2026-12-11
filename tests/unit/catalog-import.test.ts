@@ -11,9 +11,44 @@ describe("sheetFromCells", () => {
     const sheet = sheetFromCells([[null, ""], ["a", "b"], [1, 2.5], [null, null], [" x ", true]]);
     expect(sheet).toEqual({ headers: ["a", "b"], rows: [["1", "2.5"], ["x", "true"]] });
   });
+
+
+  it("skips title rows above the header (company name, date, blank lines)", () => {
+    const sheet = sheetFromCells([
+      ["შპს ფუდ ტრეიდი - ფასთა ჩამონათვალი"],
+      ["თარიღი: 01.12.2026"],
+      [],
+      ["დასახელება", "ერთეული", "ფასი"],
+      ["ყველი სულგუნი", "კგ", 18.5],
+    ]);
+    expect(sheet).toEqual({ headers: ["დასახელება", "ერთეული", "ფასი"], rows: [["ყველი სულგუნი", "კგ", "18.5"]] });
+    expect(guessMapping(sheet.headers)).toMatchObject({ name: "დასახელება", unit: "ერთეული", price: "ფასი" });
+  });
+
+  it("keeps the first row when it already is a header, even if a later row looks like one", () => {
+    const sheet = sheetFromCells([["Name", "Price"], ["Unit", "Price"], ["Tomato", "2"]]);
+    expect(sheet.headers).toEqual(["Name", "Price"]);
+    expect(sheet.rows).toHaveLength(2);
+  });
+
+  it("keeps the first row when no row within reach looks like a header", () => {
+    const sheet = sheetFromCells([["x", "y"], ["1", "2"]]);
+    expect(sheet.headers).toEqual(["x", "y"]);
+  });
+
+  it("does not look past the first rows for a header", () => {
+    const filler = Array.from({ length: 20 }, (_, i) => [`line ${i}`]);
+    const sheet = sheetFromCells([...filler, ["Name", "Price"], ["Tomato", "2"]]);
+    expect(sheet.headers).toEqual(["line 0"]);
+  });
 });
 
 describe("guessMapping", () => {
+  it("recognizes more spellings of price and unit headers", () => {
+    expect(guessMapping(["პროდუქტი", "ფასი (დღგ-ს ჩათვლით)", "ზომის ერთ."])).toMatchObject({ name: "პროდუქტი", price: "ფასი (დღგ-ს ჩათვლით)", unit: "ზომის ერთ." });
+    expect(guessMapping(["Наименование", "Прайс", "Ед. изм."])).toMatchObject({ price: "Прайс", unit: "Ед. изм." });
+  });
+
   it("recognizes the template's Georgian headers", () => {
     expect(guessMapping(templateHeaders)).toEqual({
       name: "სახელი",

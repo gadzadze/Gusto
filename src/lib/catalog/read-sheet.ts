@@ -47,19 +47,21 @@ export async function readSpreadsheetWithPhotos(file: File): Promise<SheetWithPh
   if (sheet.rows.length > MAX_IMPORT_ROWS) return "too_many_rows";
   if (!name.endsWith(".xlsx")) return { sheet, photos: new Map(), skippedPhotos: 0 };
 
-  // Blank rows are dropped from the sheet, so map each data row back to its row in the file.
+  // Blank rows and any title rows above the header are not in the sheet, so map each data row back to its row in the file.
   const keptRows: number[] = [];
   cells.forEach((row, i) => {
     if (row.some((c) => toText(c) !== "")) keptRows.push(i);
   });
+  // Non-empty rows above the header row (the header itself is one more, then the data rows).
+  const titleRows = keptRows.length - sheet.rows.length - 1;
   const { byRow, skipped } = extractSheetImages(await file.arrayBuffer());
   const photos = new Map<number, SheetImage>();
   let skippedPhotos = skipped;
   for (const [fileRow, image] of byRow) {
     const kept = keptRows.indexOf(fileRow);
-    // Index 0 is the header; data rows start at 1.
-    if (kept < 1) skippedPhotos += 1;
-    else photos.set(kept - 1, image);
+    // The first data row follows the title rows and the header.
+    if (kept < titleRows + 1) skippedPhotos += 1;
+    else photos.set(kept - titleRows - 1, image);
   }
   return { sheet, photos, skippedPhotos };
 }

@@ -664,6 +664,7 @@ What this codebase relies on:
     `{ headers, rows }` of strings, at most 2000 rows.
   - The server re-validates every row on commit (`lib/catalog/import.ts`)
     and never trusts the preview.
+  - **Title rows** (2026-12-11): if the first row is not recognisable as a header (fewer than two known field names) and one of the next 15 rows is, the rows above it are skipped (`sheetFromCells`); otherwise the first row stays the header. Photo rows are shifted by the same count (`read-sheet.ts`).
   - Rows are matched to existing products by SKU within the supplier.
   - Mode `all` aborts if any row is invalid; `valid_only` skips bad rows.
   - Either way it runs in one transaction.
