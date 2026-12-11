@@ -56,7 +56,7 @@ function Count({ n, label }: { n: number; label: string }) {
   );
 }
 
-function SidebarLink({ item, area, tappedHref, onTap }: { item: NavItem; area: Area; tappedHref: string | null; onTap: (href: string) => void }) {
+function SidebarLink({ item, area, tappedHref, onTap, first }: { item: NavItem; area: Area; tappedHref: string | null; onTap: (href: string) => void; first: boolean }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const badges = useNavBadges();
@@ -68,7 +68,11 @@ function SidebarLink({ item, area, tappedHref, onTap }: { item: NavItem; area: A
       onClick={() => onTap(item.href)}
       aria-current={active ? "page" : undefined}
       className={cn(
-        "relative isolate flex min-h-10 items-center gap-3 rounded-md px-3 text-sm font-medium transition-[color,background-color,transform] duration-150 before:absolute before:-inset-0.5 before:content-[''] active:scale-[0.98] motion-reduce:active:scale-100",
+        // The 2px margin keeps the full tap area while pressed. Every link but the first also reaches up over the gap above it
+        // (gap-1 = 4px, plus the margin), so the gap belongs to the list: the hover never blinks off between links and a click in
+        // a gap opens the link below it.
+        "relative isolate flex min-h-10 items-center gap-3 rounded-md px-3 text-sm font-medium transition-[color,background-color,transform] duration-150 before:absolute before:-inset-x-0.5 before:-bottom-0.5 before:content-[''] active:scale-[0.98] motion-reduce:active:scale-100",
+        first ? "before:-top-0.5" : "before:-top-1.5",
         active ? "bg-brand-soft text-brand" : "text-muted-foreground hover:bg-muted hover:text-foreground",
       )}
     >
@@ -108,8 +112,8 @@ export function SidebarNav(props: Props) {
   if (!ownArea) {
     return (
       <nav aria-label={t("menu")} className="flex flex-col gap-1">
-        {NAV_ITEMS.admin.map((item) => (
-          <SidebarLink key={item.href + item.labelKey} item={item} area="admin" tappedHref={tappedHref} onTap={onTap} />
+        {NAV_ITEMS.admin.map((item, i) => (
+          <SidebarLink key={item.href + item.labelKey} item={item} area="admin" tappedHref={tappedHref} onTap={onTap} first={i === 0} />
         ))}
       </nav>
     );
@@ -118,8 +122,8 @@ export function SidebarNav(props: Props) {
   const adminBadge = Object.entries(badges).reduce((sum, [href, n]) => (href.startsWith("/admin") ? sum + n : sum), 0);
   return (
     <nav aria-label={t("menu")} className="flex flex-col gap-1">
-      {NAV_ITEMS[ownArea].map((item) => (
-        <SidebarLink key={item.href + item.labelKey} item={item} area={ownArea} tappedHref={tappedHref} onTap={onTap} />
+      {NAV_ITEMS[ownArea].map((item, i) => (
+        <SidebarLink key={item.href + item.labelKey} item={item} area={ownArea} tappedHref={tappedHref} onTap={onTap} first={i === 0} />
       ))}
       {hasAdmin ? (
         <div className="mt-1">
@@ -137,8 +141,8 @@ export function SidebarNav(props: Props) {
           </button>
           {open ? (
             <div id="sidebar-admin-group" className="ml-5 mt-1 flex flex-col gap-1 border-l border-border pl-2">
-              {NAV_ITEMS.admin.map((item) => (
-                <SidebarLink key={item.href + item.labelKey} item={item} area="admin" tappedHref={tappedHref} onTap={onTap} />
+              {NAV_ITEMS.admin.map((item, i) => (
+                <SidebarLink key={item.href + item.labelKey} item={item} area="admin" tappedHref={tappedHref} onTap={onTap} first={i === 0} />
               ))}
             </div>
           ) : null}
