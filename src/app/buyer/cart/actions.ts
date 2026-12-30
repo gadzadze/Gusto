@@ -2,6 +2,7 @@
 
 import { refresh } from "next/cache";
 import { z } from "zod";
+import { track } from "@/server/analytics/track";
 import { runAction, type ActionError } from "@/server/actions/result";
 import { requireBuyer } from "@/server/auth/guards";
 import { setCartQuantity, type CartError } from "@/server/domain/orders/cart";
@@ -19,6 +20,8 @@ export async function setCartQuantityAction(raw: unknown): Promise<{ ok: true } 
   if (!parsed.success) return { ok: false, error: "invalid" };
   return runAction<{ ok: true }, CartError>("setCartQuantity", async () => {
     await setCartQuantity(ctx, parsed.data.supplierOrgId, parsed.data.productId, parsed.data.qtyMilli);
+    const { supplierOrgId, qtyMilli } = parsed.data;
+    if (qtyMilli > 0) track({ name: "cart_add", userId: ctx.userId, orgId: ctx.orgId, supplierOrgId });
     refresh();
     return { ok: true };
   });

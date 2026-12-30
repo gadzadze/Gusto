@@ -8,6 +8,7 @@ import { TotalsBlock } from "@/components/orders/totals-block";
 import { Button } from "@/components/ui/button";
 import { FormAlert } from "@/components/ui/form-alert";
 import { Table, TBody, TD, TH, THead, TR } from "@/components/ui/table";
+import { track } from "@/server/analytics/track";
 import { requireBuyer } from "@/server/auth/guards";
 import { addDays, MAX_DELIVERY_DAYS_AHEAD, todayIn } from "@/lib/dates";
 import { listAddresses } from "@/server/domain/buyer/addresses";
@@ -47,6 +48,7 @@ async function Checkout({ params }: PageProps<"/buyer/checkout/[supplierId]">) {
     throw error;
   });
   if (cart.lines.length === 0) redirect("/buyer/cart");
+  track({ name: "checkout_view", userId: ctx.userId, orgId: ctx.orgId, supplierOrgId: supplierId });
   const addresses = await listAddresses(ctx);
   const orderable = cart.lines.filter((l) => l.problem === null);
   const canSubmit = orderable.length === cart.lines.length && cart.shortfallMinor === 0;

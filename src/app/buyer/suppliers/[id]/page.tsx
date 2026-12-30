@@ -12,6 +12,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { formatPhone } from "@/lib/phone";
 import { cn } from "@/lib/utils";
+import { track } from "@/server/analytics/track";
 import { requireBuyer } from "@/server/auth/guards";
 import { getConnectedSupplier, listBuyerCatalog } from "@/server/domain/buyer/catalog";
 import { getCart } from "@/server/domain/orders/cart";
@@ -59,6 +60,9 @@ async function Catalog({ params, searchParams }: PageProps<"/buyer/suppliers/[id
   const supplier = await getConnectedSupplier(ctx, id).catch(notFoundOn404);
   const catalog = await listBuyerCatalog(ctx, id, { q, categoryId, page }).catch(notFoundOn404);
   const cart = await getCart(ctx, id);
+  const seen = { userId: ctx.userId, orgId: ctx.orgId, supplierOrgId: id };
+  if (q) track({ ...seen, name: "search", term: q, results: catalog.total });
+  else track({ ...seen, name: "catalog_view" });
   const tu = await getTranslations("units");
   const pricing = await loadBuyerPricing(ctx.orgId, id);
   const terms = await getTermsState(ctx, id).catch(() => null);

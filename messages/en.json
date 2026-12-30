@@ -316,7 +316,8 @@
     "team": "Team",
     "account": "Account",
     "skipToContent": "Skip to content",
-    "withCount": "{label}: {count}"
+    "withCount": "{label}: {count}",
+    "metrics": "Metrics"
   },
   "roles": {
     "buyer": "Buyer",
@@ -1001,6 +1002,76 @@
         "testSupplier": "Test supplier"
       },
       "supplier": "Supplier: {name}"
+    },
+    "metrics": {
+      "title": "Metrics",
+      "period": "Period",
+      "days": "{count} days",
+      "orders": "Orders",
+      "orderValue": "Order value",
+      "orderValueHint": "Ordered, not paid. Rejected and cancelled left out",
+      "answerTime": "Typical answer time",
+      "answerTimeHint": "From order to confirm or reject (median)",
+      "hours": "{hours} h",
+      "waiting": "Waiting now",
+      "waitingSlow": "{count} for over {hours} h",
+      "none": "None",
+      "weekly": "Orders by week",
+      "weekFrom": "Week from {date}",
+      "handling": "Order handling",
+      "changedOrders": "Quantities changed by supplier",
+      "funnel": "Path to an order",
+      "funnelViewed": "Opened a catalog",
+      "funnelAdded": "Added to cart",
+      "funnelCheckout": "Opened checkout",
+      "funnelSent": "Sent an order",
+      "funnelHint": "Counted once per buyer, supplier and day. In feature use, repeats within 30 minutes count once",
+      "searches": "Searches",
+      "searchesAll": "All searches",
+      "searchesEmpty": "Found nothing",
+      "features": "Feature use",
+      "featureValue": "{events} · businesses: {businesses}",
+      "events": {
+        "sign_in": "Sign-ins",
+        "home_view": "Home opened",
+        "search": "Searches",
+        "catalog_view": "Catalog opened",
+        "cart_add": "Cart changes",
+        "checkout_view": "Checkout opened",
+        "reorder": "Order again",
+        "pick_list_view": "Loading sheet opened"
+      },
+      "messages": "Notifications",
+      "channel": {
+        "inApp": "In app",
+        "email": "Email",
+        "push": "Push",
+        "whatsapp": "WhatsApp"
+      },
+      "delivery": {
+        "pending": "Waiting",
+        "sent": "Sent",
+        "failed": "Failed",
+        "skipped": "Skipped"
+      },
+      "businesses": "Businesses",
+      "type": {
+        "buyer": "Buyer",
+        "supplier": "Supplier"
+      },
+      "quiet": "Quiet for {days}+ days",
+      "lastSeen": "Seen {date}",
+      "neverSeen": "Not seen yet",
+      "activeDays": "Active days: {count}",
+      "orderCount": "Orders: {count}",
+      "lastOrder": "Last order {date}",
+      "gap": "Orders every {days} days",
+      "setup": "Products: {products} · price lists: {priceLists} · customers: {customers} · not joined: {waiting}",
+      "export": {
+        "businesses": "Businesses (CSV)",
+        "orders": "Orders (CSV)",
+        "events": "Usage records (CSV)"
+      }
     }
   },
   "notFound": {
@@ -1719,11 +1790,21 @@
     "emptyBuyer": "An order will appear here once you send it to a supplier",
     "emptySupplier": "When customers send you an order, it will appear here",
     "list": {
-      "filters": { "label": "Filter", "all": "All", "closed": "Closed" },
+      "filters": {
+        "label": "Filter",
+        "all": "All",
+        "closed": "Closed"
+      },
       "search": "Search orders",
       "searchPlaceholder": "Number, name or product",
       "noMatches": "Nothing found",
-      "groups": { "waiting": "Waiting for an answer", "today": "Today", "yesterday": "Yesterday", "week": "This week", "earlier": "Earlier" },
+      "groups": {
+        "waiting": "Waiting for an answer",
+        "today": "Today",
+        "yesterday": "Yesterday",
+        "week": "This week",
+        "earlier": "Earlier"
+      },
       "items": "{count, plural, one {# product} other {# products}}",
       "delivery": "Delivery {date}",
       "deliverToday": "Deliver today",
@@ -2158,7 +2239,8 @@
             "Team members: when a company owner adds a colleague, we keep the colleague's email address and the role given (owner or member) so they can sign in and join that company. Everyone in the same company can see the names, email addresses and roles of its team members, and the company's owners can also see open invitations. Removing a person from a company ends their access to it; the audit log keeps a record of who added and removed whom.",
             "Waybill data: for a confirmed order, 202 prepares the details a waybill needs (seller, buyer and their identification codes, delivery address and date, goods) for the supplier to copy into RS.ge. 202 does not send anything to RS.ge. The driver and vehicle details the supplier types are kept in the supplier's own browser only. A supplier you are connected with also sees your business's identification code on the order and on the waybill data prepared from it, because a waybill has to name the buyer.",
             "RS.ge waybills (only if a supplier turns this on): the supplier's RS.ge service user is stored encrypted and is never shown again. At the supplier's request, 202 sends the details a waybill needs (seller and buyer with their identification codes, delivery address and date, goods, quantities, prices, driver and vehicle) to the Revenue Service (RS.ge) to create the waybill. Calls may pass through a relay server run by 202 that only forwards them.",
-            "Voice ordering (only if a buyer uses it): the words your organization uses for a product (for example \"cheese\" for one specific product), as text and only from lines you kept in the cart. We do not keep audio or a recording of the conversation. These words belong to your organization, are not shown to any other business, and are used only to make the assistant work better for you."
+            "Voice ordering (only if a buyer uses it): the words your organization uses for a product (for example \"cheese\" for one specific product), as text and only from lines you kept in the cart. We do not keep audio or a recording of the conversation. These words belong to your organization, are not shown to any other business, and are used only to make the assistant work better for you.",
+            "Usage records: what you do in the service (signing in, opening pages such as a catalog or checkout, what you search for and how many results it gave, adding to the cart, ordering again), with your organization and the time. We keep them in our own database. We do not use third-party analytics or analytics cookies."
           ]
         },
         {
@@ -2167,6 +2249,7 @@
             "To create your account and provide the service: orders, catalog, notifications.",
             "To verify organizations and prevent fraud.",
             "For security and to protect against abuse.",
+            "To understand how the service is used and to improve it.",
             "To contact you and answer your questions.",
             "To meet our legal obligations."
           ],
@@ -2180,6 +2263,7 @@
             "The buyer and the supplier you deal with: the organization's name, the contact person and the order data. One supplier can't see another's customers or prices.",
             "Other businesses on 202 can look your business up by its identification code. They see only its name and city, and can send a connection request; nothing else is shown until you approve one. You can turn this off at any time (Customers or Suppliers page, \"Visibility\").",
             "202 administrators: contact and status information, and order lookup. Every order lookup is recorded in the log. Administrators' support tools don't show price lists or the catalog.",
+            "202 administrators also see usage statistics: per organization when it was last active and how much it orders, and what people searched for. Exporting these tables is recorded in the log.",
             "Service providers that process data on our behalf: the database, sign-in and file storage (Supabase), hosting (Vercel), email sending (Resend), error monitoring (Sentry).",
             "If you turn on push notifications, your browser's push service (Google, Apple, Mozilla or Microsoft, depending on the browser) delivers them. The messages are encrypted so that only your browser can read them; the service sees that a message was sent to your browser.",
             "Google (Gemini), when you order by voice: your voice is sent in real time to their service, which processes it and answers. We do not store the audio ourselves; we keep only the products added to your cart. The assistant can look up what you could see yourself in the app: your suppliers and their terms, products with the prices you pay, your orders and your carts, only when you ask about them, and only your own organization's data. It also sees the quantities of your latest order with each supplier (by short product code, without prices or dates) so it can understand \"same as last time\". Suppliers use the same assistant: it can look up your own company's orders, customers, products with their stock and prices, and the loading sheet, only when you ask, and it can propose changes (confirming orders, hiding products, changing a price) that happen only after you tap Confirm on a card. If you type instead of speaking, what you type goes to the same service. The latest lines of the conversation stay on your screen while you move between pages and are sent again to the service if a new session has to start; we do not store them.",
@@ -2196,7 +2280,8 @@
             "Orders and their history are kept as a business record for both sides.",
             "We keep encrypted backups for a limited time, about 14 days.",
             "Technical records for protection against abuse are deleted after about a day.",
-            "The words remembered for voice ordering are kept with your organization's account, at most 200 of them, and the least recently used go first. You can ask us to delete them."
+            "The words remembered for voice ordering are kept with your organization's account, at most 200 of them, and the least recently used go first. You can ask us to delete them.",
+            "Usage records are deleted after 180 days."
           ]
         },
         {

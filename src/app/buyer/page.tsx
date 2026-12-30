@@ -7,6 +7,7 @@ import { BuyerHome } from "@/components/dashboard/buyer-home";
 import { ListSection } from "@/components/dashboard/list-section";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { track } from "@/server/analytics/track";
 import { requireBuyer } from "@/server/auth/guards";
 import { listConnectedSuppliers, listTopOrderedProducts } from "@/server/domain/buyer/catalog";
 import { lastOrderDates, listBuyerOrders, listOpenBuyerOrders } from "@/server/domain/orders/queries";
@@ -26,6 +27,7 @@ export default async function BuyerDashboardPage() {
 
 async function Dashboard() {
   const ctx = await requireBuyer();
+  track({ name: "home_view", userId: ctx.userId, orgId: ctx.orgId });
   const t = await getTranslations("buyer");
   const td = await getTranslations("buyer.dashboard");
   const [suppliers, recent, open, top, regular, lastOrders] = await Promise.all([

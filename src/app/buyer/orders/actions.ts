@@ -3,6 +3,7 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
+import { track } from "@/server/analytics/track";
 import { runAction, type ActionError } from "@/server/actions/result";
 import { requireBuyer } from "@/server/auth/guards";
 import { reorder } from "@/server/domain/orders/queries";
@@ -27,6 +28,7 @@ export async function reorderAction(orderId: string): Promise<ActionError<never>
   let target: string | null = null;
   const result = await runAction<{ ok: true }, never>("reorder", async () => {
     const r = await reorder(ctx, orderId);
+    track({ name: "reorder", userId: ctx.userId, orgId: ctx.orgId, supplierOrgId: r.supplierOrgId });
     const search = new URLSearchParams({ reordered: String(r.added) });
     if (r.skipped.length) search.set("skipped", r.skipped.join("|"));
     target = `/buyer/cart?${search.toString()}#${r.supplierOrgId}`;
