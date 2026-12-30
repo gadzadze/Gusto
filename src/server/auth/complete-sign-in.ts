@@ -1,5 +1,6 @@
 import "server-only";
 import type { User } from "@supabase/supabase-js";
+import { track } from "@/server/analytics/track";
 import { ensureProfile } from "@/server/domain/profiles";
 import { claimTeamInvites } from "@/server/domain/team/team";
 import { createSupabaseServerClient } from "@/server/supabase/server";
@@ -23,5 +24,6 @@ export async function completeSignIn(user: User): Promise<string> {
   await ensureProfile(user.id, fullName);
   // A colleague added by a company owner joins that company now.
   await claimTeamInvites(user.id, user.email);
+  track({ name: "sign_in", userId: user.id });
   return next ?? "/start";
 }

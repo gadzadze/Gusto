@@ -1,5 +1,6 @@
 import {
   BadgePercent,
+  ChartColumn,
   Building2,
   Inbox,
   KeyRound,
@@ -40,7 +41,8 @@ export type NavItem = {
     | "orderLookup"
     | "audit"
     | "access"
-    | "requests";
+    | "requests"
+    | "metrics";
   icon: LucideIcon;
   /** On a phone this item is not a tab: it sits in the account menu (the bar keeps to five tabs). */
   inAccountMenuOnPhone?: boolean;
@@ -69,6 +71,7 @@ export const NAV_ITEMS: Record<Area, NavItem[]> = {
     { href: "/admin/suppliers", labelKey: "suppliers", icon: Store },
     { href: "/admin/organizations", labelKey: "organizations", icon: Building2 },
     { href: "/admin/requests", labelKey: "requests", icon: Inbox },
+    { href: "/admin/metrics", labelKey: "metrics", icon: ChartColumn },
     { href: "/admin/orders", labelKey: "orderLookup", icon: FileSearch },
     { href: "/admin/access", labelKey: "access", icon: KeyRound },
     { href: "/admin/audit", labelKey: "audit", icon: ScrollText },

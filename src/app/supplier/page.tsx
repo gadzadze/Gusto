@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { PushSettings } from "@/components/push/push-settings";
+import { track } from "@/server/analytics/track";
 import { pushPublicKey } from "@/server/notifications/push";
 import { LiveOrders } from "@/components/orders/live-orders";
 import { SupplierToday } from "@/components/dashboard/supplier-today";
@@ -17,6 +18,7 @@ export default function SupplierDashboardPage() {
 
 async function Dashboard() {
   const ctx = await requireSupplier();
+  track({ name: "home_view", userId: ctx.userId, orgId: ctx.orgId });
   const t = await getTranslations("supplier");
   const [counts, metrics, queue, deliveries, clock, pulse] = await Promise.all([
     countSupplierOrders(ctx),

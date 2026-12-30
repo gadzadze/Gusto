@@ -277,6 +277,7 @@ Tables (snake_case in SQL, camelCase in TypeScript):
 - `notification_deliveries`: the outbox. Channel, recipient, payload,
   `status`, `attempts`, `next_attempt_at`, `last_error`, unique `dedupe_key`.
 - `audit_logs`: admin and security-relevant actions.
+- `usage_events`: our own usage record (see "Platform metrics and usage records").
 - `allowed_emails`: the sign-in allow-list (lowercase email, note, optional `intended_role` (`buyer`/`supplier`/`both`), optional vetted `business_name` + `legal_id`, `revoked_at`); never deleted from.
 - `supplier_requests`: public "onboard me" submissions (business name, legal ID, contact, phone, email, city, note; `status` new/contacted/approved/rejected, admin note, reviewer). At most one open request per legal ID and per email.
 - `buyer_supplier_invites`: a buyer's invitation to a supplier (buyer org, supplier name, phone/email, `token_hash`, `expires_at`, `revoked_at`, `used_at` when a join request used it, `supplier_org_id` once that supplier has an organization, `connected_at`); `supplier_requests.invite_id` points back to it.
@@ -1491,6 +1492,22 @@ interface, a dark trust band and a closing call to action.
   passing.
 - **Update this file** when a decision changes or a convention is added.
   Remove anything that stops being true.
+
+## Platform metrics and usage records (2026-12-30)
+
+Asked for by the owner to watch the pilot and client behaviour. `/admin/metrics` (platform admin; `domain/metrics/platform.ts`,
+`components/dashboard/platform-metrics.tsx`): orders by week, handling (statuses, median answer time, waiting, quantities changed),
+the path to an order (catalog, cart, checkout, sent: counted once per buyer, supplier and day), searches that found nothing,
+feature use, notification delivery, and each business (last seen, active days, orders, gap between orders, "quiet" after 14 days
+without an order, supplier setup counts). 7, 30 or 90 days. CSV export of businesses, orders and usage records
+(`/admin/metrics/export`), each written to the audit log (`metrics.exported`). **Never product names, prices or price lists.**
+
+- **Usage records** (`usage_events`, migration `0042`): our own table, no third-party analytics and no cookie. Written by
+  `track()` (`server/analytics/track.ts`) from server pages and actions, after the response, never throwing. The same record within
+  30 minutes is written once (pages re-render after every cart change). Deleted after 180 days by the cron. Names are in
+  `lib/analytics/events.ts`; a new one needs a label in both catalogs. Voice and assistant cart changes are not recorded.
+- The privacy text describes it (`LEGAL_UPDATED` 2026-12-30). Changing what is recorded or how long it is kept means changing
+  that text. Not built: charts (out of scope), a supplier's own total order count (needed for the pilot's 30% goal; ask them).
 
 ## Order lists (2026-12-04)
 

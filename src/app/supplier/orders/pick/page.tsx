@@ -1,3 +1,4 @@
+import { track } from "@/server/analytics/track";
 import { waybillEnabled } from "@/server/features";
 import { ArrowLeft, Printer } from "lucide-react";
 import Link from "next/link";
@@ -37,6 +38,7 @@ export default async function PickPage({ searchParams }: PageProps<"/supplier/or
 async function Pick({ searchParams }: Pick<PageProps<"/supplier/orders/pick">, "searchParams">) {
   const fmt = await getFormats();
   const ctx = await requireSupplier();
+  track({ name: "pick_list_view", userId: ctx.userId, orgId: ctx.orgId });
   const t = await getTranslations("orders.pick");
   const tu = await getTranslations("units");
   const tw = await getTranslations("waybill");

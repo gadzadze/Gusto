@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { renderRegularOrderReminder } from "@/lib/notifications/templates";
+import { pruneUsageEvents } from "@/server/analytics/track";
 import { sendRegularOrderReminders } from "@/server/domain/orders/regular";
 import { sendEmail } from "@/server/notifications/email";
 import { appUrl } from "@/server/notifications/links";
@@ -32,6 +33,8 @@ async function drain(request: Request): Promise<Response> {
   });
   // Housekeeping rides along: expired rate-limit windows.
   const prunedRateLimits = await pruneRateLimits().catch(() => 0);
+  // Usage records past their retention go too.
+  await pruneUsageEvents().catch(() => 0);
   return Response.json({ ...result, prunedRateLimits, regularReminders: regular.emails });
 }
 

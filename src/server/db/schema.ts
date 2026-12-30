@@ -1077,3 +1077,28 @@ export const connectionRequests = pgTable(
     check("connection_requests_message_len", sql`${t.message} is null or char_length(${t.message}) <= 300`),
   ],
 );
+
+// Our own usage record (no third-party analytics, no cookies): what people do before and around an order, so the pilot can be
+// judged. Never holds product ids or names (admins do not see catalogs). Rows older than 180 days are pruned by the cron.
+export const usageEvents = pgTable(
+  "usage_events",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    name: text("name").notNull(),
+    userId: uuid("user_id").references(() => profiles.id, { onDelete: "cascade" }),
+    organizationId: uuid("organization_id").references(() => organizations.id, { onDelete: "cascade" }),
+    /** The supplier a buyer was looking at, when the event is about one. */
+    supplierOrgId: uuid("supplier_org_id").references(() => organizations.id, { onDelete: "cascade" }),
+    /** What was typed into a search. */
+    term: text("term"),
+    /** How many results that search had. */
+    results: integer("results"),
+    createdAt: timestamps.createdAt,
+  },
+  (t) => [
+    index("usage_events_name_created_idx").on(t.name, t.createdAt),
+    index("usage_events_org_created_idx").on(t.organizationId, t.createdAt),
+    index("usage_events_created_idx").on(t.createdAt),
+    check("usage_events_term_len", sql`char_length(${t.term}) <= 100`),
+  ],
+);

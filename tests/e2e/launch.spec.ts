@@ -179,6 +179,14 @@ test("launch scenario - image, catalog, order, dashboards, admin tools, isolatio
   await expect(admin.getByText("ნომერი არასწორია")).toBeVisible();
   await expectNotFound(admin, "/admin/orders/99999999");
 
+  // Admin: the metrics page shows the businesses and offers the tables as files.
+  await admin.goto("/admin/metrics?days=7");
+  await expect(admin.getByRole("heading", { level: 1, name: "მეტრიკა" })).toBeVisible();
+  await expect(admin.getByText(buyerName).first()).toBeVisible();
+  const csv = await admin.request.get("/admin/metrics/export?set=orders&days=7");
+  expect(csv.ok()).toBe(true);
+  expect(await csv.text()).toContain("order,placed_at,buyer,supplier");
+
   await admin.goto("/admin/audit?action=order.view");
   await expect(admin.getByRole("cell", { name: "order.view" }).first()).toBeVisible();
 

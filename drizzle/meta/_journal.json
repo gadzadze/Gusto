@@ -295,6 +295,13 @@
       "when": 1796548519396,
       "tag": "0041_order_reference_search_path",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1798661984133,
+      "tag": "0042_usage_events",
+      "breakpoints": true
     }
   ]
 }
