@@ -1418,9 +1418,12 @@ buyers, how the two invite each other, "we check every company", a burgundy clos
   390x790 for phones, 860x770 for the suppliers' desktop steps. When a screen in the app changes visibly, retake its picture in **both**
   languages. Never take them from production or the demo site, and never show the assistant or e-waybills (not in the client edition).
   In `dashboard.webp` the sidebar under the "Supplier" pill is painted over, because the phone stands in front of it.
+- **The hero's chat and order are two panels of exactly one size** (owner, 2026-12-31): the order's screenshot sets the height, the chat fills it and
+  carries the same customer's name on top.
 - **No metrics or claims about savings** (owner's decision, 2026-12-31): nothing has been measured yet. No "trusted by", no invented numbers.
 - **Styles are scoped under `.lp`** in `landing.css` (plain CSS with generic class names, so never import it outside the landing page).
-  One fixed light palette. Burgundy only for actions, the open step and the closing card. No divider lines, no gradients.
+  One fixed light palette. Burgundy only for the first screen, actions, the open step and the closing card
+  (owner, 2026-12-31: burgundy hero with white buttons; on a phone only the header and the promise, the comparison stays on white). No divider lines, no gradients.
 - **The dashboard-and-phone picture is the same at every width**, phones included. `PhoneFrame` is a thin silver frame sized in
   container units, so it scales with its own width.
 - **`Workflow`** (tabs and one panel each): moves on every 5 s while at least half of it is on screen, waits under the pointer or
@@ -1428,7 +1431,7 @@ buyers, how the two invite each other, "we check every company", a burgundy clos
   Below 760px the suppliers' steps show the phone screens instead of the desktop ones.
 - **The top bar links to the four sections** (`top-bar.tsx`); below 1000px they open from a menu button. A new section needs a link there only
   if people would look for it.
-- The top bar: links in the exact middle, then the language flag and a burgundy sign-in button (owner, 2026-12-31).
+- The top bar: links in the exact middle, then the language flag and the sign-in button, white on the burgundy.
 - **Speed:** only the hero's order screen loads eagerly; the rest are lazy. Measured locally on a slow-4G, 4x-CPU phone profile: LCP about
   2.1 s, no layout shift.
 - **Fonts:** Google Sans (Latin, digits and Georgian, `landing-font.ts`, variable `--font-landing`)

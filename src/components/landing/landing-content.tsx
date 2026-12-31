@@ -49,8 +49,8 @@ export function LandingContent() {
       <TopBar />
 
       <main>
-        <section className="wrap hero">
-          <div>
+        <section className="hero">
+          <div className="promise">
             <h1>{t("hero.title")}</h1>
             <p className="sub">{t("hero.body")}</p>
             <Link className="btn" href="/suppliers">
@@ -62,6 +62,7 @@ export function LandingContent() {
             <div>
               <h2 className="before">{t("compare.before")}</h2>
               <div className="chat">
+                <h3>{t("compare.from")}</h3>
                 <p>{t("compare.m1")}</p>
                 <p className="me">{t("compare.m2")}</p>
                 <p>{t("compare.m3")}</p>
@@ -79,7 +80,7 @@ export function LandingContent() {
           </div>
         </section>
 
-        <div className="wrap">
+        <div className="wrap after-hero">
           <section>
             <div className="stage">
               <Screen name="dashboard" size="dashboard" alt={t("stage.dashboardAlt")} />
