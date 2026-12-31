@@ -109,8 +109,8 @@ test("public pages switch language in the browser without asking the server", as
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByRole("button", { name: "ქართული" }).first()).toBeVisible();
     expect(Date.now() - started, path).toBeLessThan(500);
-    // Georgian letters are gone from the visible text, except the language's own name on the landing page's switch.
-    const text = (await page.locator("main, body").first().innerText()).replace("ქართული", "");
+    // Georgian letters are gone from the visible text of the page's main content.
+    const text = await page.locator("main, body").first().innerText();
     expect(text, path).not.toMatch(/[ა-ჰ]{4,}/);
     await page.getByRole("button", { name: "ქართული" }).first().click();
     await expect(page.locator("html")).toHaveAttribute("lang", "ka");

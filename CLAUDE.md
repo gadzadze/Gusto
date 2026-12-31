@@ -1428,7 +1428,7 @@ buyers, how the two invite each other, "we check every company", a burgundy clos
   Below 760px the suppliers' steps show the phone screens instead of the desktop ones.
 - **The top bar links to the four sections** (`top-bar.tsx`); below 1000px they open from a menu button. A new section needs a link there only
   if people would look for it.
-- The top bar names the other language in words (`LocaleSwitch variant="landing"`), without a flag.
+- The top bar: links in the exact middle, then the language flag and a burgundy sign-in button (owner, 2026-12-31).
 - **Speed:** only the hero's order screen loads eagerly; the rest are lazy. Measured locally on a slow-4G, 4x-CPU phone profile: LCP about
   2.1 s, no layout shift.
 - **Fonts:** Google Sans (Latin, digits and Georgian, `landing-font.ts`, variable `--font-landing`)

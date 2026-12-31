@@ -50,13 +50,15 @@ export function TopBar() {
           </a>
         ))}
       </nav>
-      <LocaleSwitch variant="landing" />
-      <Link href="/start" className="sign-in">
-        {t("nav.signIn")}
-      </Link>
-      <button ref={button} type="button" className="menu" aria-label={t("nav.menu")} aria-expanded={open} aria-controls="landing-sections" onClick={() => setOpen((was) => !was)}>
-        {open ? <X aria-hidden /> : <Menu aria-hidden />}
-      </button>
+      <div className="actions">
+        <LocaleSwitch variant="landing" />
+        <Link href="/start" className="btn sign-in">
+          {t("nav.signIn")}
+        </Link>
+        <button ref={button} type="button" className="menu" aria-label={t("nav.menu")} aria-expanded={open} aria-controls="landing-sections" onClick={() => setOpen((was) => !was)}>
+          {open ? <X aria-hidden /> : <Menu aria-hidden />}
+        </button>
+      </div>
     </header>
   );
 }

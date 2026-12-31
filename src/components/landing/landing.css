@@ -23,16 +23,18 @@
 .lp .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border-radius: 14px; background: var(--brand); color: #FFFFFF; font-size: 18px; font-weight: 600; text-align: center; transition: background-color 0.2s; }
 .lp .btn:hover { background: var(--brand-hover); }
 
-/* Top bar */
-.lp .top { position: relative; z-index: 2; display: flex; align-items: center; gap: 28px; height: 72px; font-size: 16px; }
+/* Top bar: equal sides keep the section links in the exact middle */
+.lp .top { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 72px; font-size: 16px; }
 .lp .top img { width: auto; height: 26px; }
-.lp .top a, .lp .top button { display: inline-flex; align-items: center; min-height: 48px; }
-.lp .sections { display: flex; gap: 28px; margin-left: auto; color: var(--text); }
+.lp .top a { display: inline-flex; align-items: center; justify-self: start; min-height: 48px; }
+.lp .sections { display: flex; gap: 28px; color: var(--text); }
 .lp .sections a:hover { color: var(--ink); }
+.lp .actions { display: flex; align-items: center; gap: 12px; justify-self: end; }
+.lp .top .sign-in { min-height: 44px; padding: 0 20px; border-radius: 12px; font-size: 16px; }
+.lp .locale-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: 0; border-radius: 12px; background: none; cursor: pointer; transition: background-color 0.2s; }
+.lp .locale-switch:hover { background: var(--panel); }
+.lp .locale-switch svg { width: 24px; height: 17px; }
 .lp .top .menu { display: none; }
-.lp .locale-switch { padding: 0 4px; border: 0; background: none; color: var(--text); font: inherit; cursor: pointer; }
-.lp .locale-switch:hover { color: var(--ink); }
-.lp .top .sign-in { font-weight: 600; }
 
 /* Hero: the promise on the left, the same order in a chat and in 202 on the right */
 .lp .hero { display: grid; grid-template-columns: minmax(0, 1fr) 660px; gap: 40px; align-items: center; padding-top: 28px; padding-bottom: 88px; }
@@ -123,6 +125,7 @@
 @media (max-width: 1180px) {
   .lp .hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
   .lp h1 { max-width: 720px; margin-inline: auto; }
+  .lp .sub { text-wrap: balance; }
   .lp .compare { text-align: left; }
   .lp .captions { gap: 24px; }
   .lp .flow, .lp .verify { grid-template-columns: 330px minmax(0, 1fr); column-gap: 32px; }
@@ -133,8 +136,8 @@
   .lp .crop { margin-inline: -28px; }
 }
 @media (max-width: 1000px) {
-  .lp .locale-switch { margin-left: auto; }
-  .lp .top .menu { display: inline-flex; justify-content: center; width: 48px; margin: 0 -12px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+  .lp .top { grid-template-columns: minmax(0, 1fr) auto; }
+  .lp .top .menu { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0 -10px 0 -4px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
   .lp .sections { position: absolute; top: calc(100% - 4px); right: 20px; left: 20px; display: none; padding: 8px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(11, 11, 12, 0.08), 0 24px 60px -16px rgba(11, 11, 12, 0.35); }
   .lp .sections.open { display: block; }
   .lp .sections a { display: flex; padding: 0 16px; color: var(--ink); font-size: 17px; }
@@ -148,7 +151,9 @@
 @media (max-width: 760px) {
   .lp { font-size: 17px; }
   .lp .wrap { padding-left: 20px; padding-right: 20px; }
-  .lp .top { height: 60px; gap: 22px; }
+  .lp .top { height: 64px; }
+  .lp .actions { gap: 8px; }
+  .lp .top .sign-in { padding: 0 16px; }
   .lp .top img { height: 23px; }
   .lp h1 { font-size: 38px; }
   .lp .hero { justify-items: stretch; gap: 40px; padding-top: 20px; padding-bottom: 56px; text-align: left; }
