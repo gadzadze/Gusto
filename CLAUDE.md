@@ -370,7 +370,7 @@ pending ──supplier confirms (may adjust qty)──▶ confirmed ──suppli
     then updates the server-rendered parts of in-app pages. So pages that are only text (landing, sign-in shell,
     `/suppliers` join page, `/auth/continue`, legal) are **client components** using `useTranslations`
     (`landing-content.tsx`, `login-shell.tsx`, `join-page.tsx`, `continue-card.tsx`, `legal-view.tsx`) and never
-    format with Intl in the browser (`formatMoneyPlain` for the landing mock-ups; the legal dates are made on the
+    format with Intl in the browser (the legal dates are made on the
     server for both languages). The legal wording is not in the shared catalog: the legal page passes both
     languages as props. Only `CLIENT_NAMESPACES` (`i18n/client-messages.ts`) reach the browser;
     `tests/unit/client-messages.test.ts` fails if a component uses a namespace that is not listed.
@@ -439,8 +439,8 @@ Black, burgundy and white.
 - **Flat tonal buttons** (2026-11-27, `components/ui/button.tsx`, tokens in `globals.css`): no border, shadow or glow. Variants: `default` (ink fill),
   `brand` (burgundy fill), `outline` (the quiet **tonal** fill `--tonal`, despite the name), `brandTonal`, `danger`, `ghost`, `link`. Corners are 12px
   (`.rounded-btn`, squircle where supported); only `icon` buttons are round. A forward action ends with `ForwardArrow` (nudges 2px on hover, off under
-  reduced motion). Pressed = `scale(0.98)`. Text on each fill is contrast-tested (`contrast.test.ts`). The landing page has its own matching buttons
-  (`.lp .btn`, burgundy `--cta`, flat, 12px, `.btn.go` adds the arrow); its two hero buttons always sit side by side (below 560px the hero is centred, with a 30px title and a 15px lead of at most 4 lines, and the buttons share the width); the hero button has no arrow.
+  reduced motion). Pressed = `scale(0.98)`. Text on each fill is contrast-tested (`contrast.test.ts`). The landing page has its own
+  burgundy button (`.lp .btn`, see "Landing page").
 - **Burgundy on black fails contrast** (~2:1). Dark mode uses `#D46A7C`.
 - **Status badges** use muted tones plus a lucide icon:
   - `pending`: amber, clock icon;
@@ -1408,18 +1408,27 @@ deployment depends on it.
 
 ## Landing page
 
-`src/app/(public)/page.tsx` plus `src/components/landing/`. A light, product-first
-page (Stripe-style structure): floating blurred pill nav, a hero with the
-supplier's order list and the buyer's phone, an interactive four-tab product
-tour, supplier and buyer sections that each pair short copy with a drawn
-interface, a dark trust band and a closing call to action.
+`src/app/(public)/page.tsx` plus `src/components/landing/` (redesigned 2026-12-31; owner: very simple, very little text,
+shown with the real product). Order: top bar, hero (the promise on the left; the same order in a WhatsApp chat and in 202 on the
+right), the supplier's dashboard with a restaurant's phone in front and three captions, a four-step workflow for suppliers, one for
+buyers, how the two invite each other, "we check every company", a burgundy closing card, footer.
 
-- **Everything on screen is a drawn mock-up with fictional data**, labelled as
-  such in the hero (`demo`). No screenshots, no invented metrics. Amounts go
-  through `formatMoney`; the demo numbers live in `components/landing/panels.tsx`.
-- **Styles are scoped under `.lp`** in `landing.css` (plain CSS, class names are
-  generic like `.btn` and `.pill`, so never import it outside the landing page).
-  Burgundy is for meaning only: links, hover and focus, and nothing decorative.
+- **The screens are real screenshots of the app** with made-up businesses and prices (the footer says so), in
+  `public/landing/<ka|en>/*.webp`, shown through `Screen`, which picks the page's language. They were taken from a local database at 2x:
+  390x790 for phones, 860x770 for the suppliers' desktop steps. When a screen in the app changes visibly, retake its picture in **both**
+  languages. Never take them from production or the demo site, and never show the assistant or e-waybills (not in the client edition).
+  In `dashboard.webp` the sidebar under the "Supplier" pill is painted over, because the phone stands in front of it.
+- **No metrics or claims about savings** (owner's decision, 2026-12-31): nothing has been measured yet. No "trusted by", no invented numbers.
+- **Styles are scoped under `.lp`** in `landing.css` (plain CSS with generic class names, so never import it outside the landing page).
+  One fixed light palette. Burgundy only for actions, the open step and the closing card. No divider lines, no gradients.
+- **The dashboard-and-phone picture is the same at every width**, phones included. `PhoneFrame` is a thin silver frame sized in
+  container units, so it scales with its own width.
+- **`Workflow`** (tabs and one panel each): moves on every 5 s while at least half of it is on screen, waits under the pointer or
+  keyboard focus, stops for good once a step is chosen, never starts under reduced motion. There is no other motion on the page.
+  Below 760px the suppliers' steps show the phone screens instead of the desktop ones.
+- The top bar names the other language in words (`LocaleSwitch variant="landing"`), without a flag.
+- **Speed:** only the hero's order screen loads eagerly; the rest are lazy. Measured locally on a slow-4G, 4x-CPU phone profile: LCP about
+  2.1 s, no layout shift.
 - **Fonts:** Google Sans (Latin, digits and Georgian, `landing-font.ts`, variable `--font-landing`)
   with Noto Sans Georgian as the fallback. Only the landing page loads it; the app keeps Inter + Noto Sans Georgian.
 - **The brand is "202"** (renamed from Gusto on 2026-11-10; domain 202.ge). The wordmark is the number "202" in
@@ -1435,20 +1444,6 @@ interface, a dark trust band and a closing call to action.
   **Only the visible name changed.** Identifiers keep the old name on purpose: the repo, npm package, the
   cookies `gusto-locale`/`gusto-theme`/`gusto-org`, Vercel/Supabase project names, `@test.gusto.ge` test
   emails and the `GST-` order prefix (renaming cookies would reset everyone's language and side).
-- **Scroll motion** is deliberately plain (`components/landing/reveal.tsx`,
-  `scroll-depth.tsx`, no animation library): blocks below the fold fade and
-  settle once when clearly on screen, grouped items follow one after another
-  (`stagger`), mock-ups settle in from the side, and the hero's layers drift at
-  different speeds. The server renders everything visible; the hidden state is
-  armed on the client only below the fold, so no JavaScript or print
-  means nothing is ever hidden. Reduce Motion keeps the fade but drops the
-  movement and the hero drift (many Windows machines report it just because OS
-  animations are off). Add motion with `Reveal`, never with
-  per-element animations.
-- **Server renders, client interacts:** `ProductTour` (tabs, autoplay that stops
-  on the first click, off for reduced motion) and the nav are client components;
-  the panels are rendered on the server and passed in, so nothing formats on the
-  client.
 - **Hyphens only:** user-visible text uses the standard `-`, never an em or en
   dash. The landing e2e test checks the page text for them.
 

@@ -1,59 +1,58 @@
 import { expect, test } from "@playwright/test";
 
-// The public landing page: short copy, a product tour you can use, both doors,
+// The public landing page: short copy, real screens, both doors,
 // and it works on a phone without sideways scrolling.
 
-test("the landing page explains 202, lets you try the tour and links to both doors", async ({ page }) => {
+test("the landing page explains 202 and links to both doors", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("ზარებისა და ჩატების გარეშე");
-  // Primary doors: supplier request and sign in.
-  await expect(page.getByRole("link", { name: /გაწევრიანება/ }).first()).toHaveAttribute("href", "/suppliers");
-  await expect(page.getByRole("link", { name: "შესვლა" }).first()).toHaveAttribute("href", "/start");
-
-  // The tour: picking a tab stops the autoplay; the confirm button really changes the demo order.
-  await page.getByRole("tab", { name: /დადასტურება/ }).click();
-  const panel = page.getByRole("tabpanel");
-  await expect(panel.getByText("ახალი", { exact: true })).toBeVisible();
-  await panel.getByRole("button", { name: "დადასტურება" }).click();
-  await expect(panel.getByText("დადასტურებული", { exact: true }).first()).toBeVisible();
-
+  const join = page.getByRole("link", { name: "მოითხოვეთ გაწევრიანება" });
+  await expect(join).toHaveCount(2);
+  for (const link of await join.all()) await expect(link).toHaveAttribute("href", "/suppliers");
+  await expect(page.getByRole("link", { name: "შესვლა" })).toHaveAttribute("href", "/start");
+  for (const name of ["მომწოდებლებისთვის", "მყიდველებისთვის", "მოიწვიეთ ერთმანეთი", "ყველა კომპანიას ვამოწმებთ"]) {
+    await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
+  }
   // Only the standard hyphen: no em or en dashes anywhere in the copy.
   expect(await page.locator("body").innerText()).not.toMatch(/[–—]/);
 });
 
-test("the landing page has no horizontal scroll at phone width", async ({ browser }) => {
+test("choosing a step shows its screen, with the mouse and with the arrow keys", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const suppliers = page.locator("#suppliers");
+  await suppliers.getByRole("tab", { name: /დაადასტურეთ შეკვეთა/ }).click();
+  await expect(suppliers.getByRole("tab", { name: /დაადასტურეთ შეკვეთა/ })).toHaveAttribute("aria-selected", "true");
+  await expect(suppliers.getByRole("tabpanel")).toHaveCount(1);
+  await expect(suppliers.getByRole("tabpanel").getByRole("img", { name: /უარყოფა ან დადასტურება/ })).toBeVisible();
+
+  await page.keyboard.press("ArrowDown");
+  await expect(suppliers.getByRole("tab", { name: /დატვირთეთ სიით/ })).toBeFocused();
+  await expect(suppliers.getByRole("tabpanel").getByRole("img", { name: /დატვირთვის სია/ })).toBeVisible();
+});
+
+test("every screen on the page loads, in both languages", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  for (const next of ["English", "ქართული"]) {
+    const sources = await page.locator(".lp img").evaluateAll((all) => all.map((img) => img.getAttribute("src") ?? ""));
+    expect(sources.filter((src) => src.startsWith(next === "English" ? "/landing/ka/" : "/landing/en/")).length).toBeGreaterThan(15);
+    const answers = await Promise.all(sources.map(async (src) => `${(await page.request.get(src)).status()} ${src}`));
+    expect(answers.filter((answer) => !answer.startsWith("200"))).toEqual([]);
+    await page.getByRole("button", { name: next }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", next === "English" ? "en" : "ka");
+  }
+});
+
+test("the landing page fits a phone and its controls are easy to tap", async ({ browser }) => {
   const page = await (await browser.newContext({ viewport: { width: 360, height: 740 } })).newPage();
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-  expect(overflow).toBe(false);
-  // The menu button opens the sheet with the section links.
-  await page.getByRole("button", { name: "მენიუს გახსნა" }).click();
-  await expect(page.getByRole("link", { name: "ნდობა" }).first()).toBeVisible();
-});
-
-test("scroll reveals arm below the fold, settle as you scroll, and fade without movement for reduced motion", async ({ browser }) => {
-  const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
-  await page.goto("/");
-  await page.waitForLoadState("networkidle");
-  // Below-the-fold blocks start hidden; the hero is never hidden.
-  await expect.poll(() => page.locator(".rv-hidden").count()).toBeGreaterThan(0);
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  // Scrolling through the page reveals every one of them.
-  for (let y = 0; y <= 6000; y += 400) {
-    await page.evaluate((v) => window.scrollTo(0, v), y);
-    await page.waitForTimeout(60);
+  for (const next of ["English", "ქართული"]) {
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+    const small = await page.locator(".lp a, .lp button").evaluateAll((all) => all.filter((el) => el.getBoundingClientRect().height < 44).map((el) => el.textContent));
+    expect(small).toEqual([]);
+    await page.getByRole("button", { name: next }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", next === "English" ? "en" : "ka");
   }
-  await expect.poll(() => page.locator(".rv-hidden").count()).toBe(0);
-
-  const calm = await (await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" })).newPage();
-  await calm.goto("/");
-  await calm.waitForLoadState("networkidle");
-  await expect.poll(() => calm.locator(".rv-hidden").count()).toBeGreaterThan(0);
-  expect(await calm.locator(".rv-up.rv-hidden").first().evaluate((e) => getComputedStyle(e).transform)).toBe("none");
-  for (let y = 0; y <= 6000; y += 400) {
-    await calm.evaluate((top) => window.scrollTo(0, top), y);
-    await calm.waitForTimeout(60);
-  }
-  await expect.poll(() => calm.locator(".rv-hidden").count()).toBe(0);
 });

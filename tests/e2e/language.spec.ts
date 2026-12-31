@@ -14,7 +14,7 @@ test("the landing page switches to English and back, and the choice sticks", asy
   await expect(page.locator("html")).toHaveAttribute("lang", "ka");
 
   await page.getByRole("button", { name: "English" }).first().click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Orders without the calls and chats.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Orders without the calls and chats");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("link", { name: "Request to join" }).first()).toBeVisible();
 
@@ -22,7 +22,7 @@ test("the landing page switches to English and back, and the choice sticks", asy
   await page.goto("/login");
   await expect(page.getByText("Sign in to 202").first()).toBeVisible();
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Orders without the calls and chats.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Orders without the calls and chats");
 
   await page.getByRole("button", { name: "ქართული" }).first().click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("შეკვეთები ზარებისა და ჩატების გარეშე");
@@ -109,8 +109,8 @@ test("public pages switch language in the browser without asking the server", as
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.getByRole("button", { name: "ქართული" }).first()).toBeVisible();
     expect(Date.now() - started, path).toBeLessThan(500);
-    // Georgian letters are gone from the visible text of the page's main content.
-    const text = await page.locator("main, body").first().innerText();
+    // Georgian letters are gone from the visible text, except the language's own name on the landing page's switch.
+    const text = (await page.locator("main, body").first().innerText()).replace("ქართული", "");
     expect(text, path).not.toMatch(/[ა-ჰ]{4,}/);
     await page.getByRole("button", { name: "ქართული" }).first().click();
     await expect(page.locator("html")).toHaveAttribute("lang", "ka");
