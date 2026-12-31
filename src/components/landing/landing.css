@@ -5,6 +5,7 @@
   --quiet: #75716C;
   --brand: #7A1F2E;
   --brand-hover: #651926;
+  --on-brand: #F3DDE1;
   --panel: #F3F2F0;
   background: #FFFFFF;
   color: var(--ink);
@@ -23,32 +24,40 @@
 .lp .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border-radius: 14px; background: var(--brand); color: #FFFFFF; font-size: 18px; font-weight: 600; text-align: center; transition: background-color 0.2s; }
 .lp .btn:hover { background: var(--brand-hover); }
 
+/* The first screen is burgundy from edge to edge; the padding keeps its content on the page's 1200px column. */
+.lp .top, .lp .hero { padding-inline: max(32px, calc(50% - 568px)); background: var(--brand); color: #FFFFFF; }
+.lp .top .btn, .lp .hero .btn { background: #FFFFFF; color: var(--brand); }
+.lp .top .btn:hover, .lp .hero .btn:hover { background: #F6E9EB; }
+.lp .top a:focus-visible, .lp .top button:focus-visible, .lp .hero a:focus-visible { outline-color: #FFFFFF; }
+
 /* Top bar: equal sides keep the section links in the exact middle */
 .lp .top { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 72px; font-size: 16px; }
-.lp .top img { width: auto; height: 26px; }
+.lp .top img { width: auto; height: 26px; filter: brightness(0) invert(1); }
 .lp .top a { display: inline-flex; align-items: center; justify-self: start; min-height: 48px; }
-.lp .sections { display: flex; gap: 28px; color: var(--text); }
-.lp .sections a:hover { color: var(--ink); }
+.lp .sections { display: flex; gap: 28px; color: var(--on-brand); }
+.lp .sections a:hover { color: #FFFFFF; }
 .lp .actions { display: flex; align-items: center; gap: 12px; justify-self: end; }
 .lp .top .sign-in { min-height: 44px; padding: 0 20px; border-radius: 12px; font-size: 16px; }
 .lp .locale-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: 0; border-radius: 12px; background: none; cursor: pointer; transition: background-color 0.2s; }
-.lp .locale-switch:hover { background: var(--panel); }
+.lp .locale-switch:hover { background: rgba(255, 255, 255, 0.14); }
 .lp .locale-switch svg { width: 24px; height: 17px; }
 .lp .top .menu { display: none; }
 
 /* Hero: the promise on the left, the same order in a chat and in 202 on the right */
-.lp .hero { display: grid; grid-template-columns: minmax(0, 1fr) 660px; gap: 40px; align-items: center; padding-top: 28px; padding-bottom: 88px; }
+.lp .hero { display: grid; grid-template-columns: minmax(0, 1fr) 660px; gap: 40px; align-items: center; padding-top: 28px; padding-bottom: 80px; }
+.lp .after-hero { padding-top: 88px; }
 .lp h1 { font-size: 52px; letter-spacing: -0.03em; line-height: 1.14; }
+.lp .hero .sub, .lp .hero .free { color: var(--on-brand); }
 .lp .sub { margin: 22px 0 32px; font-size: 20px; }
 .lp .free { margin-top: 14px; font-size: 16px; }
 .lp .compare { display: grid; grid-template-columns: 300px 344px; gap: 16px; }
 .lp .compare h2 { margin-bottom: 12px; font-size: 17px; font-weight: 600; line-height: 1.25; letter-spacing: 0; }
-.lp .compare .before { color: var(--text); }
+.lp .compare .before { color: var(--on-brand); }
 .lp .chat { display: flex; flex-direction: column; justify-content: center; gap: 10px; height: 564px; padding: 16px; border-radius: 26px; background: #EDE6DC; }
 .lp .chat p { align-self: flex-start; max-width: 88%; padding: 9px 13px; border-radius: 14px 14px 14px 4px; background: #FFFFFF; color: var(--ink); font-size: 15px; line-height: 1.4; }
 .lp .chat .me { align-self: flex-end; border-radius: 14px 14px 4px 14px; background: #D9FDD3; }
 .lp .chat .missed { color: #B42318; }
-.lp .order { height: 564px; border-radius: 26px; overflow: hidden; box-shadow: 0 0 0 1px rgba(11, 11, 12, 0.06), 0 24px 60px -20px rgba(11, 11, 12, 0.28); }
+.lp .order { height: 564px; border-radius: 26px; overflow: hidden; }
 .lp .order img { width: 100%; }
 
 /* Phone frame, measured by its own width */
@@ -113,7 +122,7 @@
 /* Closing card and footer */
 .lp .join { display: flex; align-items: center; justify-content: space-between; gap: 40px; margin-top: 120px; padding: 56px; border-radius: 32px; background: var(--brand); }
 .lp .join h2 { color: #FFFFFF; font-size: 38px; line-height: 1.25; }
-.lp .join p { margin-top: 10px; color: #F3DDE1; }
+.lp .join p { margin-top: 10px; color: var(--on-brand); }
 .lp .join .btn { flex: none; background: #FFFFFF; color: var(--brand); }
 .lp .join .btn:hover { background: #F6E9EB; }
 .lp .join .btn:focus-visible { outline-color: #FFFFFF; }
@@ -137,10 +146,11 @@
 }
 @media (max-width: 1000px) {
   .lp .top { grid-template-columns: minmax(0, 1fr) auto; }
-  .lp .top .menu { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0 -10px 0 -4px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+  .lp .top .menu { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0 -10px 0 -4px; padding: 0; border: 0; background: none; color: #FFFFFF; cursor: pointer; }
   .lp .sections { position: absolute; top: calc(100% - 4px); right: 20px; left: 20px; display: none; padding: 8px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(11, 11, 12, 0.08), 0 24px 60px -16px rgba(11, 11, 12, 0.35); }
   .lp .sections.open { display: block; }
-  .lp .sections a { display: flex; padding: 0 16px; color: var(--ink); font-size: 17px; }
+  .lp .sections a, .lp .sections a:hover { display: flex; padding: 0 16px; color: var(--ink); font-size: 17px; }
+  .lp .top .sections a:focus-visible { outline-color: var(--brand); outline-offset: -3px; }
 }
 @media (max-width: 900px) {
   .lp .flow, .lp .verify { display: block; }
@@ -151,19 +161,24 @@
 @media (max-width: 760px) {
   .lp { font-size: 17px; }
   .lp .wrap { padding-left: 20px; padding-right: 20px; }
-  .lp .top { height: 64px; }
+  .lp .top { height: 64px; padding-inline: 20px; }
   .lp .actions { gap: 8px; }
   .lp .top .sign-in { padding: 0 16px; }
   .lp .top img { height: 23px; }
   .lp h1 { font-size: 38px; }
-  .lp .hero { justify-items: stretch; gap: 40px; padding-top: 20px; padding-bottom: 56px; text-align: left; }
+  /* On a phone only the promise is burgundy: with the comparison it would fill two screens. */
+  .lp .hero { justify-items: stretch; gap: 36px; padding: 0 0 56px; background: none; text-align: left; }
+  .lp .promise { padding: 20px 20px 36px; background: var(--brand); }
+  .lp .compare { padding: 0 20px; color: var(--ink); }
+  .lp .compare .before { color: var(--text); }
+  .lp .after-hero { padding-top: 0; }
   .lp .sub { margin: 14px 0 24px; font-size: 18px; }
   .lp .hero .btn { width: 100%; }
   .lp .free { text-align: center; }
   .lp .compare { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .lp .chat { height: auto; padding: 18px 14px; }
   .lp .chat p { font-size: 16px; }
-  .lp .order { height: auto; }
+  .lp .order { height: auto; box-shadow: 0 0 0 1px rgba(11, 11, 12, 0.06), 0 24px 60px -20px rgba(11, 11, 12, 0.28); }
   .lp .stage { margin: 0 -12px; }
   .lp .stage > img { border-radius: 8px; box-shadow: 0 0 0 1px rgba(11, 11, 12, 0.1), 0 20px 40px -20px rgba(11, 11, 12, 0.35); }
   .lp .stage .phone { bottom: -10px; }

@@ -49,8 +49,8 @@ export function LandingContent() {
       <TopBar />
 
       <main>
-        <section className="wrap hero">
-          <div>
+        <section className="hero">
+          <div className="promise">
             <h1>{t("hero.title")}</h1>
             <p className="sub">{t("hero.body")}</p>
             <Link className="btn" href="/suppliers">
@@ -79,7 +79,7 @@ export function LandingContent() {
           </div>
         </section>
 
-        <div className="wrap">
+        <div className="wrap after-hero">
           <section>
             <div className="stage">
               <Screen name="dashboard" size="dashboard" alt={t("stage.dashboardAlt")} />

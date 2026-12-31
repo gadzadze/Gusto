@@ -39,7 +39,7 @@ export function TopBar() {
   }, [open]);
 
   return (
-    <header ref={bar} className="wrap top">
+    <header ref={bar} className="top">
       <Link href="/" aria-label="202">
         <Image src="/brand/202-wordmark.svg" alt="" width={59} height={26} priority unoptimized />
       </Link>
