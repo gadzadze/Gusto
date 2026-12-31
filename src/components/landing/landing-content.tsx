@@ -62,6 +62,7 @@ export function LandingContent() {
             <div>
               <h2 className="before">{t("compare.before")}</h2>
               <div className="chat">
+                <h3>{t("compare.from")}</h3>
                 <p>{t("compare.m1")}</p>
                 <p className="me">{t("compare.m2")}</p>
                 <p>{t("compare.m3")}</p>

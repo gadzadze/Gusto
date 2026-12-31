@@ -44,20 +44,24 @@
 .lp .top .menu { display: none; }
 
 /* Hero: the promise on the left, the same order in a chat and in 202 on the right */
-.lp .hero { display: grid; grid-template-columns: minmax(0, 1fr) 660px; gap: 40px; align-items: center; padding-top: 28px; padding-bottom: 80px; }
+.lp .hero { display: grid; grid-template-columns: minmax(0, 1fr) 676px; gap: 32px; align-items: center; padding-top: 28px; padding-bottom: 80px; }
 .lp .after-hero { padding-top: 88px; }
 .lp h1 { font-size: 52px; letter-spacing: -0.03em; line-height: 1.14; }
 .lp .hero .sub, .lp .hero .free { color: var(--on-brand); }
 .lp .sub { margin: 22px 0 32px; font-size: 20px; }
 .lp .free { margin-top: 14px; font-size: 16px; }
-.lp .compare { display: grid; grid-template-columns: 300px 344px; gap: 16px; }
+/* Two panels of one size: the order's screenshot sets the height, the chat fills it. */
+.lp .compare { display: grid; grid-template-columns: 330px 330px; gap: 16px; }
+.lp .compare > div { display: flex; flex-direction: column; }
 .lp .compare h2 { margin-bottom: 12px; font-size: 17px; font-weight: 600; line-height: 1.25; letter-spacing: 0; }
 .lp .compare .before { color: var(--on-brand); }
-.lp .chat { display: flex; flex-direction: column; justify-content: center; gap: 10px; height: 564px; padding: 16px; border-radius: 26px; background: #EDE6DC; }
-.lp .chat p { align-self: flex-start; max-width: 88%; padding: 9px 13px; border-radius: 14px 14px 14px 4px; background: #FFFFFF; color: var(--ink); font-size: 15px; line-height: 1.4; }
-.lp .chat .me { align-self: flex-end; border-radius: 14px 14px 4px 14px; background: #D9FDD3; }
+.lp .chat { display: flex; flex-direction: column; flex: 1; gap: 22px; padding: 0 16px 24px; border-radius: 26px; overflow: hidden; background: #EDE6DC; }
+/* The same customer's name in the same place as on the order; the free space sits under it, as in a chat. */
+.lp .chat h3 { margin: 0 -16px auto; padding: 18px 18px 14px; background: #E2D8CA; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.4; }
+.lp .chat p { align-self: flex-start; max-width: 90%; padding: 12px 16px; border-radius: 16px 16px 16px 4px; background: #FFFFFF; color: var(--ink); font-size: 16px; line-height: 1.4; }
+.lp .chat .me { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: #D9FDD3; }
 .lp .chat .missed { color: #B42318; }
-.lp .order { height: 564px; border-radius: 26px; overflow: hidden; }
+.lp .order { padding: 8px 0 6px; border-radius: 26px; overflow: hidden; background: #FFFFFF; }
 .lp .order img { width: 100%; }
 
 /* Phone frame, measured by its own width */
@@ -176,9 +180,9 @@
   .lp .hero .btn { width: 100%; }
   .lp .free { text-align: center; }
   .lp .compare { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .lp .chat { height: auto; padding: 18px 14px; }
-  .lp .chat p { font-size: 16px; }
-  .lp .order { height: auto; box-shadow: 0 0 0 1px rgba(11, 11, 12, 0.06), 0 24px 60px -20px rgba(11, 11, 12, 0.28); }
+  .lp .chat { gap: 12px; padding-bottom: 20px; }
+  .lp .chat h3 { margin-bottom: 6px; }
+  .lp .order { box-shadow: 0 0 0 1px rgba(11, 11, 12, 0.06), 0 24px 60px -20px rgba(11, 11, 12, 0.28); }
   .lp .stage { margin: 0 -12px; }
   .lp .stage > img { border-radius: 8px; box-shadow: 0 0 0 1px rgba(11, 11, 12, 0.1), 0 20px 40px -20px rgba(11, 11, 12, 0.35); }
   .lp .stage .phone { bottom: -10px; }

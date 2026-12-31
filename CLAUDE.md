@@ -1418,6 +1418,8 @@ buyers, how the two invite each other, "we check every company", a burgundy clos
   390x790 for phones, 860x770 for the suppliers' desktop steps. When a screen in the app changes visibly, retake its picture in **both**
   languages. Never take them from production or the demo site, and never show the assistant or e-waybills (not in the client edition).
   In `dashboard.webp` the sidebar under the "Supplier" pill is painted over, because the phone stands in front of it.
+- **The hero's chat and order are two panels of exactly one size** (owner, 2026-12-31): the order's screenshot sets the height, the chat fills it and
+  carries the same customer's name on top.
 - **No metrics or claims about savings** (owner's decision, 2026-12-31): nothing has been measured yet. No "trusted by", no invented numbers.
 - **Styles are scoped under `.lp`** in `landing.css` (plain CSS with generic class names, so never import it outside the landing page).
   One fixed light palette. Burgundy only for the first screen, actions, the open step and the closing card
