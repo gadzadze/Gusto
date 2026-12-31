@@ -9,6 +9,10 @@
   },
   "landing": {
     "nav": {
+      "aria": "Page sections",
+      "invite": "Invitations",
+      "verify": "Verification",
+      "menu": "Menu",
       "signIn": "Sign in"
     },
     "hero": {

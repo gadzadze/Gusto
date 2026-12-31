@@ -48,11 +48,30 @@ test("the landing page fits a phone and its controls are easy to tap", async ({ 
   const page = await (await browser.newContext({ viewport: { width: 360, height: 740 } })).newPage();
   await page.goto("/");
   await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: "მენიუ" }).click();
   for (const next of ["English", "ქართული"]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
     const small = await page.locator(".lp a, .lp button").evaluateAll((all) => all.filter((el) => el.getBoundingClientRect().height < 44).map((el) => el.textContent));
     expect(small).toEqual([]);
     await page.getByRole("button", { name: next }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", next === "English" ? "en" : "ka");
+  }
+});
+
+test("the header links lead to the sections, from a menu on a phone", async ({ browser }) => {
+  for (const width of [1280, 360]) {
+    const page = await (await browser.newContext({ viewport: { width, height: 740 }, reducedMotion: "reduce" })).newPage();
+    await page.goto("/");
+    await page.waitForLoadState("networkidle");
+    const nav = page.getByRole("navigation", { name: "გვერდის სექციები" });
+    for (const [name, id] of [["მომწოდებლებისთვის", "suppliers"], ["მყიდველებისთვის", "buyers"], ["მოწვევა", "invite"], ["შემოწმება", "verify"]]) {
+      await page.evaluate(() => window.scrollTo(0, 0));
+      if (width < 1000) {
+        await expect(nav).toBeHidden();
+        await page.getByRole("button", { name: "მენიუ" }).click();
+      }
+      await nav.getByRole("link", { name }).click();
+      await expect(page.locator(`#${id}`).getByRole("heading", { level: 2 })).toBeInViewport();
+    }
   }
 });
