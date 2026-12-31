@@ -1423,7 +1423,7 @@ buyers, how the two invite each other, "we check every company", a burgundy clos
 - **No metrics or claims about savings** (owner's decision, 2026-12-31): nothing has been measured yet. No "trusted by", no invented numbers.
 - **Styles are scoped under `.lp`** in `landing.css` (plain CSS with generic class names, so never import it outside the landing page).
   One fixed light palette. Burgundy only for the first screen, actions, the open step and the closing card
-  (owner, 2026-12-31: burgundy hero with white buttons; on a phone only the header and the promise, the comparison stays on white). No divider lines, no gradients.
+  (owner, 2026-12-31: burgundy hero with white buttons; the whole first screen with the comparison at every width, rounded at the bottom; ending it above the chat on a phone looked cut off. The page background and `theme-color` are burgundy too, so the strip behind a phone's clock matches). No divider lines, no gradients.
 - **The dashboard-and-phone picture is the same at every width**, phones included. `PhoneFrame` is a thin silver frame sized in
   container units, so it scales with its own width.
 - **`Workflow`** (tabs and one panel each): moves on every 5 s while at least half of it is on screen, waits under the pointer or
