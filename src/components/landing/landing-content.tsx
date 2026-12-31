@@ -3,233 +3,180 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { LandingNav } from "./nav";
+import type { ReactNode } from "react";
+import { LocaleSwitch } from "@/components/locale-switch";
 import { landingFont } from "./landing-font";
-import { BuyerPhone, HeroComposite, SupplierMock, TrustCard, useTourViews } from "./panels";
-import { ProductTour } from "./product-tour";
-import { Reveal } from "./reveal";
-import { ScrollDepth } from "./scroll-depth";
+import { PhoneFrame } from "./phone-frame";
+import { Screen } from "./screen";
+import { Workflow } from "./workflow";
 import "./landing.css";
 
 // The whole landing page renders in the browser (after the server's first paint), so the language
-// switch swaps every text at once without asking the server. "Sign in" goes through /start,
-// which sends signed-in users straight to their dashboard. Every screen on this page is a drawn
-// mock-up with fictional data; the hero says so.
+// switch swaps every text and screen at once without asking the server. "Sign in" goes through /start,
+// which sends signed-in users straight to their dashboard. The screens are the real app with made-up
+// businesses and prices; the footer says so.
 
-/** `contact`: the address from LEGAL_CONTACT_EMAIL (read on the server), offered to buyers who have no invitation yet. */
-export function LandingContent({ contact = null }: { contact?: string | null }) {
+export function LandingContent() {
   const t = useTranslations("landing");
-  const tabs = [t("tour.tab1"), t("tour.tab2"), t("tour.tab3"), t("tour.tab4")];
-  const views = useTourViews();
-  const facts = [
-    { title: t("facts.freeTitle"), body: t("facts.freeBody") },
-    { title: t("facts.feeTitle"), body: t("facts.feeBody") },
-    { title: t("facts.webTitle"), body: t("facts.webBody") },
-    { title: t("facts.inviteTitle"), body: t("facts.inviteBody") },
-  ];
-  const supplierPoints = [
-    { title: t("suppliers.c1Title"), body: t("suppliers.c1Body") },
-    { title: t("suppliers.c2Title"), body: t("suppliers.c2Body") },
-    { title: t("suppliers.c3Title"), body: t("suppliers.c3Body") },
-  ];
-  const buyerPoints = [
-    { title: t("buyers.c1Title"), body: t("buyers.c1Body") },
-    { title: t("buyers.c2Title"), body: t("buyers.c2Body") },
-    { title: t("buyers.c3Title"), body: t("buyers.c3Body") },
-  ];
-  const trustPoints = [
-    { title: t("trust.i1Title"), body: t("trust.i1Body") },
-    { title: t("trust.i2Title"), body: t("trust.i2Body") },
-    { title: t("trust.i3Title"), body: t("trust.i3Body") },
-    { title: t("trust.i4Title"), body: t("trust.i4Body") },
-  ];
-  const footerLinks = [
-    { href: "#product", label: t("nav.product") },
-    { href: "#suppliers", label: t("nav.suppliers") },
-    { href: "#buyers", label: t("nav.buyers") },
-    { href: "#trust", label: t("nav.trust") },
-  ];
+  const nowrap = { nw: (chunks: ReactNode) => <span className="nw">{chunks}</span> };
+
+  const supplierSteps = ([1, 2, 3, 4] as const).map((n) => {
+    const alt = t(`suppliers.s${n}Alt`);
+    return {
+      title: t(`suppliers.s${n}Title`),
+      body: t(`suppliers.s${n}Body`),
+      screen: (
+        <>
+          <Screen name={`supplier-${n}`} size="desktop" alt={alt} className="desk" />
+          <PhoneFrame dimmed={n === 3}>
+            <Screen name={`supplier-phone-${n}`} size="phone" alt={alt} />
+          </PhoneFrame>
+        </>
+      ),
+    };
+  });
+  const buyerSteps = ([1, 2, 3, 4] as const).map((n) => ({
+    title: t(`buyers.s${n}Title`),
+    body: t(`buyers.s${n}Body`),
+    screen: (
+      <PhoneFrame>
+        <Screen name={`buyer-${n}`} size="phone" alt={t(`buyers.s${n}Alt`)} />
+      </PhoneFrame>
+    ),
+  }));
 
   return (
     <div className={`lp ${landingFont.variable}`}>
-      <LandingNav />
+      <header className="wrap top">
+        <Link href="/" aria-label="202">
+          <Image src="/brand/202-wordmark.svg" alt="" width={59} height={26} priority unoptimized />
+        </Link>
+        <LocaleSwitch variant="landing" />
+        <Link href="/start" className="sign-in">
+          {t("nav.signIn")}
+        </Link>
+      </header>
 
-      <main id="top">
-        {/* Hero */}
-        <section className="hero">
-          <div className="wrap">
-            <div className="hero-grid">
-              <div className="hero-copy arrive">
-                <h1 className="h1">{t("hero.title")}</h1>
-                <p className="lead">{t("hero.body")}</p>
-                <div className="hero-cta">
-                  <Link className="btn" href="/suppliers">
-                    {t("hero.cta")}
-                  </Link>
-                  <a className="btn ghost" href="#product">
-                    {t("hero.how")}
-                  </a>
-                </div>
+      <main>
+        <section className="wrap hero">
+          <div>
+            <h1>{t("hero.title")}</h1>
+            <p className="sub">{t("hero.body")}</p>
+            <Link className="btn" href="/suppliers">
+              {t("hero.cta")}
+            </Link>
+            <p className="free">{t("hero.free")}</p>
+          </div>
+          <div className="compare">
+            <div>
+              <h2 className="before">{t("compare.before")}</h2>
+              <div className="chat">
+                <p>{t("compare.m1")}</p>
+                <p className="me">{t("compare.m2")}</p>
+                <p>{t("compare.m3")}</p>
+                <p>{t("compare.m4")}</p>
+                <p className="missed">{t("compare.m5")}</p>
+                <p>{t("compare.m6")}</p>
               </div>
-              <ScrollDepth className="depth">
-                <HeroComposite />
-              </ScrollDepth>
             </div>
-
-            <div className="facts">
-              <Reveal className="facts-in" stagger>
-                {facts.map((f) => (
-                  <div key={f.title} className="fact">
-                    <b>{f.title}</b>
-                    <span>{f.body}</span>
-                  </div>
-                ))}
-              </Reveal>
+            <div>
+              <h2>{t("compare.after")}</h2>
+              <div className="order">
+                <Screen name="order" size="order" alt={t("compare.orderAlt")} eager />
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Product tour */}
-        <section className="section" id="product">
-          <div className="wrap">
-            <Reveal className="sec-head">
-              <h2 className="h2">{t("tour.title")}</h2>
-            </Reveal>
-            <Reveal className="tour-wrap" delay={120}>
-              <ProductTour label={t("tour.aria")} tabs={tabs} views={views} />
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Suppliers */}
-        <section className="section alt" id="suppliers">
-          <div className="wrap">
-            <div className="split">
-              <Reveal className="split-text">
-                <h2 className="h2">{t("suppliers.title")}</h2>
-                <p className="body">{t("suppliers.body")}</p>
-                <ul className="checks">
-                  {supplierPoints.map((p) => (
-                    <li key={p.title}>
-                      {p.title}
-                      <span>{p.body}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link className="btn" href="/suppliers">
-                  {t("suppliers.cta")}
-                </Link>
-              </Reveal>
-              <Reveal from="right" delay={120}>
-                <SupplierMock />
-              </Reveal>
+        <div className="wrap">
+          <section>
+            <div className="stage">
+              <Screen name="dashboard" size="dashboard" alt={t("stage.dashboardAlt")} />
+              <PhoneFrame>
+                <Screen name="cart" size="phone" alt={t("stage.cartAlt")} />
+              </PhoneFrame>
             </div>
-          </div>
-        </section>
-
-        {/* Buyers */}
-        <section className="section" id="buyers">
-          <div className="wrap">
-            <div className="split rev">
-              <Reveal className="split-text">
-                <h2 className="h2">{t("buyers.title")}</h2>
-                <p className="body">{t("buyers.body")}</p>
-                <ul className="checks">
-                  {buyerPoints.map((p) => (
-                    <li key={p.title}>
-                      {p.title}
-                      <span>{p.body}</span>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-              <Reveal from="left" delay={120}>
-                <BuyerPhone />
-              </Reveal>
-            </div>
-          </div>
-        </section>
-
-        {/* Trust */}
-        <section className="night" id="trust">
-          <div className="wrap">
-            <div className="trust">
-              <Reveal className="split-text">
-                <h2 className="h2">{t("trust.title")}</h2>
-                <p className="body">{t("trust.body")}</p>
-              </Reveal>
-              <Reveal from="right" delay={120}>
-                <TrustCard />
-              </Reveal>
-            </div>
-            <Reveal className="trust-list" stagger>
-              {trustPoints.map((p) => (
-                <div key={p.title} className="trust-item">
-                  <b>{p.title}</b>
-                  <span>{p.body}</span>
+            <div className="captions">
+              {([1, 2, 3] as const).map((n) => (
+                <div key={n}>
+                  <h2>{t(`stage.c${n}Title`)}</h2>
+                  <p>{t(`stage.c${n}Body`)}</p>
                 </div>
               ))}
-            </Reveal>
-          </div>
-        </section>
-
-        {/* Close */}
-        <section className="close" id="join">
-          <div className="wrap">
-            <div className="close-grid">
-              <Reveal className="close-copy">
-                <h2 className="h2">{t("close.title")}</h2>
-                <p className="body">{t("close.body")}</p>
-                <div className="hero-cta">
-                  <Link className="btn go" href="/suppliers">
-                    {t("close.cta")}
-                  </Link>
-                  <Link className="btn ghost" href="/start">
-                    {t("close.signIn")}
-                  </Link>
-                </div>
-              </Reveal>
-              <Reveal className="close-side" stagger delay={120}>
-                <div>
-                  <b className="h3">{t("close.sTitle")}</b>
-                  <p>{t("close.sBody")}</p>
-                  <Link className="btn ghost sm" href="/suppliers">
-                    {t("close.sCta")}
-                  </Link>
-                </div>
-                <div>
-                  <b className="h3">{t("close.bTitle")}</b>
-                  <p>{t("close.bBody")}</p>
-                  <Link className="btn ghost sm" href="/start">
-                    {t("close.bCta")}
-                  </Link>
-                  {contact ? (
-                    <a className="btn ghost sm" href={`mailto:${contact}`}>
-                      {t("close.bContact")}
-                    </a>
-                  ) : null}
-                </div>
-              </Reveal>
             </div>
-          </div>
-        </section>
+          </section>
+
+          <Workflow id="suppliers" kind="supplier" title={t("suppliers.title")} body={t("suppliers.body")} steps={supplierSteps} />
+          <Workflow id="buyers" kind="buyer" title={t("buyers.title")} body={t("buyers.body")} steps={buyerSteps} />
+
+          <section className="invite" id="invite">
+            <div className="head">
+              <h2>{t("invite.title")}</h2>
+              <p>{t("invite.body")}</p>
+            </div>
+            <div className="sides">
+              <InviteSide
+                title={t("invite.supplierTitle")}
+                steps={[t.rich("invite.supplier1", nowrap), t.rich("invite.supplier2", nowrap)]}
+                screen={<Screen name="invite-buyer" size="phone" alt={t("invite.supplierAlt")} />}
+              />
+              <svg className="swap" viewBox="0 0 24 24" aria-hidden>
+                <path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4" />
+              </svg>
+              <InviteSide
+                title={t("invite.buyerTitle")}
+                steps={[t("invite.buyer1"), t("invite.buyer2")]}
+                screen={<Screen name="invite-supplier" size="phone" alt={t("invite.buyerAlt")} />}
+              />
+            </div>
+          </section>
+
+          <section className="verify" id="verify">
+            <div>
+              <h2>{t("verify.title")}</h2>
+              <p>{t("verify.body")}</p>
+            </div>
+            <div>
+              <Screen name="verified" size="verified" alt={t("verify.alt")} className="wide" />
+              <Screen name="verified-phone" size="verified" alt={t("verify.alt")} className="narrow" />
+            </div>
+          </section>
+
+          <section className="join" id="join">
+            <div>
+              <h2>{t("close.title")}</h2>
+              <p>{t("close.body")}</p>
+            </div>
+            <Link className="btn" href="/suppliers">
+              {t("hero.cta")}
+            </Link>
+          </section>
+        </div>
       </main>
 
-      <footer className="foot">
-        <div className="wrap foot-in">
-          <Image src="/brand/202-wordmark.svg" alt="202" width={50} height={22} unoptimized />
-          <nav className="foot-links" aria-label={t("nav.aria")}>
-            {footerLinks.map((l) => (
-              <a key={l.href} href={l.href}>
-                {l.label}
-              </a>
-            ))}
-            <Link href="/terms">{t("legalTerms")}</Link>
-            <Link href="/privacy">{t("legalPrivacy")}</Link>
-          </nav>
-          <span>{t("footer")}</span>
-        </div>
+      <footer className="wrap foot">
+        <span>{t("footer.note")}</span>
+        <Link href="/terms">{t("footer.terms")}</Link>
+        <Link href="/privacy">{t("footer.privacy")}</Link>
       </footer>
+    </div>
+  );
+}
+
+function InviteSide({ title, steps, screen }: { title: string; steps: ReactNode[]; screen: ReactNode }) {
+  return (
+    <div className="side">
+      <h3>{title}</h3>
+      <ol>
+        {steps.map((step, i) => (
+          <li key={i}>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+      <div className="crop">
+        <PhoneFrame>{screen}</PhoneFrame>
+      </div>
     </div>
   );
 }

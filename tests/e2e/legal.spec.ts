@@ -28,8 +28,8 @@ test("terms and privacy render, have a contents list and link to each other", as
 test("the documents are linked from the landing footer, sign-in and the request form", async ({ page }) => {
   await page.goto("/");
   const footer = page.locator("footer");
-  await expect(footer.getByRole("link", { name: "მომსახურების პირობები" })).toHaveAttribute("href", "/terms");
-  await expect(footer.getByRole("link", { name: "კონფიდენციალურობის პოლიტიკა" })).toHaveAttribute("href", "/privacy");
+  await expect(footer.getByRole("link", { name: "პირობები" })).toHaveAttribute("href", "/terms");
+  await expect(footer.getByRole("link", { name: "კონფიდენციალურობა" })).toHaveAttribute("href", "/privacy");
 
   await page.goto("/login");
   await expect(page.getByRole("link", { name: "მომსახურების პირობებს" })).toHaveAttribute("href", "/terms");

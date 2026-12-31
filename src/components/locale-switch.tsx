@@ -15,6 +15,7 @@ const NAMES: Record<Locale, { short: string; name: string; Flag: typeof FlagGE }
 /**
  * The language choice: one flag, the language in use. Tapping it switches to the other language (and
  * its flag) in the browser at once (see i18n/client-intl.tsx). The accessible name says where it goes.
+ * The landing page names the other language in words instead of showing a flag.
  */
 export function LocaleSwitch({ className, variant = "app" }: { className?: string; variant?: "app" | "landing" }) {
   const t = useTranslations("common");
@@ -38,7 +39,7 @@ export function LocaleSwitch({ className, variant = "app" }: { className?: strin
         className,
       )}
     >
-      <Flag className="h-3.5 w-5 shrink-0 rounded-[2px] shadow-[0_0_0_1px_rgba(0,0,0,0.15)]" />
+      {variant === "landing" ? target : <Flag className="h-3.5 w-5 shrink-0 rounded-[2px] shadow-[0_0_0_1px_rgba(0,0,0,0.15)]" />}
     </button>
   );
 }

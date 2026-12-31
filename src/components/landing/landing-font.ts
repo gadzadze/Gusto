@@ -5,6 +5,6 @@ import { Google_Sans } from "next/font/google";
 // Noto Sans Georgian (its layouts, like the phone bottom bar, are measured with them).
 export const landingFont = Google_Sans({
   variable: "--font-landing",
-  subsets: ["latin", "latin-ext", "georgian"],
-  weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "georgian"],
+  weight: ["400", "600", "700"],
 });
