@@ -1,13 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { LocaleSwitch } from "@/components/locale-switch";
 import { landingFont } from "./landing-font";
 import { PhoneFrame } from "./phone-frame";
 import { Screen } from "./screen";
+import { TopBar } from "./top-bar";
 import { Workflow } from "./workflow";
 import "./landing.css";
 
@@ -47,15 +46,7 @@ export function LandingContent() {
 
   return (
     <div className={`lp ${landingFont.variable}`}>
-      <header className="wrap top">
-        <Link href="/" aria-label="202">
-          <Image src="/brand/202-wordmark.svg" alt="" width={59} height={26} priority unoptimized />
-        </Link>
-        <LocaleSwitch variant="landing" />
-        <Link href="/start" className="sign-in">
-          {t("nav.signIn")}
-        </Link>
-      </header>
+      <TopBar />
 
       <main>
         <section className="wrap hero">
