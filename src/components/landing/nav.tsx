@@ -22,6 +22,8 @@ export function LandingNav() {
   const links = [
     { href: "#product", label: t("product") },
     { href: "#suppliers", label: t("suppliers") },
+    { href: "#buyers", label: t("buyers") },
+    { href: "#trust", label: t("trust") },
   ];
 
   return (
@@ -43,9 +45,9 @@ export function LandingNav() {
             <Link className="plain" href="/start">
               {t("signIn")}
             </Link>
-            <Link className="btn sm" href="/suppliers">
+            <a className="btn sm" href="#join">
               {t("join")}
-            </Link>
+            </a>
             <button
               type="button"
               className={`burger${open ? " open" : ""}`}
@@ -72,9 +74,9 @@ export function LandingNav() {
               {t("signIn")}
             </Link>
             {/* On phones the join button lives here instead of in the bar. */}
-            <Link className="btn sheet-join" href="/suppliers" onClick={() => setOpen(false)}>
+            <a className="btn sheet-join" href="#join" onClick={() => setOpen(false)}>
               {t("join")}
-            </Link>
+            </a>
           </div>
         ) : null}
       </div>

@@ -1,21 +1,21 @@
 import { expect, test } from "@playwright/test";
 
-// The public landing page: short copy, the order as it arrives today and in 202, both doors,
+// The public landing page: short copy, a product tour you can use, both doors,
 // and it works on a phone without sideways scrolling.
 
-test("the landing page explains 202 with real screens and links to both doors", async ({ page }) => {
+test("the landing page explains 202, lets you try the tour and links to both doors", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("ზარებისა და ჩატების გარეშე");
   // Primary doors: supplier request and sign in.
   await expect(page.getByRole("link", { name: /გაწევრიანება/ }).first()).toHaveAttribute("href", "/suppliers");
   await expect(page.getByRole("link", { name: "შესვლა" }).first()).toHaveAttribute("href", "/start");
 
-  // The screens are real screenshots, one per step plus the order.
-  await expect(page.getByRole("img", { name: /ეკრანი|კატალოგი|ფასების სია/ })).toHaveCount(4);
-  for (const image of await page.locator(".screen img").all()) {
-    await image.scrollIntoViewIfNeeded();
-    await expect.poll(() => image.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-  }
+  // The tour: picking a tab stops the autoplay; the confirm button really changes the demo order.
+  await page.getByRole("tab", { name: /დადასტურება/ }).click();
+  const panel = page.getByRole("tabpanel");
+  await expect(panel.getByText("ახალი", { exact: true })).toBeVisible();
+  await panel.getByRole("button", { name: "დადასტურება" }).click();
+  await expect(panel.getByText("დადასტურებული", { exact: true }).first()).toBeVisible();
 
   // Only the standard hyphen: no em or en dashes anywhere in the copy.
   expect(await page.locator("body").innerText()).not.toMatch(/[–—]/);
@@ -29,7 +29,7 @@ test("the landing page has no horizontal scroll at phone width", async ({ browse
   expect(overflow).toBe(false);
   // The menu button opens the sheet with the section links.
   await page.getByRole("button", { name: "მენიუს გახსნა" }).click();
-  await expect(page.getByRole("link", { name: "მომწოდებლებს" }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "ნდობა" }).first()).toBeVisible();
 });
 
 test("scroll reveals arm below the fold, settle as you scroll, and fade without movement for reduced motion", async ({ browser }) => {

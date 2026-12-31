@@ -370,7 +370,7 @@ pending ──supplier confirms (may adjust qty)──▶ confirmed ──suppli
     then updates the server-rendered parts of in-app pages. So pages that are only text (landing, sign-in shell,
     `/suppliers` join page, `/auth/continue`, legal) are **client components** using `useTranslations`
     (`landing-content.tsx`, `login-shell.tsx`, `join-page.tsx`, `continue-card.tsx`, `legal-view.tsx`) and never
-    format with Intl in the browser (the legal dates are made on the
+    format with Intl in the browser (`formatMoneyPlain` for the landing mock-ups; the legal dates are made on the
     server for both languages). The legal wording is not in the shared catalog: the legal page passes both
     languages as props. Only `CLIENT_NAMESPACES` (`i18n/client-messages.ts`) reach the browser;
     `tests/unit/client-messages.test.ts` fails if a component uses a namespace that is not listed.
@@ -1408,14 +1408,15 @@ deployment depends on it.
 
 ## Landing page
 
-`src/app/(public)/page.tsx` plus `src/components/landing/`. A short light page (rebuilt 2026-12-31, replacing the product
-tour and the drawn mock-ups): floating pill nav, the headline, **the same order twice** (a messy chat as it arrives today,
-next to the supplier's real review screen), how a supplier starts in three steps (import, prices, the customer's catalog),
-and one closing block with a line for buyers.
+`src/app/(public)/page.tsx` plus `src/components/landing/`. A light, product-first
+page (Stripe-style structure): floating blurred pill nav, a hero with the
+supplier's order list and the buyer's phone, an interactive four-tab product
+tour, supplier and buyer sections that each pair short copy with a drawn
+interface, a dark trust band and a closing call to action.
 
-- **The screens are real screenshots** (`public/landing/ka|en/{review,import,prices,catalog}.webp`, 780px wide, taken at
-  390px with 2x scale from a local build with fictional data) and the page says so. No invented metrics. The chat is
-  invented and matches the order on the review screen. **Retake them when those screens change.**
+- **Everything on screen is a drawn mock-up with fictional data**, labelled as
+  such in the hero (`demo`). No screenshots, no invented metrics. Amounts go
+  through `formatMoney`; the demo numbers live in `components/landing/panels.tsx`.
 - **Styles are scoped under `.lp`** in `landing.css` (plain CSS, class names are
   generic like `.btn` and `.pill`, so never import it outside the landing page).
   Burgundy is for meaning only: links, hover and focus, and nothing decorative.
@@ -1435,13 +1436,19 @@ and one closing block with a line for buyers.
   cookies `gusto-locale`/`gusto-theme`/`gusto-org`, Vercel/Supabase project names, `@test.gusto.ge` test
   emails and the `GST-` order prefix (renaming cookies would reset everyone's language and side).
 - **Scroll motion** is deliberately plain (`components/landing/reveal.tsx`,
-  no animation library): blocks below the fold fade and
-  settle once when clearly on screen. The server renders everything visible; the hidden state is
+  `scroll-depth.tsx`, no animation library): blocks below the fold fade and
+  settle once when clearly on screen, grouped items follow one after another
+  (`stagger`), mock-ups settle in from the side, and the hero's layers drift at
+  different speeds. The server renders everything visible; the hidden state is
   armed on the client only below the fold, so no JavaScript or print
   means nothing is ever hidden. Reduce Motion keeps the fade but drops the
-  movement (many Windows machines report it just because OS
+  movement and the hero drift (many Windows machines report it just because OS
   animations are off). Add motion with `Reveal`, never with
   per-element animations.
+- **Server renders, client interacts:** `ProductTour` (tabs, autoplay that stops
+  on the first click, off for reduced motion) and the nav are client components;
+  the panels are rendered on the server and passed in, so nothing formats on the
+  client.
 - **Hyphens only:** user-visible text uses the standard `-`, never an em or en
   dash. The landing e2e test checks the page text for them.
 
