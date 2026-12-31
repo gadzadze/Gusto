@@ -160,6 +160,12 @@ export function SupplierOrderActions({
 
       {mode === null ? (
         <div className="flex flex-wrap gap-2">
+          {actions.includes("reject") ? (
+            <Button variant="outline" onClick={() => setMode("reject")}>
+              <X />
+              {t("actions.reject")}
+            </Button>
+          ) : null}
           {actions.includes("confirm") ? (
             <Button onClick={() => setMode("confirm")}>
               <Check />
@@ -170,12 +176,6 @@ export function SupplierOrderActions({
             <Button loading={pending} loadingLabel={tc("working")} onClick={() => run(() => deliverOrderAction(orderId))}>
               <PackageCheck />
               {t("actions.deliver")}
-            </Button>
-          ) : null}
-          {actions.includes("reject") ? (
-            <Button variant="outline" onClick={() => setMode("reject")}>
-              <X />
-              {t("actions.reject")}
             </Button>
           ) : null}
           {actions.includes("supplier_cancel") ? (
