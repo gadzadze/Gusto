@@ -15,7 +15,7 @@
   overflow-x: clip;
 }
 /* Phones colour the strip behind the clock from the page's own background, which is black in the dark theme. */
-html:has(.lp), html:has(.lp) body { background: #7A1F2E; }
+html[data-landing], html[data-landing] body { background: #7A1F2E; }
 .lp img { display: block; max-width: 100%; height: auto; }
 .lp a { color: inherit; text-decoration: none; }
 .lp p { color: var(--text); }
@@ -237,7 +237,7 @@ html:lang(ka) .lp h1 { font-size: 46px; }
   .lp .steps em { font-size: 15px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html:has(.lp) { scroll-behavior: smooth; }
+  html[data-landing] { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lp .view > div { transition: none; }

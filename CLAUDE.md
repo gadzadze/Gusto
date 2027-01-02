@@ -1426,6 +1426,8 @@ buyers, how the two invite each other, "we check every company", a burgundy clos
   (owner, 2026-12-31: burgundy hero with white buttons; rounded at the bottom; on a computer the first screen with the comparison, on a phone only the header and the promise, the comparison on white (all of it burgundy on a phone was too heavy, and a straight edge looked cut off). The page background and `theme-color` are burgundy too, so the strip behind a phone's clock matches). No divider lines. The burgundy has two soft, blurred patches of light
   (owner, 2027-01-02: the one exception to "no gradients"). No filled cards behind the screens: the chat and the
   order are white, the other screens and phones stand on the page itself, whole, and all are 15% smaller than before.
+  The page background is tied to `html[data-landing]`, set by `LandingContent` only while it is on screen. Never use
+  `html:has(.lp)`: Next keeps the previous page mounted but hidden, which turned the join form burgundy.
 - **The dashboard-and-phone picture is the same at every width**, phones included. `PhoneFrame` is a thin silver frame sized in
   container units, so it scales with its own width.
 - **`Workflow`** (tabs and one panel each): moves on every 5 s while at least half of it is on screen, waits under the pointer or

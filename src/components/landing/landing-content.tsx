@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
+import { useLayoutEffect, type ReactNode } from "react";
 import { landingGeorgian, landingLatin } from "./landing-font";
 import { PhoneFrame } from "./phone-frame";
 import { Screen } from "./screen";
@@ -16,6 +16,14 @@ import "./landing.css";
 // businesses and prices; the footer says so.
 
 export function LandingContent() {
+  // The page behind the landing is burgundy only while the landing is on screen. Not `:has(.lp)`:
+  // Next keeps the previous page mounted but hidden, so that matched on every page opened from here
+  // (the join form and sign-in turned burgundy, 2027-01-02). Effects are cleaned up when it is hidden.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.setAttribute("data-landing", "");
+    return () => root.removeAttribute("data-landing");
+  }, []);
   const t = useTranslations("landing");
   const nowrap = { nw: (chunks: ReactNode) => <span className="nw">{chunks}</span> };
 
