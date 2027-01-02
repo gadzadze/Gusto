@@ -25,8 +25,8 @@ export async function listPriceLists(ctx: OrgCtx): Promise<PriceListSummary[]> {
       isDefault: priceLists.isDefault,
       createdAt: priceLists.createdAt,
       updatedAt: priceLists.updatedAt,
-      customerCount: sql<number>`(select count(*)::int from ${supplierCustomers} where ${supplierCustomers.priceListId} = ${priceLists.id})`,
-      productCount: sql<number>`(select count(*)::int from ${priceListItems} where ${priceListItems.priceListId} = ${priceLists.id})`,
+      customerCount: sql<number>`(select count(*)::int from ${supplierCustomers} where ${supplierCustomers.priceListId} = "price_lists"."id")`,
+      productCount: sql<number>`(select count(*)::int from ${priceListItems} where ${priceListItems.priceListId} = "price_lists"."id")`,
     })
     .from(priceLists)
     .where(eq(priceLists.supplierOrgId, ctx.orgId))

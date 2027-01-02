@@ -31,7 +31,7 @@ export async function listAllCategories(ctx: AdminCtx): Promise<CategoryWithUsag
       isArchived: categories.isArchived,
       createdAt: categories.createdAt,
       updatedAt: categories.updatedAt,
-      productCount: sql<number>`(select count(*)::int from ${products} where ${products.categoryId} = ${categories.id})`,
+      productCount: sql<number>`(select count(*)::int from ${products} where ${products.categoryId} = "categories"."id")`,
     })
     .from(categories)
     .orderBy(asc(categories.isArchived), asc(categories.sortOrder), asc(categories.name));

@@ -18,7 +18,7 @@ import {
 } from "@/server/domain/catalog/categories";
 import type { AdminCtx } from "@/server/domain/context";
 import { ConflictError, NotFoundError, StateError } from "@/server/domain/errors";
-import { createAdmin, createBuyer, createSupplier } from "./helpers";
+import { createAdmin, createBuyer, createSupplier, createTestCategory, createTestProduct } from "./helpers";
 
 let admin: AdminCtx;
 beforeAll(async () => {
@@ -115,9 +115,32 @@ describe("supplier review", () => {
     expect(listed.every((s) => s.status === "pending_review")).toBe(true);
     expect((await countSuppliersByStatus(admin)).pending_review).toBeGreaterThanOrEqual(1);
   });
+
+  it("counts each supplier's own products", async () => {
+    const stocked = await createSupplier("pending_review");
+    const bare = await createSupplier("pending_review");
+    const category = await createTestCategory(admin);
+    await createTestProduct(stocked, category.id);
+    await createTestProduct(stocked, category.id);
+
+    const listed = await listSuppliersForAdmin(admin, "pending_review");
+    expect(listed.find((s) => s.id === stocked.orgId)?.productCount).toBe(2);
+    expect(listed.find((s) => s.id === bare.orgId)?.productCount).toBe(0);
+  });
 });
 
 describe("categories", () => {
+  it("counts the products in each category", async () => {
+    const supplier = await createSupplier();
+    const used = await createTestCategory(admin);
+    const unused = await createTestCategory(admin);
+    await createTestProduct(supplier, used.id);
+
+    const all = await listAllCategories(admin);
+    expect(all.find((c) => c.id === used.id)?.productCount).toBe(1);
+    expect(all.find((c) => c.id === unused.id)?.productCount).toBe(0);
+  });
+
   it("creates, renames, reorders and archives categories with audit rows", async () => {
     const a = await createCategory(admin, "[TEST] Order A");
     const b = await createCategory(admin, "[TEST] Order B");

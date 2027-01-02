@@ -758,6 +758,9 @@ and the delivery row is marked `skipped`, not `sent`.
 - Extensions (`pg_trgm`), RLS enablement, sequences and other hand-written SQL
   go in custom migrations (`drizzle-kit generate --custom`), committed like
   any other.
+- **In a subquery inside `.select()`, write the outer table's column by name** (`"price_lists"."id"`, not
+  `${priceLists.id}`). Without a join Drizzle drops the table name from columns in the select list, so the
+  subquery compares with its own `id` and a count is silently 0.
 - **Never reset, truncate or seed a production database.** Integration tests
   and seeds run only against local Supabase (`supabase start`) or a dedicated
   dev project. The scripts check the host and refuse otherwise.

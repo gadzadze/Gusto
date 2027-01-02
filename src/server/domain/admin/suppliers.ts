@@ -46,7 +46,7 @@ export async function listSuppliersForAdmin(ctx: AdminCtx, status?: OrgStatus): 
       city: organizations.city,
       status: organizations.status,
       createdAt: organizations.createdAt,
-      productCount: sql<number>`(select count(*)::int from ${products} where ${products.supplierOrgId} = ${organizations.id})`,
+      productCount: sql<number>`(select count(*)::int from ${products} where ${products.supplierOrgId} = "organizations"."id")`,
     })
     .from(organizations)
     .where(and(eq(organizations.type, "supplier"), status ? eq(organizations.status, status) : undefined))

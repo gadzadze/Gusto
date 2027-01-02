@@ -40,6 +40,7 @@ import {
   discountedPrice,
   getPriceList,
   listPriceListProducts,
+  listPriceLists,
   previewBulkDiscount,
   setListItems,
   setAllListItems,
@@ -311,6 +312,27 @@ describe("supplier isolation", () => {
 });
 
 describe("price list tools", () => {
+  it("counts the customers and products of each list, not of the others", async () => {
+    const supplier = await createSupplier();
+    const product = await createTestProduct(supplier, categoryId);
+    const one = await createPriceList(supplier, "[TEST] One customer");
+    const two = await createPriceList(supplier, "[TEST] Two customers");
+    const empty = await createPriceList(supplier, "[TEST] Nobody");
+    await setListItems(supplier, one, [{ productId: product, included: true, priceMinor: null }]);
+    await connectBuyer(supplier, await createBuyer(), one);
+    await connectBuyer(supplier, await createBuyer(), two);
+    await connectBuyer(supplier, await createBuyer(), two);
+
+    const lists = await listPriceLists(supplier);
+    const counts = (id: string) => {
+      const list = lists.find((l) => l.id === id);
+      return [list?.customerCount, list?.productCount];
+    };
+    expect(counts(one)).toEqual([1, 1]);
+    expect(counts(two)).toEqual([2, 0]);
+    expect(counts(empty)).toEqual([0, 0]);
+  });
+
   it("bulk discount previews then applies with half-up rounding", async () => {
     const supplier = await createSupplier();
     const a = await createTestProduct(supplier, categoryId, { name: "[TEST] A", basePrice: "10" });
