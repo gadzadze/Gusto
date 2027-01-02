@@ -132,7 +132,7 @@ async function Catalog({ params, searchParams }: PageProps<"/buyer/suppliers/[id
       </form>
 
       {catalog.categories.length > 1 ? (
-        <nav aria-label={t("allCategories")} className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        <nav aria-label={t("allCategories")} className="-mx-2 flex gap-2 overflow-x-auto px-2 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
           {[{ id: "", name: t("allCategories") }, ...catalog.categories].map((c) => {
             const active = (categoryId || "") === c.id;
             return (

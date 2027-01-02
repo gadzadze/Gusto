@@ -107,7 +107,7 @@ export async function AppShell({ area, title, email, homeHref, showAdminLink, be
       </aside>
 
       <div className="flex min-w-0 flex-col">
-        <header className="[view-transition-name:app-header] flex items-center justify-between gap-3 px-3 py-3 min-[380px]:px-4 md:hidden print:hidden">
+        <header className="[view-transition-name:app-header] flex items-center justify-between gap-3 px-2 py-3 md:hidden print:hidden">
           <div className="flex min-w-0 items-center">
             {sides && sides.length > 1 ? <HeaderSideSwitch sides={sides} addCompany={addCompany} /> : <span className="truncate text-base font-semibold">{title ?? roleLabel}</span>}
           </div>
@@ -117,7 +117,7 @@ export async function AppShell({ area, title, email, homeHref, showAdminLink, be
             <AccountMenu area={area} email={email} showAdminLink={showAdminLink} />
           </div>
         </header>
-        <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 outline-none px-4 pb-28 pt-6 sm:px-6 md:pb-10 md:pt-8 print:p-0">
+        <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 outline-none px-2 pb-28 pt-6 sm:px-6 md:pb-10 md:pt-8 print:p-0">
           {assistant ? (
             <AssistantProvider role={assistant.role} suppliers={assistant.suppliers}>
               {children}
@@ -155,7 +155,7 @@ export function AppShellSkeleton() {
         <Skeleton className="mt-6 h-4 w-32" />
         <Skeleton className="mt-6 h-9 w-full" />
       </aside>
-      <div className="px-4 pt-6 sm:px-6 md:pt-8">
+      <div className="px-2 pt-6 sm:px-6 md:pt-8">
         <Skeleton className="h-6 w-40" />
         <Skeleton className="mt-6 h-40 w-full max-w-7xl" />
       </div>
