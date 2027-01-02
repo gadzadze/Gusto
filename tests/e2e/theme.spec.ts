@@ -22,7 +22,7 @@ test("light and dark themes: follows the device, can be chosen, and is remembere
   // Choosing light overrides the device, survives a reload, and "device" goes back to following it.
   await dark.getByRole("button", { name: "ღია" }).click();
   expect(await theme(dark)).toBe("light");
-  expect(await bg(dark)).toBe("rgb(255, 255, 255)");
+  expect(await bg(dark)).toBe("rgb(240, 241, 244)");
   await dark.reload();
   expect(await theme(dark)).toBe("light");
   await expect(dark.getByRole("button", { name: "ღია" })).toHaveAttribute("aria-pressed", "true");
