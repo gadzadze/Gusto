@@ -172,15 +172,20 @@ html:has(.lp), html:has(.lp) body { background: #7A1F2E; }
   .lp .top .sign-in { padding: 0 16px; }
   .lp .top img { height: 23px; }
   .lp h1 { font-size: 38px; }
-  /* The comparison stays on the burgundy, as on a computer: ending it above the chat looked cut off. */
-  .lp .hero { justify-items: stretch; gap: 44px; padding: 20px 20px 32px; border-radius: 0 0 32px 32px; text-align: left; }
-  .lp .after-hero { padding-top: 56px; }
+  /* On a phone only the promise is burgundy, rounded at the bottom: a straight edge looked cut off,
+     and the comparison on it too made two and a half screens of one colour. */
+  .lp .hero { justify-items: stretch; gap: 32px; padding: 0 0 8px; border-radius: 0; background: none; text-align: left; }
+  .lp .promise { padding: 20px 20px 32px; border-radius: 0 0 32px 32px; background: var(--brand); }
+  .lp .compare { padding: 0 20px; color: var(--ink); }
+  .lp .compare .before { color: var(--text); }
+  .lp .after-hero { padding-top: 48px; }
   .lp .sub { margin: 14px 0 24px; font-size: 18px; }
   .lp .hero .btn { width: 100%; }
   .lp .free { text-align: center; }
   .lp .compare { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .lp .chat { gap: 12px; padding-bottom: 20px; }
   .lp .chat h3 { margin-bottom: 6px; }
+  .lp .order { box-shadow: 0 0 0 1px rgba(11, 11, 12, 0.06), 0 24px 60px -20px rgba(11, 11, 12, 0.28); }
   .lp .stage { margin: 0 -12px; }
   .lp .stage > img { border-radius: 8px; box-shadow: 0 0 0 1px rgba(11, 11, 12, 0.1), 0 20px 40px -20px rgba(11, 11, 12, 0.35); }
   .lp .stage .phone { bottom: -10px; }
