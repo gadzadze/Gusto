@@ -54,6 +54,10 @@ html[data-landing], html[data-landing] body { background: #7A1F2E; }
 .lp .hero::before, .lp .hero::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(90px); pointer-events: none; }
 .lp .hero::before { bottom: -260px; left: -180px; width: 620px; height: 620px; background: #C4455C; opacity: 0.55; }
 .lp .hero::after { top: -220px; right: -160px; width: 700px; height: 700px; background: #4B0E1A; opacity: 0.9; }
+/* The first screen is all burgundy; the rounded bottom sits just below the fold. */
+@media (min-width: 761px) {
+  .lp .hero { align-content: center; min-height: calc(100svh + 40px); padding-bottom: 120px; }
+}
 .lp .after-hero { padding-top: 88px; }
 .lp h1 { font-size: 52px; letter-spacing: -0.03em; line-height: 1.14; }
 /* Mrgvlovani is wide: at this size the Georgian headline keeps to three lines beside the panels. */
