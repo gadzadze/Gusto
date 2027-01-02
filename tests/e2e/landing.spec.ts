@@ -66,7 +66,7 @@ test("the header links lead to the sections, from a menu on a phone", async ({ b
     const nav = page.getByRole("navigation", { name: "გვერდის სექციები" });
     for (const [name, id] of [["მომწოდებლებისთვის", "suppliers"], ["მყიდველებისთვის", "buyers"], ["მოწვევა", "invite"], ["პარტნიორობა", "verify"]]) {
       await page.evaluate(() => window.scrollTo(0, 0));
-      if (width < 1000) {
+      if (width < 1100) {
         await expect(nav).toBeHidden();
         await page.getByRole("button", { name: "მენიუ" }).click();
       }

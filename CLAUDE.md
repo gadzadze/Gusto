@@ -1429,13 +1429,15 @@ buyers, how the two invite each other, "we check every company", a burgundy clos
 - **`Workflow`** (tabs and one panel each): moves on every 5 s while at least half of it is on screen, waits under the pointer or
   keyboard focus, stops for good once a step is chosen, never starts under reduced motion. There is no other motion on the page.
   Below 760px the suppliers' steps show the phone screens instead of the desktop ones.
-- **The top bar links to the four sections** (`top-bar.tsx`); below 1000px they open from a menu button. A new section needs a link there only
+- **The top bar links to the four sections** (`top-bar.tsx`); up to 1100px wide they open from a menu button. A new section needs a link there only
   if people would look for it.
 - The top bar: links in the exact middle, then the language flag and the sign-in button, white on the burgundy.
 - **Speed:** only the hero's order screen loads eagerly; the rest are lazy. Measured locally on a slow-4G, 4x-CPU phone profile: LCP about
   2.1 s, no layout shift.
-- **Fonts:** Google Sans (Latin, digits and Georgian, `landing-font.ts`, variable `--font-landing`)
-  with Noto Sans Georgian as the fallback. Only the landing page loads it; the app keeps Inter + Noto Sans Georgian.
+- **Fonts** (owner's choice, 2027-01-02): Nunito for Latin and digits, **BPG Mrgvlovani** for Georgian (`landing-font.ts`; variables
+  `--font-landing`, `--font-landing-ka`), Noto Sans Georgian as the fallback (it also supplies ₾). Mrgvlovani is GPL-2, shipped
+  unchanged from `components/landing/fonts/` (see its README: do not subset or convert it) and has one weight, so the browser
+  draws its bold. Only the landing page loads these; the app keeps Inter + Noto Sans Georgian.
 - **The brand is "202"** (renamed from Gusto on 2026-11-10; domain 202.ge). The wordmark is the number "202" in
   Nunito ExtraBold (800), tight letter-spacing, burgundy `#7A1F2E`, as outlines in
   `public/brand/202-wordmark.svg`, used everywhere through `components/logo.tsx` (size it with a height

@@ -9,7 +9,7 @@
   --panel: #F3F2F0;
   background: #FFFFFF;
   color: var(--ink);
-  font-family: var(--font-landing), var(--font-noto-georgian), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-landing), var(--font-landing-ka), var(--font-noto-georgian), system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 18px;
   line-height: 1.5;
   overflow-x: clip;
@@ -49,6 +49,8 @@ html:has(.lp), html:has(.lp) body { background: #7A1F2E; }
 .lp .hero { display: grid; grid-template-columns: minmax(0, 1fr) 676px; gap: 32px; align-items: center; padding-top: 28px; padding-bottom: 80px; border-radius: 0 0 40px 40px; }
 .lp .after-hero { padding-top: 88px; }
 .lp h1 { font-size: 52px; letter-spacing: -0.03em; line-height: 1.14; }
+/* Mrgvlovani is wide: at this size the Georgian headline keeps to three lines beside the panels. */
+html:lang(ka) .lp h1 { font-size: 46px; }
 .lp .hero .sub, .lp .hero .free { color: var(--on-brand); }
 .lp .sub { margin: 22px 0 32px; font-size: 20px; }
 .lp .free { margin-top: 14px; font-size: 16px; }
@@ -150,7 +152,7 @@ html:has(.lp), html:has(.lp) body { background: #7A1F2E; }
   .lp .side h3 { font-size: 20px; }
   .lp .crop { margin-inline: -28px; }
 }
-@media (max-width: 1000px) {
+@media (max-width: 1100px) {
   .lp .top { grid-template-columns: minmax(0, 1fr) auto; }
   .lp .top .menu { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0 -10px 0 -4px; padding: 0; border: 0; background: none; color: #FFFFFF; cursor: pointer; }
   .lp .sections { position: absolute; top: calc(100% - 4px); right: 20px; left: 20px; display: none; padding: 8px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(11, 11, 12, 0.08), 0 24px 60px -16px rgba(11, 11, 12, 0.35); }
@@ -171,7 +173,7 @@ html:has(.lp), html:has(.lp) body { background: #7A1F2E; }
   .lp .actions { gap: 8px; }
   .lp .top .sign-in { padding: 0 16px; }
   .lp .top img { height: 23px; }
-  .lp h1 { font-size: 38px; }
+  .lp h1, html:lang(ka) .lp h1 { font-size: 38px; }
   /* On a phone only the promise is burgundy, rounded at the bottom: a straight edge looked cut off,
      and the comparison on it too made two and a half screens of one colour. */
   .lp .hero { justify-items: stretch; gap: 32px; padding: 0 0 8px; border-radius: 0; background: none; text-align: left; }
@@ -220,6 +222,7 @@ html:has(.lp), html:has(.lp) body { background: #7A1F2E; }
   .lp .foot span { width: 100%; }
 }
 @media (max-width: 380px) {
+  html:lang(ka) .lp h1 { font-size: 31px; }
   .lp .head h2, .lp .verify h2 { font-size: 27px; }
   .lp .steps b { font-size: 18px; }
   .lp .steps em { font-size: 15px; }
