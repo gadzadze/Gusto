@@ -38,7 +38,7 @@ export async function BrandScope({
     <div className="space-y-2">
       <nav
         aria-label={t("scope")}
-        className="grid grid-cols-2 gap-1 rounded-xl bg-muted p-1 print:hidden sm:max-w-md"
+        className="grid grid-cols-2 gap-1 rounded-xl bg-[#e6e8ec] dark:bg-muted p-1 print:hidden sm:max-w-md"
       >
         {items.map(({ key, href, active, Icon, label }) => (
           <Link
@@ -49,7 +49,7 @@ export async function BrandScope({
             className={cn(
               "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium md:min-h-9",
               active
-                ? "bg-surface text-foreground shadow-sm ring-1 ring-border"
+                ? "bg-card dark:bg-surface text-foreground shadow-sm ring-1 ring-border"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >

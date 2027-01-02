@@ -13,17 +13,19 @@
 
 :root {
   --ink: #0b0b0c;
-  --surface: #ffffff;
-  --surface-2: #fafaf9;
+  --surface: #f0f1f4;
+  --surface-2: #f7f8fa;
   --surface-raised: #ffffff;
-  --border-color: #e7e5e4;
+  --border-color: #e4e5e9;
   --muted-text: #57534e;
   --brand: #7a1f2b;
   --brand-soft: #f6e9eb;
   --brand-foreground: #ffffff;
-  --danger: #dc2626;
+  --danger: #c81e1e;
 
   --background: var(--surface);
+  /* Text fields: white on the gray page, gray inside something white. */
+  --field: var(--surface-raised);
   --foreground: var(--ink);
   --card: var(--surface-raised);
   --card-foreground: var(--ink);
@@ -47,27 +49,27 @@
   --status-blue-fg: #1e40af;
   --status-green-bg: #dcfce7;
   --status-green-fg: #166534;
-  --status-gray-bg: #f5f5f4;
+  --status-gray-bg: #e4e5e9;
   --status-gray-fg: #44403c;
 
-  /* Soft glass (2026-11-27): a frosted pane on a pure page. The page is exactly white (light) or black (dark), so the pane
-     gets its depth from its own edge, a soft shadow and a faint tint, never from a coloured backdrop. */
+  /* Panes (2026-11-27; light theme 2027-01-02): light is a white card on a light gray page, dark is a frosted pane on black.
+     Depth comes from the pane itself, never from a coloured backdrop. */
   /* Buttons (2026-11-27, "flat but great"): flat colour from one warm family, no shadow, no line. Primary is a warm near-black, the calm
      secondary is a warm tint, brand is burgundy, and each has a hover tone. */
   --primary: #141413;
   --primary-hover: #2b2a28;
-  --tonal: #f1efeb;
-  --tonal-hover: #e8e5e0;
+  --tonal: #ffffff;
+  --tonal-hover: #e6e8ec;
   --brand-hover: #651926;
   --brand-tonal-hover: #edd6da;
   --danger-fg: #b42318;
   --danger-tonal: #fbeded;
   --danger-tonal-hover: #f6dcdc;
 
-  --glass: rgba(250, 248, 247, 0.72);
+  --glass: #ffffff;
   --glass-strong: #ffffff;
-  --glass-line: rgba(11, 11, 12, 0.1);
-  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --glass-line: rgba(11, 11, 12, 0.05);
+  --glass-shadow: 0 1px 2px rgba(11, 11, 12, 0.05);
   --glass-hi: inset 0 1px 0 #ffffff;
 
   --radius: 0.625rem;
@@ -76,6 +78,7 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+  --field: var(--surface);
   --ink: #f5f5f4;
   --surface: #000000;
   --surface-2: #111112;
@@ -119,7 +122,36 @@
   --status-gray-fg: #d6d3d1;
 }
 
+/* Light theme: the page is gray, so quiet fills on it are white. Inside something that is itself white (a card, sheet,
+   menu or the sidebar) they turn gray, or they would disappear. Sheets and menus stay white, and so does the sidebar. */
+:root:not([data-theme="dark"]) :is(.glass, .glass-accent, .bg-card, dialog, [popover], aside) {
+  --tonal: #eef0f3;
+  --field: var(--surface);
+}
+:root:not([data-theme="dark"]) :is(dialog, [popover]) {
+  --surface: #ffffff;
+}
+:root:not([data-theme="dark"]) :is(.glass, .glass-accent, .bg-card, dialog, [popover], aside) :is(input, textarea, [aria-haspopup="listbox"]) {
+  --field: #f0f1f4;
+}
+:root:not([data-theme="dark"]) aside {
+  --surface-2: #ffffff;
+}
+/* A pane inside a white sheet needs a firmer edge; dark keeps its call-out over black. */
+:root:not([data-theme="dark"]) dialog :is(.glass) {
+  --glass-line: rgba(11, 11, 12, 0.1);
+}
+:root[data-theme="dark"] .glass-accent {
+  background: color-mix(in srgb, var(--brand-soft) 60%, var(--surface));
+}
+@media print {
+  :root:not([data-theme="dark"]) {
+    --surface: #ffffff;
+  }
+}
+
 @theme inline {
+  --color-field: var(--field);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -528,7 +560,7 @@ html[data-vt="assistant"]::view-transition-new(root) {
   }
   /* The same pane tinted soft burgundy: the one call-out style (an invitation, a request waiting for an answer). */
   .glass-accent {
-    background: color-mix(in srgb, var(--brand-soft) 60%, var(--surface));
+    background: color-mix(in srgb, var(--brand-soft) 60%, var(--surface-raised));
     border: 1px solid color-mix(in srgb, var(--brand) 22%, transparent);
     border-radius: 22px;
     box-shadow: var(--glass-shadow);
@@ -541,7 +573,7 @@ html[data-vt="assistant"]::view-transition-new(root) {
 @media (prefers-reduced-transparency: reduce) {
   .glass,
   .glass-strong {
-    background: var(--surface-2);
+    background: var(--surface-raised);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -549,7 +581,7 @@ html[data-vt="assistant"]::view-transition-new(root) {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass,
   .glass-strong {
-    background: var(--surface-2);
+    background: var(--surface-raised);
   }
 }
 

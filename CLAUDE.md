@@ -408,16 +408,19 @@ Black, burgundy and white.
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | `--ink` | `#0B0B0C` | `#F5F5F4` | Text, **primary buttons** |
-| `--surface` | `#FFFFFF` | `#0B0B0C` | Page background |
-| `--surface-2` | `#FAFAF9` | `#161617` | Cards, sidebar |
-| `--border` | `#E7E5E4` | `#2A2A2C` | Hairlines |
+| `--surface` | `#F0F1F4` | `#000000` | Page background |
+| `--surface-2` | `#F7F8FA` | `#111112` | Quiet fills |
+| `--border` | `#E4E5E9` | `#2A2A2C` | Hairlines |
 | `--muted` | `#57534E` | `#A8A29E` | Secondary text |
 | `--brand` | `#7A1F2B` | `#D46A7C` | Logo, active nav, focus rings, links, key highlights |
 | `--brand-soft` | `#F6E9EB` | `#2A1418` | Selected rows, subtle brand fills |
-| `--danger` | `#DC2626` | `#F87171` | Errors only, always with an icon |
+| `--danger` | `#C81E1E` | `#F87171` | Errors only, always with an icon |
 
 - **One box style, no hairlines** (2026-11-27): every content box is `.glass`; the one call-out (an invitation, a request waiting for an answer) is `.glass-accent` (the same pane, soft burgundy). The shared `Table`, `EmptyState`, `Notice` and `ConfirmAction` are glass panes too (table rows are divided by space and hover, not lines). Never an ad-hoc `rounded-xl border border-border`, never a dashed box. **Rows and sections are separated by white space, not lines**: no `divide-y`, no `border-t pt-6` between page sections (`pt-4` and the page's own `space-y`). Lines stay only where they carry meaning: the waybill table, a total, a dialog's edge, the command palette's input. `Button`, inputs and the theme/language switches are controls, not boxes.
-- **Soft glass** (2026-11-27, chosen from mock-ups: "Soft", not "Rich"): the page is **exactly white (light) and exactly black (dark)**, with no coloured glow behind
+- **Gray page, white cards in light** (2027-01-02, owner's choice, like myauto.ge): the light page is `#F0F1F4`, every pane, the sidebar,
+  sheets and menus are white, with no warm or cream fills. Quiet fills (`--tonal`: secondary buttons, filter chips) are white on the
+  page and gray inside something white (`globals.css`). Printing is on white. Dark is unchanged. This replaces "exactly white" below.
+- **Soft glass** (2026-11-27, chosen from mock-ups: "Soft", not "Rich"): the dark page is **exactly black** (the light page is described above), with no coloured glow behind
   anything. Every information block is one frosted pane (`.glass` in `globals.css`: a faint tint `--glass`, a 1px `--glass-line` edge, a soft
   `--glass-shadow`, an 18px backdrop blur, 22px radius, no gradient). Used by `Panel`, `ListSection`, `StatTile`, `Card`, the bottom bar
   (`glass glass-strong`), the voice assistant's panes and the review. `prefers-reduced-transparency` and browsers without backdrop blur get a solid
@@ -956,7 +959,7 @@ and the delivery row is marked `skipped`, not `sent`.
 - **Loading sheet** (`/supplier/orders/pick`, `domain/orders/pick-list.ts`): per delivery day, totals per product
   with the split per customer, and a second view per address with each stop's lines; every line has a tick box
   kept in the browser only (`components/orders/pick-check.tsx`, localStorage per day). Prints cleanly.
-- **Side switch** (`SideSwitch` on desktop in the sidebar; `HeaderSideSwitch` on phones, 2026-11-24): on a phone the switch sits **in the header in the place of the company name**, with no row of its own. One buyer and one supplier side: a small two-part pill (`nav.sideSwitch`), only the open side shows its name, the other is an icon whose name stays for screen readers; below 360px both are icons (the open one highlighted). Several companies (a group): `CompanyChip`, a chip with the current company and its role that opens a list of every company with its role, a check on the current one and "add another company" (Popover API, plain `<a>` links, never prefetched). One side only: just the company name. Header padding is `px-3` below 380px so the pill fits next to search, bell and account.
+- **Side switch** (`SideSwitch` on desktop in the sidebar; `HeaderSideSwitch` on phones, 2026-11-24): on a phone the switch sits **in the header in the place of the company name**, with no row of its own. One buyer and one supplier side: a small two-part pill (`nav.sideSwitch`), only the open side shows its name, the other is an icon whose name stays for screen readers; below 360px both are icons (the open one highlighted). Several companies (a group): `CompanyChip`, a chip with the current company and its role that opens a list of every company with its role, a check on the current one and "add another company" (Popover API, plain `<a>` links, never prefetched). One side only: just the company name. The phone side gap of the header and the page is 8px (`px-2`, 2027-01-02, like myauto.ge); full-bleed rows use `-mx-2 px-2`.
 
 ## Finding and connecting with businesses (2026-11-13)
 
@@ -1423,7 +1426,11 @@ buyers, how the two invite each other, "we check every company", a burgundy clos
 - **No metrics or claims about savings** (owner's decision, 2026-12-31): nothing has been measured yet. No "trusted by", no invented numbers.
 - **Styles are scoped under `.lp`** in `landing.css` (plain CSS with generic class names, so never import it outside the landing page).
   One fixed light palette. Burgundy only for the first screen, actions, the open step and the closing card
-  (owner, 2026-12-31: burgundy hero with white buttons; rounded at the bottom; on a computer the first screen with the comparison, on a phone only the header and the promise, the comparison on white (all of it burgundy on a phone was too heavy, and a straight edge looked cut off). The page background and `theme-color` are burgundy too, so the strip behind a phone's clock matches). No divider lines, no gradients.
+  (owner, 2026-12-31: burgundy hero with white buttons; rounded at the bottom; on a computer the first screen with the comparison, on a phone only the header and the promise, the comparison on white (all of it burgundy on a phone was too heavy, and a straight edge looked cut off). The page background and `theme-color` are burgundy too, so the strip behind a phone's clock matches). No divider lines. The burgundy has two soft, blurred patches of light
+  (owner, 2027-01-02: the one exception to "no gradients"). No filled cards behind the screens: the chat and the
+  order are white, the other screens and phones stand on the page itself, whole, and all are 15% smaller than before.
+  The page background is tied to `html[data-landing]`, set by `LandingContent` only while it is on screen. Never use
+  `html:has(.lp)`: Next keeps the previous page mounted but hidden, which turned the join form burgundy.
 - **The dashboard-and-phone picture is the same at every width**, phones included. `PhoneFrame` is a thin silver frame sized in
   container units, so it scales with its own width.
 - **`Workflow`** (tabs and one panel each): moves on every 5 s while at least half of it is on screen, waits under the pointer or

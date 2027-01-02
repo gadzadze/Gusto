@@ -14,7 +14,7 @@ test("the landing page switches to English and back, and the choice sticks", asy
   await expect(page.locator("html")).toHaveAttribute("lang", "ka");
 
   await page.getByRole("button", { name: "English" }).first().click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Orders without the calls and chats");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Order without calls and chats");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("link", { name: "Request to join" }).first()).toBeVisible();
 
@@ -22,7 +22,7 @@ test("the landing page switches to English and back, and the choice sticks", asy
   await page.goto("/login");
   await expect(page.getByText("Sign in to 202").first()).toBeVisible();
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Orders without the calls and chats");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Order without calls and chats");
 
   await page.getByRole("button", { name: "ქართული" }).first().click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("შეკვეთები ზარებისა და ჩატების გარეშე");
