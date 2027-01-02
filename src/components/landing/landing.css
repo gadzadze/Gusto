@@ -242,3 +242,7 @@ html:lang(ka) .lp h1 { font-size: 46px; }
 @media (prefers-reduced-motion: reduce) {
   .lp .view > div { transition: none; }
 }
+/* Georgian section headings are one long word ("მომწოდებლებისთვის"): sized to fit a phone without breaking it. */
+@media (max-width: 760px) {
+  html:lang(ka) .lp .head h2 { font-size: min(27px, 6.9vw); }
+}
