@@ -1,10 +1,19 @@
-import { Google_Sans } from "next/font/google";
+import { Nunito } from "next/font/google";
+import localFont from "next/font/local";
 
-// Google Sans for the landing page only: a clean geometric sans that has real Georgian
-// letters, so Latin, digits and Georgian come from one family. The app keeps Inter and
-// Noto Sans Georgian (its layouts, like the phone bottom bar, are measured with them).
-export const landingFont = Google_Sans({
+// The landing page only; the app keeps Inter and Noto Sans Georgian (its layouts, like the phone
+// bottom bar, are measured with them). Nunito draws Latin and digits, BPG Mrgvlovani the Georgian
+// letters Nunito lacks. No metric fallbacks: Next's would be a system font that has Georgian glyphs
+// and would take the letters before Mrgvlovani does. License of the local file: ./fonts/README.md.
+export const landingLatin = Nunito({
   variable: "--font-landing",
-  subsets: ["latin", "georgian"],
-  weight: ["400", "600", "700"],
+  subsets: ["latin"],
+  adjustFontFallback: false,
+});
+
+export const landingGeorgian = localFont({
+  variable: "--font-landing-ka",
+  src: "./fonts/bpg-mrgvlovani.ttf",
+  weight: "400",
+  adjustFontFallback: false,
 });

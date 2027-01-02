@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
-import { landingFont } from "./landing-font";
+import { landingGeorgian, landingLatin } from "./landing-font";
 import { PhoneFrame } from "./phone-frame";
 import { Screen } from "./screen";
 import { TopBar } from "./top-bar";
@@ -45,7 +45,7 @@ export function LandingContent() {
   }));
 
   return (
-    <div className={`lp ${landingFont.variable}`}>
+    <div className={`lp ${landingLatin.variable} ${landingGeorgian.variable}`}>
       <TopBar />
 
       <main>
