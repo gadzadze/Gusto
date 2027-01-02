@@ -408,16 +408,19 @@ Black, burgundy and white.
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | `--ink` | `#0B0B0C` | `#F5F5F4` | Text, **primary buttons** |
-| `--surface` | `#FFFFFF` | `#0B0B0C` | Page background |
-| `--surface-2` | `#FAFAF9` | `#161617` | Cards, sidebar |
-| `--border` | `#E7E5E4` | `#2A2A2C` | Hairlines |
+| `--surface` | `#F0F1F4` | `#000000` | Page background |
+| `--surface-2` | `#F7F8FA` | `#111112` | Quiet fills |
+| `--border` | `#E4E5E9` | `#2A2A2C` | Hairlines |
 | `--muted` | `#57534E` | `#A8A29E` | Secondary text |
 | `--brand` | `#7A1F2B` | `#D46A7C` | Logo, active nav, focus rings, links, key highlights |
 | `--brand-soft` | `#F6E9EB` | `#2A1418` | Selected rows, subtle brand fills |
-| `--danger` | `#DC2626` | `#F87171` | Errors only, always with an icon |
+| `--danger` | `#C81E1E` | `#F87171` | Errors only, always with an icon |
 
 - **One box style, no hairlines** (2026-11-27): every content box is `.glass`; the one call-out (an invitation, a request waiting for an answer) is `.glass-accent` (the same pane, soft burgundy). The shared `Table`, `EmptyState`, `Notice` and `ConfirmAction` are glass panes too (table rows are divided by space and hover, not lines). Never an ad-hoc `rounded-xl border border-border`, never a dashed box. **Rows and sections are separated by white space, not lines**: no `divide-y`, no `border-t pt-6` between page sections (`pt-4` and the page's own `space-y`). Lines stay only where they carry meaning: the waybill table, a total, a dialog's edge, the command palette's input. `Button`, inputs and the theme/language switches are controls, not boxes.
-- **Soft glass** (2026-11-27, chosen from mock-ups: "Soft", not "Rich"): the page is **exactly white (light) and exactly black (dark)**, with no coloured glow behind
+- **Gray page, white cards in light** (2027-01-02, owner's choice, like myauto.ge): the light page is `#F0F1F4`, every pane, the sidebar,
+  sheets and menus are white, with no warm or cream fills. Quiet fills (`--tonal`: secondary buttons, filter chips) are white on the
+  page and gray inside something white (`globals.css`). Printing is on white. Dark is unchanged. This replaces "exactly white" below.
+- **Soft glass** (2026-11-27, chosen from mock-ups: "Soft", not "Rich"): the dark page is **exactly black** (the light page is described above), with no coloured glow behind
   anything. Every information block is one frosted pane (`.glass` in `globals.css`: a faint tint `--glass`, a 1px `--glass-line` edge, a soft
   `--glass-shadow`, an 18px backdrop blur, 22px radius, no gradient). Used by `Panel`, `ListSection`, `StatTile`, `Card`, the bottom bar
   (`glass glass-strong`), the voice assistant's panes and the review. `prefers-reduced-transparency` and browsers without backdrop blur get a solid

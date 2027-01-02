@@ -49,7 +49,7 @@ export async function OrderFilters({
           autoComplete="off"
           aria-label={t("list.search")}
           placeholder={t("list.searchPlaceholder")}
-          className="min-h-12 w-full rounded-full border border-input bg-transparent pl-12 pr-4 text-base outline-none placeholder:text-muted-foreground focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/30 sm:text-sm"
+          className="min-h-12 w-full rounded-full border border-input bg-card dark:bg-transparent pl-12 pr-4 text-base outline-none placeholder:text-muted-foreground focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/30 sm:text-sm"
         />
       </form>
       <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0" aria-label={t("list.filters.label")}>

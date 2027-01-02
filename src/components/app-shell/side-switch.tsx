@@ -16,7 +16,7 @@ export async function SideSwitch({ sides, compact }: { sides: Side[]; compact?: 
   // group): a list by company name, with the role as a small icon.
   const byName = new Set(sides.map((s) => s.type)).size < sides.length || sides.length > 2;
   return (
-    <nav aria-label={t("nav.sideSwitch")} className={cn("grid w-full gap-1 rounded-xl bg-muted p-1", byName ? "grid-cols-1" : "grid-cols-2")}>
+    <nav aria-label={t("nav.sideSwitch")} className={cn("grid w-full gap-1 rounded-xl bg-[#e6e8ec] dark:bg-muted p-1", byName ? "grid-cols-1" : "grid-cols-2")}>
       {sides.map((side) => {
         const Icon = side.type === "buyer" ? ShoppingBasket : Store;
         return (
@@ -29,7 +29,7 @@ export async function SideSwitch({ sides, compact }: { sides: Side[]; compact?: 
               "inline-flex items-center gap-2 rounded-lg px-3 text-sm font-medium transition-colors", byName ? "justify-start" : "justify-center",
               compact ? "min-h-11" : "min-h-9 md:min-h-8",
               side.current
-                ? "bg-surface text-foreground shadow-sm ring-1 ring-border"
+                ? "bg-card dark:bg-surface text-foreground shadow-sm ring-1 ring-border"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
@@ -62,7 +62,7 @@ export async function HeaderSideSwitch({ sides, addCompany }: { sides: Side[]; a
     );
   }
   return (
-    <nav aria-label={t("nav.sideSwitch")} className="inline-flex max-w-full items-center gap-px rounded-full bg-muted p-[3px]">
+    <nav aria-label={t("nav.sideSwitch")} className="inline-flex max-w-full items-center gap-px rounded-full bg-[#e6e8ec] dark:bg-muted p-[3px]">
       {sides.map((side) => {
         const Icon = side.type === "buyer" ? ShoppingBasket : Store;
         const label = t(`roles.${side.type}`);

@@ -12,8 +12,9 @@ describe("soft glass", () => {
     expect(pane).not.toMatch(/gradient/);
   });
 
-  it("keeps the page itself pure: exactly white in light and exactly black in dark", () => {
-    expect(css).toMatch(/:root\s*\{[\s\S]*?--surface:\s*#ffffff;/);
+  it("has a light gray page with white panes in light, and an exactly black page in dark", () => {
+    expect(css).toMatch(/:root\s*\{[\s\S]*?--surface:\s*#f0f1f4;/);
+    expect(css).toMatch(/:root\s*\{[\s\S]*?--glass:\s*#ffffff;/);
     expect(css).toMatch(/:root\[data-theme="dark"\]\s*\{[\s\S]*?--surface:\s*#000000;/);
   });
 

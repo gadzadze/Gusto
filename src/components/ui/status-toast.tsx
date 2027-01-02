@@ -34,7 +34,7 @@ export function StatusToast({
   };
   return (
     <div role="status" aria-live="polite" className={cn("pointer-events-none fixed inset-x-0 bottom-20 z-50 flex justify-center px-4 md:bottom-6", className)}>
-      <div className={cn("pointer-events-auto flex max-w-full items-center gap-2 rounded-full border border-border bg-surface py-1 pl-4 pr-1 text-sm font-medium shadow-lg", leaving ? "animate-toast-out" : "animate-toast-in")}>
+      <div className={cn("pointer-events-auto flex max-w-full items-center gap-2 rounded-full border border-border bg-card dark:bg-surface py-1 pl-4 pr-1 text-sm font-medium shadow-lg", leaving ? "animate-toast-out" : "animate-toast-in")}>
         {icon}
         <span className="min-w-0">{children}</span>
         <button

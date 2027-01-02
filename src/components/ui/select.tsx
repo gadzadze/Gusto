@@ -43,7 +43,7 @@ const noopSubscribe = () => () => undefined;
 const popoverSupported = () => typeof HTMLElement !== "undefined" && "showPopover" in HTMLElement.prototype;
 
 const triggerClass =
-  "flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-input bg-background py-2 pl-3 pr-2.5 text-left text-base outline-none transition-colors hover:bg-muted/40 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-expanded:border-ring sm:text-sm";
+  "flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border border-input bg-field py-2 pl-3 pr-2.5 text-left text-base outline-none transition-colors hover:bg-muted/40 focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-expanded:border-ring sm:text-sm";
 
 export const Select = React.forwardRef<HTMLSelectElement, React.ComponentProps<"select">>(function Select(
   { className, children, id, disabled, onBlur, "aria-label": ariaLabel, "aria-labelledby": ariaLabelledBy, "aria-describedby": ariaDescribedBy, "aria-invalid": ariaInvalid, ...props },

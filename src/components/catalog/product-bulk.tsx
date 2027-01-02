@@ -132,7 +132,7 @@ export function BulkSelection({
       {children}
       {ids.length > 0 ? (
         <div className="fixed inset-x-0 bottom-20 z-40 flex justify-center px-4 md:bottom-6">
-          <div className="w-full max-w-3xl space-y-2 rounded-xl border border-border bg-surface p-3 shadow-lg" role="toolbar" aria-label={t("selected", { count: ids.length })}>
+          <div className="w-full max-w-3xl space-y-2 rounded-xl border border-border bg-card dark:bg-surface p-3 shadow-lg" role="toolbar" aria-label={t("selected", { count: ids.length })}>
             {error ? <FormAlert tone="error">{t("error")}</FormAlert> : null}
             <div className="flex flex-wrap items-center gap-2">
               <p className="mr-auto text-sm font-medium tabular-nums">{t("selected", { count: ids.length })}</p>

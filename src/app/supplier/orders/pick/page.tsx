@@ -74,14 +74,14 @@ async function Pick({ searchParams }: Pick<PageProps<"/supplier/orders/pick">, "
       ) : (
         <>
           <p className="text-sm text-muted-foreground">{t("summary", { orders: list.orders.length })}</p>
-          <nav aria-label={t("viewLabel")} className="grid grid-cols-2 gap-1 rounded-xl bg-muted p-1 print:hidden sm:max-w-md">
+          <nav aria-label={t("viewLabel")} className="grid grid-cols-2 gap-1 rounded-xl bg-[#e6e8ec] dark:bg-muted p-1 print:hidden sm:max-w-md">
             {(["products", "stops"] as const).map((v) => (
               <Link
                 key={v}
                 href={`/supplier/orders/pick?day=${day}&view=${v}${brandQ}`}
                 replace
                 aria-current={view === v ? "true" : undefined}
-                className={`inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-medium ${view === v ? "bg-surface shadow-sm ring-1 ring-border" : "text-muted-foreground hover:text-foreground"}`}
+                className={`inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-medium ${view === v ? "bg-card dark:bg-surface shadow-sm ring-1 ring-border" : "text-muted-foreground hover:text-foreground"}`}
               >
                 {t(v === "products" ? "viewProducts" : "viewStops")}
               </Link>

@@ -78,7 +78,7 @@ async function PriceList({ params, searchParams }: PageProps<"/supplier/pricing/
       </div>
 
       <section className="space-y-3">
-        <nav aria-label={t("detail.show.label")} className="grid max-w-md grid-cols-2 gap-1 rounded-xl bg-muted p-1">
+        <nav aria-label={t("detail.show.label")} className="grid max-w-md grid-cols-2 gap-1 rounded-xl bg-[#e6e8ec] dark:bg-muted p-1">
           {([false, true] as const).map((only) => {
             const params = new URLSearchParams();
             if (q) params.set("q", q);
@@ -93,7 +93,7 @@ async function PriceList({ params, searchParams }: PageProps<"/supplier/pricing/
                 aria-current={active ? "true" : undefined}
                 className={cn(
                   "inline-flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-medium md:min-h-9",
-                  active ? "bg-surface shadow-sm ring-1 ring-border" : "text-muted-foreground hover:text-foreground",
+                  active ? "bg-card dark:bg-surface shadow-sm ring-1 ring-border" : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {only ? t("detail.show.selected", { count: included.length }) : t("detail.show.all")}

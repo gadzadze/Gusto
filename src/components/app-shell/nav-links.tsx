@@ -217,7 +217,7 @@ export function BottomNav(props: Props) {
           <button type="button" aria-label={t("closeMore")} className="fixed inset-0 z-20 cursor-default md:hidden print:hidden" onClick={() => setOpen(false)} />
           <ul
             id="bottom-nav-more"
-            className="fixed inset-x-2 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 rounded-3xl border border-border bg-background p-2 shadow-lg md:hidden print:hidden"
+            className="fixed inset-x-2 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 rounded-3xl border border-border bg-card dark:bg-background p-2 shadow-lg md:hidden print:hidden"
           >
             {rest.map((item) => {
               const active = tabActive(item.href);
